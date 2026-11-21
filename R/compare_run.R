@@ -146,10 +146,10 @@ compare_run <- function(self, ck = function() NULL) {
     tbl <- self$results$summary
     for (k in names(res)) {
         r <- res[[k]]
-        tbl$addRow(rowKey = k, values = list(method = compare_methods[[k]]$label, att = r$att,
+        tbl$addRow(rowKey = k, values = nonan(list(method = compare_methods[[k]]$label, att = r$att,
             rmspePre = r$rmspe_pre, rmspePost = r$rmspe_post, ratio = r$ratio,
             nw = if (is.na(r$nw)) NA_integer_ else as.integer(r$nw),
-            se = r$se, lower = r$lower, upper = r$upper, p = r$p, basis = r$basis))
+            se = r$se, lower = r$lower, upper = r$upper, p = r$p, basis = r$basis)))
     }
     if (isTRUE(opts$showPath)) {
         pt <- self$results$pathTable

@@ -654,3 +654,6 @@ fam_conformal <- function(method, Y, tr, dn, pre, post, att, gap, pars,
          upper = if (length(keep)) max(keep) else NA_real_,
          grid = grid, pv = pv)
 }
+
+# Drop the missing (NA or NaN) numeric entries of a row so that jamovi shows the empty cell (a dot) instead of the text "NaN".
+nonan <- function(v) v[!vapply(v, function(x) length(x) == 1L && is.numeric(x) && is.na(x), logical(1))]
