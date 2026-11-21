@@ -131,7 +131,7 @@ scmClass <- R6::R6Class(
                     "<p>Select an outcome, a unit identifier, a time variable and a treated unit to begin.</p>")
                 return()
             }
-            self$results$notes$setContent("")
+            self$results$notes$setContent("<p></p>")
 
             nst <- as.integer(opts$optStarts)
             sd  <- as.integer(opts$seed)
