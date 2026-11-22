@@ -448,6 +448,9 @@ fam_run <- function(self, method, ck = function() NULL) {
         w <- sort(fit$w, decreasing = TRUE)
         for (u in names(w))
             self$results$weights$addRow(rowKey = u, values = list(unit = u, weight = as.numeric(w[[u]])))
+    } else {
+        # factor and low-rank models have no donor weights: hide the empty table
+        self$results$weights$setVisible(FALSE)
     }
 
     if (!is.null(cov) && method %in% c("penalized", "demeaned")) {

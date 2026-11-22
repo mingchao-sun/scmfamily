@@ -143,7 +143,7 @@ ascm_run <- function(self, ck = NULL) {
     for (j in seq_along(tq)) {
         i <- t0 + j
         self$results$effects$addRow(rowKey = as.character(tq[j]), values = list(
-            time = as.character(tq[j]), estimate = att[i], se = se_vec[i], lower = lb[i], upper = ub[i], p = pv[i]))
+            time = as.character(tq[j]), estimate = att[i], se = se_vec[i], lower = lb[i], upper = ub[i], p = pv[i]) |> nonan())
     }
     if (isTRUE(opts$showPath)) {
         pt <- self$results$pathTable
