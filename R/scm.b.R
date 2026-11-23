@@ -3,7 +3,7 @@
 # testable without jamovi. This file wires options to results and states.
 
 # Human-readable label for the p-value statistic.
-meth_label <- function(m) if (identical(m, "att")) "two-sided, |average gap|" else "one-sided, RMSPE ratio"
+meth_label <- function(m) if (identical(m, "att")) xl("two-sided, |average gap|") else xl("one-sided, RMSPE ratio")
 
 # Turn engine errors into jamovi messages.
 scm_guard <- function(expr) tryCatch(expr, error = function(e) jmvcore::reject(conditionMessage(e)))
@@ -37,13 +37,13 @@ scmClass <- R6::R6Class(
         .fillMain = function(fit, opts, units, pre, post) {
             tbl <- self$results$summary
             tbl$deleteRows()
-            tbl$addRow(rowKey = "pre",   values = list(metric = "RMSPE, pre-treatment",  value = fit$rmspe_pre))
-            tbl$addRow(rowKey = "post",  values = list(metric = "RMSPE, post-treatment", value = fit$rmspe_post))
-            tbl$addRow(rowKey = "ratio", values = list(metric = "Post / pre RMSPE ratio", value = fit$ratio))
-            tbl$addRow(rowKey = "att",   values = list(metric = "Average post-treatment gap (ATT)",
+            tbl$addRow(rowKey = "pre",   values = list(metric = xl("RMSPE, pre-treatment"),  value = fit$rmspe_pre))
+            tbl$addRow(rowKey = "post",  values = list(metric = xl("RMSPE, post-treatment"), value = fit$rmspe_post))
+            tbl$addRow(rowKey = "ratio", values = list(metric = xl("Post / pre RMSPE ratio"), value = fit$ratio))
+            tbl$addRow(rowKey = "att",   values = list(metric = xl("Average post-treatment gap (ATT)"),
                                                        value = scm_att(fit)))
             tbl$setNote("sample", sprintf(
-                "Donor pool: %d units. Pre-treatment periods: %d. Post-treatment periods: %d.",
+                xl("Donor pool: %d units. Pre-treatment periods: %d. Post-treatment periods: %d."),
                 length(units) - 1L, length(pre), length(post)))
 
             wt <- self$results$weights
@@ -67,28 +67,27 @@ scmClass <- R6::R6Class(
             pt$deleteRows()
             p_all <- scm_pvalue(plc, method = method)
             p_fil <- scm_pvalue(plc, max_pre_ratio = k, method = method)
-            pt$addRow(rowKey = "all", values = list(sample = "All placebos",
+            pt$addRow(rowKey = "all", values = list(sample = xl("All placebos"),
                 n = as.integer(p_all[["n_placebo"]]), p = p_all[["p"]]))
             pt$addRow(rowKey = "filtered", values = list(
-                sample = sprintf("Pre-fit RMSPE ≤ %s × treated", scm_fmt(k)),
+                sample = sprintf(xl("Pre-fit RMSPE ≤ %s × treated"), scm_fmt(k)),
                 n = as.integer(p_fil[["n_placebo"]]), p = p_fil[["p"]]))
-            pt$setNote("method", sprintf(paste(
-                "Statistic: %s. p is the share of placebos, counting the treated unit,",
-                "with a statistic at least as large as the treated unit's."), meth_label(method)))
+            pt$setNote("method", sprintf(xl("Statistic: %s. p is the share of placebos, counting the treated unit, with a statistic at least as large as the treated unit's."), meth_label(method)))
         },
 
         # Set up every row whose label is known before estimation.
         .init = function() {
+            scm_tr_set(self)
             opts <- self$options
             tbl <- self$results$summary
-            tbl$addRow(rowKey = "pre",   values = list(metric = "RMSPE, pre-treatment"))
-            tbl$addRow(rowKey = "post",  values = list(metric = "RMSPE, post-treatment"))
-            tbl$addRow(rowKey = "ratio", values = list(metric = "Post / pre RMSPE ratio"))
-            tbl$addRow(rowKey = "att",   values = list(metric = "Average post-treatment gap (ATT)"))
+            tbl$addRow(rowKey = "pre",   values = list(metric = xl("RMSPE, pre-treatment")))
+            tbl$addRow(rowKey = "post",  values = list(metric = xl("RMSPE, post-treatment")))
+            tbl$addRow(rowKey = "ratio", values = list(metric = xl("Post / pre RMSPE ratio")))
+            tbl$addRow(rowKey = "att",   values = list(metric = xl("Average post-treatment gap (ATT)")))
 
             pt <- self$results$permTable
-            pt$addRow(rowKey = "all", values = list(sample = "All placebos"))
-            pt$addRow(rowKey = "filtered", values = list(sample = "Pre-fit filtered"))
+            pt$addRow(rowKey = "all", values = list(sample = xl("All placebos")))
+            pt$addRow(rowKey = "filtered", values = list(sample = xl("Pre-fit filtered")))
 
             for (p in opts$predictors)
                 self$results$balance$addRow(rowKey = p, values = list(predictor = p))
@@ -120,6 +119,7 @@ scmClass <- R6::R6Class(
         },
 
         .run = function() {
+            scm_tr_set(self)
             opts <- self$options
             if (isTRUE(opts$showGuide))
                 self$results$guide$setContent(fam_guide_html("scm"))
@@ -167,11 +167,10 @@ scmClass <- R6::R6Class(
                 only <- private$.list(opts$looSubset)
                 if (length(only) == 0) only <- NULL else {
                     if (opts$treatedUnit %in% only)
-                        jmvcore::reject("The treated unit cannot be in the leave-one-out subset.")
+                        jmvcore::reject(xl("The treated unit cannot be in the leave-one-out subset."))
                     bad <- setdiff(only, units)
                     if (length(bad) > 0)
-                        jmvcore::reject(paste0("Unknown unit(s) in the leave-one-out subset: ",
-                                               paste(bad, collapse = ", ")))
+                        jmvcore::reject(sprintf(xl("Unknown unit(s) in the leave-one-out subset: %s"), paste(bad, collapse = ", ")))
                 }
             }
 
@@ -213,7 +212,7 @@ scmClass <- R6::R6Class(
                     function() scm_guard(scm_timing(Y, opts$treatedUnit, t0, offsets = timing,
                                                     X_fun = X_fun, starts = nst, seed = sd, checkpoint = ck)),
                     function(st) st$scenario,
-                    function(st) list(df = st, att = att_main, xlab = "Treatment year"))
+                    function(st) list(df = st, att = att_main, xlab = xl("Treatment year")))
 
             if (want("preLengthCheck", "preLengthFig"))
                 private$.runBlock("preLengthState", "preLengthTable", "preLengthPlot", "scenario",
@@ -221,7 +220,7 @@ scmClass <- R6::R6Class(
                     function() scm_guard(scm_prelength(Y, opts$treatedUnit, t0, drop = drops,
                                                        X_fun = X_fun, starts = nst, seed = sd, checkpoint = ck)),
                     function(st) st$scenario,
-                    function(st) list(df = st, att = att_main, xlab = "Last pre-treatment year used"))
+                    function(st) list(df = st, att = att_main, xlab = xl("Last pre-treatment year used")))
 
             if (want("intimeCheck", "intimeFig"))
                 private$.runBlock("intimeState", "intimeTable", "intimePlot", "scenario",
@@ -229,7 +228,7 @@ scmClass <- R6::R6Class(
                     function() scm_guard(scm_intime(Y, opts$treatedUnit, t0, offsets = intime,
                                                     X_fun = X_fun, starts = nst, seed = sd, checkpoint = ck)),
                     function(st) st$scenario,
-                    function(st) list(df = st, att = att_main, xlab = "Fake treatment year"))
+                    function(st) list(df = st, att = att_main, xlab = xl("Fake treatment year")))
         },
 
         # One robustness check: reuse the stored computation if its options did not change,
@@ -248,42 +247,49 @@ scmClass <- R6::R6Class(
         },
 
         .plotPaths = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_paths(image$state, ylab = self$options$outcome)
             TRUE
         },
 
         .plotGaps = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_gaps(image$state)
             TRUE
         },
 
         .plotWeights = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_weights(image$state$weights)
             TRUE
         },
 
         .plotLoo = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_loo(image$state$loo, image$state$att)
             TRUE
         },
 
         .plotTiming = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_scenario(image$state$df, image$state$att, image$state$xlab)
             TRUE
         },
 
         .plotPreLength = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_scenario(image$state$df, image$state$att, image$state$xlab)
             TRUE
         },
 
         .plotIntime = function(image, ggtheme, theme, ...) {
+            scm_tr_set(self)
             if (is.null(image$state)) return(FALSE)
             scm_plot_scenario(image$state$df, image$state$att, image$state$xlab)
             TRUE

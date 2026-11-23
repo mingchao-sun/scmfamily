@@ -356,11 +356,10 @@ asyn_covariates <- function(cov, times, t_int, units) {
     K <- dim(cov)[3]
     Z <- matrix(apply(cov[pre, units, , drop = FALSE], c(2, 3), mean, na.rm = TRUE),
                 length(units), K, dimnames = list(units, dimnames(cov)[[3]]))
-    if (any(!is.finite(Z))) stop("Some units are missing all covariate data in the pre-treatment periods.")
+    if (any(!is.finite(Z))) stop(xl("Some units are missing all covariate data in the pre-treatment periods."))
     zs <- apply(Z, 2, stats::sd)
     if (any(zs == 0))
-        stop(paste("The following covariates have no variation across units:",
-                   paste(colnames(Z)[zs == 0], collapse = ", ")))
+        stop(sprintf(xl("The following covariates have no variation across units: %s"), paste(colnames(Z)[zs == 0], collapse = ", ")))
     Z
 }
 

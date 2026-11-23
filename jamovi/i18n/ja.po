@@ -1,0 +1,2892 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-23 00:00:00+0900\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Language: ja\n"
+
+#: package.title
+msgid "Synthetic Control Family"
+msgstr "合成コントロール法ファミリー"
+
+#: package/analyses/scm.menuGroup
+#: package/analyses/pensc.menuGroup
+#: package/analyses/demsc.menuGroup
+#: package/analyses/ascm.menuGroup
+#: package/analyses/enet.menuGroup
+#: package/analyses/bscm.menuGroup
+#: package/analyses/ife.menuGroup
+#: package/analyses/mc.menuGroup
+#: package/analyses/sdid.menuGroup
+#: package/analyses/stagascm.menuGroup
+#: package/analyses/compare.menuGroup
+#: scm/options.menuGroup
+#: pensc/options.menuGroup
+#: demsc/options.menuGroup
+#: ascm/options.menuGroup
+#: enet/options.menuGroup
+#: bscm/options.menuGroup
+#: ife/options.menuGroup
+#: mc/options.menuGroup
+#: sdid/options.menuGroup
+#: stagascm/options.menuGroup
+#: compare/options.menuGroup
+msgid "SCM"
+msgstr "SCM"
+
+#: package/analyses/scm.title
+#: package/analyses/scm.menuTitle
+#: scm/options.title
+#: scm/options.menuTitle
+#: scm/ui.title
+#: scm/results.title
+msgid "Synthetic Control"
+msgstr "合成コントロール法"
+
+#: package/analyses/pensc.title
+#: package/analyses/pensc.menuTitle
+#: pensc/options.title
+#: pensc/options.menuTitle
+#: pensc/ui.title
+#: pensc/results.title
+msgid "Penalized Synthetic Control"
+msgstr "ペナルティ付き合成コントロール法（Penalized SC）"
+
+#: package/analyses/demsc.title
+#: package/analyses/demsc.menuTitle
+#: demsc/options.title
+#: demsc/options.menuTitle
+#: demsc/ui.title
+#: demsc/results.title
+msgid "Demeaned Synthetic Control"
+msgstr "平均除去合成コントロール法（Demeaned SC）"
+
+#: package/analyses/ascm.title
+#: package/analyses/ascm.menuTitle
+#: ascm/options.title
+#: ascm/options.menuTitle
+#: ascm/ui.title
+#: ascm/results.title
+msgid "Augmented Synthetic Control"
+msgstr "拡張合成コントロール法"
+
+#: package/analyses/enet.title
+#: package/analyses/enet.menuTitle
+#: enet/options.title
+#: enet/options.menuTitle
+#: enet/ui.title
+#: enet/results.title
+msgid "Elastic-Net Synthetic Control"
+msgstr "エラスティックネット合成コントロール法"
+
+#: package/analyses/bscm.title
+#: package/analyses/bscm.menuTitle
+#: bscm/options.title
+#: bscm/options.menuTitle
+#: bscm/ui.title
+#: bscm/results.title
+msgid "Bayesian Synthetic Control"
+msgstr "ベイズ合成コントロール法"
+
+#: package/analyses/ife.title
+#: package/analyses/ife.menuTitle
+#: ife/options.title
+#: ife/options.menuTitle
+#: ife/ui.title
+#: ife/results.title
+msgid "Interactive Fixed Effects (GSC)"
+msgstr "交差固定効果（一般化合成コントロール法）"
+
+#: package/analyses/mc.title
+#: package/analyses/mc.menuTitle
+#: mc/options.title
+#: mc/options.menuTitle
+#: mc/ui.title
+#: mc/results.title
+msgid "Matrix Completion"
+msgstr "行列補完法"
+
+#: package/analyses/sdid.title
+#: package/analyses/sdid.menuTitle
+#: sdid/options.title
+#: sdid/options.menuTitle
+#: sdid/ui.title
+#: sdid/results.title
+msgid "Synthetic Difference-in-Differences"
+msgstr "合成差の差法"
+
+#: package/analyses/stagascm.title
+#: stagascm/options.title
+#: stagascm/ui.title
+#: stagascm/results.title
+msgid "Staggered-Adoption Augmented Synthetic Control"
+msgstr "処置時点が異なる場合の拡張合成コントロール法"
+
+#: package/analyses/compare.title
+#: package/analyses/compare.menuTitle
+#: compare/options.title
+#: compare/options.menuTitle
+#: compare/ui.title
+#: compare/results.title
+msgid "Compare Estimators"
+msgstr "推定量の比較"
+
+#: package/analyses/stagascm.menuTitle
+#: stagascm/options.menuTitle
+msgid "Staggered Augmented SC"
+msgstr "処置時点が異なる拡張SC"
+
+#: package/analyses/compare.menuSubtitle
+#: compare/options.menuSubtitle
+msgid "Side-by-side results"
+msgstr "結果を並べて比較"
+
+#: ascm/options.outcome.title
+#: ascm/ui.label
+#: bscm/options.outcome.title
+#: bscm/ui.label
+#: compare/options.outcome.title
+#: compare/ui.label
+#: demsc/options.outcome.title
+#: demsc/ui.label
+#: enet/options.outcome.title
+#: enet/ui.label
+#: ife/options.outcome.title
+#: ife/ui.label
+#: mc/options.outcome.title
+#: mc/ui.label
+#: pensc/options.outcome.title
+#: pensc/ui.label
+#: scm/options.outcome.title
+#: scm/ui.label
+#: sdid/options.outcome.title
+#: sdid/ui.label
+#: stagascm/options.outcome.title
+#: stagascm/ui.label
+msgid "Outcome"
+msgstr "結果変数"
+
+#: ascm/options.unit.title
+#: ascm/ui.label
+#: bscm/options.unit.title
+#: bscm/ui.label
+#: compare/options.unit.title
+#: compare/ui.label
+#: demsc/options.unit.title
+#: demsc/ui.label
+#: enet/options.unit.title
+#: enet/ui.label
+#: ife/options.unit.title
+#: ife/ui.label
+#: mc/options.unit.title
+#: mc/ui.label
+#: pensc/options.unit.title
+#: pensc/ui.label
+#: scm/options.unit.title
+#: scm/ui.label
+#: sdid/options.unit.title
+#: sdid/ui.label
+#: stagascm/options.unit.title
+#: stagascm/ui.label
+msgid "Unit"
+msgstr "個体"
+
+#: ascm/options.time.title
+#: ascm/ui.label
+#: bscm/options.time.title
+#: bscm/ui.label
+#: compare/options.time.title
+#: compare/ui.label
+#: demsc/options.time.title
+#: demsc/ui.label
+#: enet/options.time.title
+#: enet/ui.label
+#: ife/options.time.title
+#: ife/ui.label
+#: mc/options.time.title
+#: mc/ui.label
+#: pensc/options.time.title
+#: pensc/ui.label
+#: scm/options.time.title
+#: scm/ui.label
+#: sdid/options.time.title
+#: sdid/ui.label
+#: stagascm/options.time.title
+#: stagascm/ui.label
+msgid "Time"
+msgstr "時点"
+
+#: ascm/ui.label
+#: demsc/ui.label
+#: ife/ui.label
+#: pensc/ui.label
+#: sdid/ui.label
+#: stagascm/ui.label
+msgid "Covariates"
+msgstr "共変量"
+
+#: ascm/options.treatedUnit.title
+#: ascm/ui.label
+#: bscm/options.treatedUnit.title
+#: bscm/ui.label
+#: compare/options.treatedUnit.title
+#: compare/ui.label
+#: demsc/options.treatedUnit.title
+#: demsc/ui.label
+#: enet/options.treatedUnit.title
+#: enet/ui.label
+#: ife/options.treatedUnit.title
+#: ife/ui.label
+#: mc/options.treatedUnit.title
+#: mc/ui.label
+#: pensc/options.treatedUnit.title
+#: pensc/ui.label
+#: scm/options.treatedUnit.title
+#: scm/ui.label
+#: sdid/options.treatedUnit.title
+#: sdid/ui.label
+msgid "Treated unit"
+msgstr "処置個体"
+
+#: ascm/ui.label
+#: sdid/ui.label
+msgid "Additional treated units"
+msgstr "追加の処置個体"
+
+#: ascm/options.treatmentTime.title
+#: ascm/ui.label
+#: bscm/options.treatmentTime.title
+#: bscm/ui.label
+#: compare/options.treatmentTime.title
+#: compare/ui.label
+#: demsc/options.treatmentTime.title
+#: demsc/ui.label
+#: enet/options.treatmentTime.title
+#: enet/ui.label
+#: ife/options.treatmentTime.title
+#: ife/ui.label
+#: mc/options.treatmentTime.title
+#: mc/ui.label
+#: pensc/options.treatmentTime.title
+#: pensc/ui.label
+#: scm/options.treatmentTime.title
+#: scm/ui.label
+#: sdid/options.treatmentTime.title
+#: sdid/ui.label
+msgid "First treated period"
+msgstr "最初の処置時点"
+
+#: ascm/ui.label
+#: bscm/ui.label
+#: compare/ui.label
+#: demsc/ui.label
+#: enet/ui.label
+#: ife/ui.label
+#: mc/ui.label
+#: pensc/ui.label
+#: scm/ui.label
+#: sdid/ui.label
+msgid "Exclude donors"
+msgstr "除外するドナー"
+
+#: ascm/ui.label
+#: bscm/ui.label
+#: demsc/ui.label
+#: enet/ui.label
+#: ife/ui.label
+#: mc/ui.label
+#: pensc/ui.label
+#: scm/ui.label
+#: sdid/ui.label
+#: stagascm/ui.label
+msgid "Estimation"
+msgstr "推定"
+
+#: ascm/options.lambdaText.title
+#: ascm/ui.label
+msgid "Ridge penalty (blank = cross-validation)"
+msgstr "リッジのペナルティ（空欄 = 交差検証）"
+
+#: ascm/options.infType.title
+#: ascm/ui.label
+#: bscm/ui.label
+#: compare/ui.label
+#: demsc/ui.label
+#: enet/ui.label
+#: ife/ui.label
+#: mc/ui.label
+#: pensc/ui.label
+#: sdid/ui.label
+#: stagascm/options.infType.title
+#: stagascm/ui.label
+msgid "Inference"
+msgstr "推測"
+
+#: ascm/options.alpha.title
+#: ascm/ui.label
+#: stagascm/options.alpha.title
+#: stagascm/ui.label
+msgid "Significance level"
+msgstr "有意水準"
+
+#: ascm/ui.label
+msgid "Random permutations"
+msgstr "ランダムな順列の数"
+
+#: ascm/ui.label
+msgid "Grid size"
+msgstr "グリッドの大きさ"
+
+#: ascm/options.seed.title
+#: ascm/ui.label
+#: compare/options.seed.title
+#: scm/options.seed.title
+#: scm/ui.label
+#: sdid/options.seed.title
+#: sdid/ui.label
+#: stagascm/options.seed.title
+#: stagascm/ui.label
+msgid "Random seed"
+msgstr "乱数のシード"
+
+#: ascm/ui.label
+#: bscm/ui.label
+#: compare/ui.label
+#: demsc/ui.label
+#: enet/ui.label
+#: ife/ui.label
+#: mc/ui.label
+#: pensc/ui.label
+#: scm/ui.label
+#: sdid/ui.label
+#: stagascm/ui.label
+msgid "Output"
+msgstr "出力"
+
+#: ascm/options.showHelp.title
+#: ascm/ui.label
+#: bscm/options.showHelp.title
+#: bscm/ui.label
+#: compare/options.showHelp.title
+#: compare/ui.label
+#: demsc/options.showHelp.title
+#: demsc/ui.label
+#: enet/options.showHelp.title
+#: enet/ui.label
+#: ife/options.showHelp.title
+#: ife/ui.label
+#: mc/options.showHelp.title
+#: mc/ui.label
+#: pensc/options.showHelp.title
+#: pensc/ui.label
+#: scm/options.showHelp.title
+#: scm/ui.label
+#: sdid/options.showHelp.title
+#: sdid/ui.label
+#: stagascm/options.showHelp.title
+#: stagascm/ui.label
+msgid "Method notes"
+msgstr "手法の注記"
+
+#: ascm/options.showGuide.title
+#: ascm/ui.label
+#: bscm/options.showGuide.title
+#: bscm/ui.label
+#: compare/options.showGuide.title
+#: compare/ui.label
+#: demsc/options.showGuide.title
+#: demsc/ui.label
+#: enet/options.showGuide.title
+#: enet/ui.label
+#: ife/options.showGuide.title
+#: ife/ui.label
+#: mc/options.showGuide.title
+#: mc/ui.label
+#: pensc/options.showGuide.title
+#: pensc/ui.label
+#: scm/options.showGuide.title
+#: scm/ui.label
+#: sdid/options.showGuide.title
+#: sdid/ui.label
+#: stagascm/options.showGuide.title
+#: stagascm/ui.label
+msgid "Data and setup guide"
+msgstr "データと設定のガイド"
+
+#: ascm/options.predictors.title
+#: demsc/options.predictors.title
+#: ife/options.predictors.title
+#: pensc/options.predictors.title
+#: sdid/options.predictors.title
+#: stagascm/options.predictors.title
+msgid "Covariates (optional)"
+msgstr "共変量（任意）"
+
+#: ascm/options.extraTreated.title
+#: sdid/options.extraTreated.title
+msgid "Additional treated units (comma-separated)"
+msgstr "追加の処置個体（カンマ区切り）"
+
+#: ascm/options.donorExclude.title
+#: bscm/options.donorExclude.title
+#: compare/options.donorExclude.title
+#: demsc/options.donorExclude.title
+#: enet/options.donorExclude.title
+#: ife/options.donorExclude.title
+#: mc/options.donorExclude.title
+#: pensc/options.donorExclude.title
+#: scm/options.donorExclude.title
+#: sdid/options.donorExclude.title
+msgid "Exclude donors (comma-separated)"
+msgstr "除外するドナー（カンマ区切り）"
+
+#: ascm/options.progfunc.title
+msgid "Outcome model"
+msgstr "結果のモデル"
+
+#: ascm/options.progfunc.options.ridge.title
+msgid "Ridge augmentation"
+msgstr "リッジによる拡張"
+
+#: ascm/options.progfunc.options.none.title
+msgid "None (synthetic control only)"
+msgstr "なし（合成コントロールのみ）"
+
+#: ascm/options.scm.title
+msgid "Use synthetic control weights"
+msgstr "合成コントロールの重みを使う"
+
+#: ascm/options.fixedeff.title
+msgid "Unit fixed effects (demean by pre-treatment mean)"
+msgstr "個体固定効果（処置前の平均を引く）"
+
+#: ascm/options.residualize.title
+msgid "Residualize covariates (instead of balancing them)"
+msgstr "共変量を残差化する（バランスさせる代わりに）"
+
+#: ascm/options.min1se.title
+msgid "Largest lambda within one SE of the CV minimum"
+msgstr "交差検証の最小値から1標準誤差以内で最大のlambda"
+
+#: ascm/options.infType.options.conformal.title
+msgid "Conformal"
+msgstr "コンフォーマル（Conformal）"
+
+#: ascm/options.infType.options.jackknife+.title
+msgid "Time jackknife+"
+msgstr "時間ジャックナイフ+"
+
+#: ascm/options.infType.options.jackknife.title
+#: stagascm/options.infType.options.jackknife.title
+msgid "Jackknife (leave one unit out)"
+msgstr "ジャックナイフ法（個体を1つずつ除く）"
+
+#: ascm/options.infType.options.none.title
+#: sdid/options.seMethod.options.none.title
+#: stagascm/options.infType.options.none.title
+msgid "None"
+msgstr "なし"
+
+#: ascm/options.conformalType.title
+msgid "Conformal permutations"
+msgstr "コンフォーマルの順列"
+
+#: ascm/options.conformalType.options.iid.title
+msgid "iid (random)"
+msgstr "iid（ランダム）"
+
+#: ascm/options.conformalType.options.block.title
+msgid "Moving block"
+msgstr "移動ブロック"
+
+#: ascm/options.nPerm.title
+msgid "Random permutations (iid)"
+msgstr "ランダムな順列（iid）"
+
+#: ascm/options.gridSize.title
+msgid "Grid size for intervals"
+msgstr "区間のグリッドの大きさ"
+
+#: ascm/options.showPath.title
+msgid "Period-by-period path table"
+msgstr "期ごとの経路の表"
+
+#: bscm/ui.label
+#: demsc/ui.label
+#: enet/ui.label
+#: ife/ui.label
+#: mc/ui.label
+#: pensc/ui.label
+#: scm/ui.label
+msgid "Pre-fit filter (max RMSPE ratio)"
+msgstr "処置前の当てはまりによる絞り込み（RMSPE比の上限）"
+
+#: bscm/ui.label
+msgid "Posterior draws (after burn-in)"
+msgstr "事後分布の抽出数（バーンイン後）"
+
+#: bscm/ui.label
+#: demsc/ui.label
+#: enet/ui.label
+#: ife/ui.label
+#: mc/ui.label
+#: pensc/ui.label
+msgid "Conformal inference"
+msgstr "コンフォーマル推測（Conformal inference）"
+
+#: bscm/options.placebo.title
+#: demsc/options.placebo.title
+#: enet/options.placebo.title
+#: ife/options.placebo.title
+#: mc/options.placebo.title
+#: pensc/options.placebo.title
+msgid "Permutation (placebo) inference"
+msgstr "順列（プラセボ）による推測"
+
+#: bscm/options.placeboPreRatio.title
+#: demsc/options.placeboPreRatio.title
+#: enet/options.placeboPreRatio.title
+#: ife/options.placeboPreRatio.title
+#: mc/options.placeboPreRatio.title
+#: pensc/options.placeboPreRatio.title
+#: scm/options.placeboPreRatio.title
+msgid "Pre-fit filter (max pre-RMSPE ratio)"
+msgstr "処置前の当てはまりによる絞り込み（処置前RMSPE比の上限）"
+
+#: bscm/options.showPath.title
+#: compare/options.showPath.title
+#: demsc/options.showPath.title
+#: enet/options.showPath.title
+#: ife/options.showPath.title
+#: mc/options.showPath.title
+#: pensc/options.showPath.title
+#: sdid/options.showPath.title
+msgid "Period-by-period table"
+msgstr "期ごとの表"
+
+#: bscm/options.bayesDraws.title
+msgid "Posterior draws (after burn-in equal to half)"
+msgstr "事後分布の抽出数（バーンインは半分）"
+
+#: bscm/options.conformal.title
+#: demsc/options.conformal.title
+#: enet/options.conformal.title
+#: ife/options.conformal.title
+#: mc/options.conformal.title
+#: pensc/options.conformal.title
+msgid "Conformal inference (Chernozhukov et al. 2021)"
+msgstr "コンフォーマル推測（Conformal inference；Chernozhukov et al. 2021）"
+
+#: compare/ui.label
+msgid "Methods to compare"
+msgstr "比較する手法"
+
+#: compare/ui.label
+msgid "Method settings"
+msgstr "手法の設定"
+
+#: compare/options.cmpScm.title
+msgid "Synthetic Control (classic)"
+msgstr "合成コントロール法（古典的）"
+
+#: compare/options.cmpPen.title
+msgid "Penalized"
+msgstr "ペナルティ付き（Penalized）"
+
+#: compare/options.cmpDem.title
+msgid "Demeaned"
+msgstr "平均除去（Demeaned）"
+
+#: compare/options.cmpAscm.title
+msgid "Augmented (ridge)"
+msgstr "拡張（リッジ）"
+
+#: compare/options.cmpEnet.title
+msgid "Elastic-Net"
+msgstr "エラスティックネット"
+
+#: compare/options.cmpBscm.title
+msgid "Bayesian"
+msgstr "ベイズ"
+
+#: compare/options.cmpIfe.title
+msgid "Interactive Fixed Effects"
+msgstr "交差固定効果"
+
+#: compare/options.cmpSdid.title
+msgid "SDID"
+msgstr "SDID"
+
+#: compare/options.inference.title
+msgid "Add each method's own uncertainty measure"
+msgstr "各手法に固有の不確実性の指標を加える"
+
+#: compare/options.lambda.title
+msgid "Penalized, penalty lambda"
+msgstr "ペナルティ付き：ペナルティlambda"
+
+#: compare/options.nFactors.title
+msgid "Interactive fixed effects, number of factors"
+msgstr "交差固定効果：因子の数"
+
+#: compare/options.mcLambda.title
+msgid "Matrix completion, nuclear-norm penalty (relative)"
+msgstr "行列補完法：核ノルムのペナルティ（相対値）"
+
+#: compare/options.bayesDraws.title
+msgid "Bayesian, posterior draws"
+msgstr "ベイズ：事後分布の抽出数"
+
+#: compare/options.optStarts.title
+msgid "Synthetic control, random starts"
+msgstr "合成コントロール法：ランダムな初期値の数"
+
+#: demsc/options.covWeight.title
+#: demsc/ui.label
+#: pensc/options.covWeight.title
+#: pensc/ui.label
+msgid "Covariate weight (relative to outcomes)"
+msgstr "共変量の重み（結果変数に対する相対値）"
+
+#: enet/ui.label
+msgid "Mixing alpha (0 ridge, 1 lasso)"
+msgstr "混合パラメータalpha（0はリッジ、1はラッソ）"
+
+#: enet/options.enetAlpha.title
+msgid "Elastic-net mixing alpha (0 ridge, 1 lasso)"
+msgstr "エラスティックネットの混合パラメータalpha（0はリッジ、1はラッソ）"
+
+#: enet/options.enetCV.title
+msgid "Choose alpha by cross-validation (0.1 to 0.9)"
+msgstr "alphaを交差検証で選ぶ（0.1から0.9）"
+
+#: ife/options.nFactors.title
+#: ife/ui.label
+msgid "Number of factors (r)"
+msgstr "因子の数（r）"
+
+#: mc/options.mcLambda.title
+#: mc/ui.label
+msgid "Nuclear-norm penalty (relative)"
+msgstr "核ノルムのペナルティ（相対値）"
+
+#: pensc/ui.label
+msgid "Penalty lambda (standardised units)"
+msgstr "ペナルティlambda（標準化した単位）"
+
+#: pensc/options.lambda.title
+msgid "Penalty lambda"
+msgstr "ペナルティlambda"
+
+#: scm/ui.label
+msgid "Predictors"
+msgstr "予測変数"
+
+#: scm/ui.label
+msgid "Random starts"
+msgstr "ランダムな初期値の数"
+
+#: scm/ui.label
+msgid "Placebo Test"
+msgstr "プラセボ検定"
+
+#: scm/ui.label
+msgid "Robustness Checks"
+msgstr "頑健性の確認"
+
+#: scm/ui.label
+msgid "Subset"
+msgstr "部分集合"
+
+#: scm/ui.label
+msgid "Offsets (years)"
+msgstr "ずらす年数"
+
+#: scm/ui.label
+msgid "Years dropped"
+msgstr "除く年数"
+
+#: scm/ui.label
+msgid "Years before treatment"
+msgstr "処置前の年数"
+
+#: scm/options.predictors.title
+msgid "Predictors (optional)"
+msgstr "予測変数（任意）"
+
+#: scm/options.placebo.title
+msgid "In-space placebo test"
+msgstr "空間のプラセボ検定"
+
+#: scm/options.looCheck.title
+msgid "Leave-one-out table"
+msgstr "1つ除く分析の表"
+
+#: scm/options.looFig.title
+msgid "Leave-one-out figure"
+msgstr "1つ除く分析の図"
+
+#: scm/options.timingCheck.title
+msgid "Treatment timing table"
+msgstr "処置時点の表"
+
+#: scm/options.timingFig.title
+msgid "Treatment timing figure"
+msgstr "処置時点の図"
+
+#: scm/options.preLengthCheck.title
+msgid "Pre-period length table"
+msgstr "処置前の期間の長さの表"
+
+#: scm/options.preLengthFig.title
+msgid "Pre-period length figure"
+msgstr "処置前の期間の長さの図"
+
+#: scm/options.intimeCheck.title
+msgid "In-time placebo table"
+msgstr "時間のプラセボの表"
+
+#: scm/options.intimeFig.title
+msgid "In-time placebo figure"
+msgstr "時間のプラセボの図"
+
+#: scm/options.optStarts.title
+msgid "Random starts for optimisation"
+msgstr "最適化のランダムな初期値の数"
+
+#: scm/options.timingOffsets.title
+msgid "Timing offsets (years)"
+msgstr "処置時点をずらす年数"
+
+#: scm/options.preLengthDrops.title
+msgid "Pre-period years dropped"
+msgstr "除く処置前の年数"
+
+#: scm/options.intimeOffsets.title
+msgid "In-time placebo offsets (years before treatment)"
+msgstr "時間のプラセボのずらし幅（処置の何年前か）"
+
+#: scm/options.looSubset.title
+msgid "Leave-one-out subset (comma-separated; empty = all donors)"
+msgstr "1つ除く分析の対象（カンマ区切り；空欄 = すべてのドナー）"
+
+#: scm/options.predictorStat.title
+msgid "Predictor summary (pre-treatment)"
+msgstr "予測変数の要約方法（処置前）"
+
+#: scm/options.predictorStat.options.mean.title
+msgid "Mean"
+msgstr "平均"
+
+#: scm/options.predictorStat.options.median.title
+msgid "Median"
+msgstr "中央値"
+
+#: scm/options.predictorStat.options.last.title
+msgid "Last pre-treatment value"
+msgstr "処置前の最後の値"
+
+#: scm/options.pValueMethod.title
+msgid "Permutation p-value statistic"
+msgstr "順列p値に使う統計量"
+
+#: scm/options.pValueMethod.options.ratio.title
+msgid "RMSPE ratio (one-sided)"
+msgstr "RMSPE比（片側）"
+
+#: scm/options.pValueMethod.options.att.title
+msgid "Absolute average gap (two-sided)"
+msgstr "平均の絶対差（両側）"
+
+#: sdid/ui.label
+msgid "Replications"
+msgstr "反復回数"
+
+#: sdid/options.estimator.title
+msgid "Estimator"
+msgstr "推定量"
+
+#: sdid/options.estimator.options.sdid.title
+msgid "Synthetic difference-in-differences"
+msgstr "合成差の差法"
+
+#: sdid/options.estimator.options.sc.title
+msgid "Synthetic control"
+msgstr "合成コントロール法"
+
+#: sdid/options.estimator.options.did.title
+msgid "Difference-in-differences"
+msgstr "差の差法"
+
+#: sdid/options.seMethod.title
+msgid "Standard error"
+msgstr "標準誤差"
+
+#: sdid/options.seMethod.options.placebo.title
+msgid "Placebo (Algorithm 4)"
+msgstr "プラセボ（アルゴリズム4）"
+
+#: sdid/options.seMethod.options.bootstrap.title
+msgid "Bootstrap (Algorithm 2)"
+msgstr "ブートストラップ（アルゴリズム2）"
+
+#: sdid/options.seMethod.options.jackknife.title
+msgid "Jackknife (Algorithm 3)"
+msgstr "ジャックナイフ（アルゴリズム3）"
+
+#: sdid/options.seReps.title
+msgid "Replications (placebo and bootstrap)"
+msgstr "反復回数（プラセボとブートストラップ）"
+
+#: stagascm/ui.label
+msgid "Treatment indicator (1 = treated)"
+msgstr "処置の指標（1 = 処置あり）"
+
+#: stagascm/ui.label
+msgid "First treated period (optional)"
+msgstr "最初の処置時点（任意）"
+
+#: stagascm/options.nuText.title
+#: stagascm/ui.label
+msgid "Pooling parameter nu (blank = automatic)"
+msgstr "プーリングのパラメータnu（空欄 = 自動）"
+
+#: stagascm/options.lambda.title
+#: stagascm/ui.label
+msgid "Ridge penalty on weights"
+msgstr "重みへのリッジのペナルティ"
+
+#: stagascm/ui.label
+msgid "Post-treatment periods (blank = all)"
+msgstr "処置後の期間（空欄 = すべて）"
+
+#: stagascm/ui.label
+msgid "Pre-treatment periods (blank = all)"
+msgstr "処置前の期間（空欄 = すべて）"
+
+#: stagascm/options.nBoot.title
+#: stagascm/ui.label
+msgid "Bootstrap replications"
+msgstr "ブートストラップの反復回数"
+
+#: stagascm/options.treatInd.title
+msgid "Treatment indicator (1 = treated, 0 = not)"
+msgstr "処置の指標（1 = 処置あり、0 = 処置なし）"
+
+#: stagascm/options.adoption.title
+msgid "First treated period (optional, blank for never-treated)"
+msgstr "最初の処置時点（任意、処置を受けない個体は空欄）"
+
+#: stagascm/options.fixedeff.title
+msgid "Unit fixed effects"
+msgstr "個体固定効果"
+
+#: stagascm/options.timeCohort.title
+msgid "Aggregate units by adoption time (time cohorts)"
+msgstr "導入時点ごとに個体をまとめる（時点別コホート）"
+
+#: stagascm/options.nLeads.title
+msgid "Post-treatment periods to estimate (blank = all)"
+msgstr "推定する処置後の期間（空欄 = すべて）"
+
+#: stagascm/options.nLags.title
+msgid "Pre-treatment periods to balance (blank = all)"
+msgstr "バランスさせる処置前の期間（空欄 = すべて）"
+
+#: stagascm/options.infType.options.bootstrap.title
+msgid "Wild bootstrap"
+msgstr "ワイルドブートストラップ"
+
+#: stagascm/options.showWeights.title
+msgid "Donor weights table"
+msgstr "ドナーの重みの表"
+
+#: ascm/results/notes.title
+#: bscm/results/notes.title
+#: compare/results/notes.title
+#: compare/results/summary/method.title
+#: demsc/results/notes.title
+#: enet/results/notes.title
+#: ife/results/notes.title
+#: mc/results/notes.title
+#: pensc/results/notes.title
+#: sdid/results/notes.title
+#: stagascm/results/notes.title
+msgid "Method"
+msgstr "手法"
+
+#: ascm/results/summary.title
+msgid "Average post-treatment effect and fit"
+msgstr "処置後の平均効果と当てはまり"
+
+#: ascm/results/summary/metric.title
+#: bscm/results/summary/metric.title
+#: demsc/results/summary/metric.title
+#: enet/results/summary/metric.title
+#: ife/results/summary/metric.title
+#: mc/results/summary/metric.title
+#: pensc/results/summary/metric.title
+#: scm/results/summary/metric.title
+#: sdid/results/summary/metric.title
+#: stagascm/results/summary/metric.title
+msgid "Metric"
+msgstr "指標"
+
+#: ascm/results/summary/value.title
+#: bscm/results/summary/value.title
+#: bscm/results/inference/value.title
+#: demsc/results/summary/value.title
+#: demsc/results/inference/value.title
+#: enet/results/summary/value.title
+#: enet/results/inference/value.title
+#: ife/results/summary/value.title
+#: ife/results/inference/value.title
+#: mc/results/summary/value.title
+#: mc/results/inference/value.title
+#: pensc/results/summary/value.title
+#: pensc/results/inference/value.title
+#: scm/results/summary/value.title
+#: sdid/results/summary/value.title
+#: stagascm/results/summary/value.title
+msgid "Value"
+msgstr "値"
+
+#: ascm/results/weights.title
+#: bscm/results/weights.title
+#: demsc/results/weights.title
+#: enet/results/weights.title
+#: ife/results/weights.title
+#: mc/results/weights.title
+#: pensc/results/weights.title
+#: scm/results/weights.title
+#: scm/results/weightsPlot.title
+#: stagascm/results/weights.title
+msgid "Donor weights"
+msgstr "ドナーの重み"
+
+#: ascm/results/weights/unit.title
+#: bscm/results/weights/unit.title
+#: demsc/results/weights/unit.title
+#: enet/results/weights/unit.title
+#: ife/results/weights/unit.title
+#: mc/results/weights/unit.title
+#: pensc/results/weights/unit.title
+#: scm/results/weights/unit.title
+#: stagascm/results/weights/donor.title
+msgid "Donor unit"
+msgstr "ドナー個体"
+
+#: ascm/results/weights/weight.title
+#: bscm/results/weights/weight.title
+#: demsc/results/weights/weight.title
+#: enet/results/weights/weight.title
+#: ife/results/weights/weight.title
+#: mc/results/weights/weight.title
+#: pensc/results/weights/weight.title
+#: scm/results/weights/weight.title
+#: sdid/results/weights/weight.title
+#: sdid/results/timeWeights/weight.title
+#: stagascm/results/weights/weight.title
+msgid "Weight"
+msgstr "重み"
+
+#: ascm/results/balance.title
+#: demsc/results/balance.title
+#: pensc/results/balance.title
+msgid "Covariate balance (pre-treatment means)"
+msgstr "共変量のバランス（処置前の平均）"
+
+#: ascm/results/balance/predictor.title
+#: demsc/results/balance/predictor.title
+#: ife/results/covCoef/covariate.title
+#: pensc/results/balance/predictor.title
+#: sdid/results/covCoef/covariate.title
+#: stagascm/results/balance/covariate.title
+msgid "Covariate"
+msgstr "共変量"
+
+#: ascm/results/balance/treated.title
+#: bscm/results/pathTable/treated.title
+#: compare/results/pathTable/treated.title
+#: demsc/results/balance/treated.title
+#: demsc/results/pathTable/treated.title
+#: enet/results/pathTable/treated.title
+#: ife/results/pathTable/treated.title
+#: mc/results/pathTable/treated.title
+#: pensc/results/balance/treated.title
+#: pensc/results/pathTable/treated.title
+#: scm/results/balance/treated.title
+msgid "Treated"
+msgstr "処置個体"
+
+#: ascm/results/balance/synthetic.title
+msgid "Weighted donors"
+msgstr "重みづけしたドナー"
+
+#: ascm/results/effects.title
+msgid "Effect by post-treatment period"
+msgstr "処置後の期間ごとの効果"
+
+#: ascm/results/effects/estimate.title
+#: ife/results/covCoef/estimate.title
+#: sdid/results/summary.title
+#: sdid/results/covCoef/estimate.title
+#: stagascm/results/event/estimate.title
+msgid "Estimate"
+msgstr "推定値"
+
+#: ascm/results/effects/se.title
+#: stagascm/results/units/se.title
+#: stagascm/results/event/se.title
+msgid "Std. error"
+msgstr "標準誤差"
+
+#: ascm/results/effects/lower.title
+#: stagascm/results/units/lower.title
+#: stagascm/results/event/lower.title
+msgid "Lower"
+msgstr "下限"
+
+#: ascm/results/effects/upper.title
+#: stagascm/results/units/upper.title
+#: stagascm/results/event/upper.title
+msgid "Upper"
+msgstr "上限"
+
+#: ascm/results/effects/p.title
+msgid "p"
+msgstr "p"
+
+#: ascm/results/pathTable.title
+#: bscm/results/pathTable.title
+#: demsc/results/pathTable.title
+#: enet/results/pathTable.title
+#: ife/results/pathTable.title
+#: mc/results/pathTable.title
+#: pensc/results/pathTable.title
+#: sdid/results/pathTable.title
+msgid "Period-by-period path"
+msgstr "期ごとの経路"
+
+#: ascm/results/pathTable/treated.title
+#: sdid/results/pathTable/treated.title
+msgid "Treated (average)"
+msgstr "処置個体（平均）"
+
+#: ascm/results/pathTable/synthetic.title
+#: bscm/results/pathTable/synthetic.title
+#: demsc/results/pathTable/synthetic.title
+#: enet/results/pathTable/synthetic.title
+#: ife/results/pathTable/synthetic.title
+#: mc/results/pathTable/synthetic.title
+#: pensc/results/pathTable/synthetic.title
+#: sdid/results/pathTable/synthetic.title
+msgid "Counterfactual"
+msgstr "反事実"
+
+#: ascm/results/pathTable/gap.title
+#: bscm/results/pathTable/gap.title
+#: demsc/results/pathTable/gap.title
+#: enet/results/pathTable/gap.title
+#: ife/results/pathTable/gap.title
+#: mc/results/pathTable/gap.title
+#: pensc/results/pathTable/gap.title
+#: sdid/results/pathTable/gap.title
+msgid "Gap"
+msgstr "差"
+
+#: ascm/results/pathsPlot.title
+#: bscm/results/pathsPlot.title
+#: demsc/results/pathsPlot.title
+#: enet/results/pathsPlot.title
+#: ife/results/pathsPlot.title
+#: mc/results/pathsPlot.title
+#: pensc/results/pathsPlot.title
+#: sdid/results/pathsPlot.title
+msgid "Treated vs counterfactual"
+msgstr "処置個体と反事実の比較"
+
+#: ascm/results/gapsPlot.title
+msgid "Estimated effect over time"
+msgstr "効果の推定値の推移"
+
+#: bscm/results/summary.title
+#: demsc/results/summary.title
+#: enet/results/summary.title
+#: ife/results/summary.title
+#: mc/results/summary.title
+#: pensc/results/summary.title
+msgid "Estimate and pre/post fit"
+msgstr "推定値と処置前後の当てはまり"
+
+#: bscm/results/inference.title
+#: demsc/results/inference.title
+#: enet/results/inference.title
+#: ife/results/inference.title
+#: mc/results/inference.title
+#: pensc/results/inference.title
+msgid "Permutation inference"
+msgstr "順列による推測"
+
+#: bscm/results/inference/metric.title
+#: demsc/results/inference/metric.title
+#: enet/results/inference/metric.title
+#: ife/results/inference/metric.title
+#: mc/results/inference/metric.title
+#: pensc/results/inference/metric.title
+msgid "Test"
+msgstr "検定"
+
+#: bscm/results/placeboTable.title
+#: demsc/results/placeboTable.title
+#: enet/results/placeboTable.title
+#: ife/results/placeboTable.title
+#: mc/results/placeboTable.title
+#: pensc/results/placeboTable.title
+msgid "Placebo units"
+msgstr "プラセボ個体"
+
+#: bscm/results/placeboTable/ratio.title
+#: demsc/results/placeboTable/ratio.title
+#: enet/results/placeboTable/ratio.title
+#: ife/results/placeboTable/ratio.title
+#: mc/results/placeboTable/ratio.title
+#: pensc/results/placeboTable/ratio.title
+msgid "Post/pre RMSPE"
+msgstr "処置後/処置前のRMSPE比"
+
+#: bscm/results/placeboTable/preRmspe.title
+#: compare/results/summary/rmspePre.title
+#: demsc/results/placeboTable/preRmspe.title
+#: enet/results/placeboTable/preRmspe.title
+#: ife/results/placeboTable/preRmspe.title
+#: mc/results/placeboTable/preRmspe.title
+#: pensc/results/placeboTable/preRmspe.title
+msgid "Pre RMSPE"
+msgstr "処置前のRMSPE"
+
+#: bscm/results/placeboTable/att.title
+#: compare/results/summary/att.title
+#: demsc/results/placeboTable/att.title
+#: enet/results/placeboTable/att.title
+#: ife/results/placeboTable/att.title
+#: mc/results/placeboTable/att.title
+#: pensc/results/placeboTable/att.title
+msgid "ATT"
+msgstr "ATT"
+
+#: bscm/results/placeboTable/included.title
+#: demsc/results/placeboTable/included.title
+#: enet/results/placeboTable/included.title
+#: ife/results/placeboTable/included.title
+#: mc/results/placeboTable/included.title
+#: pensc/results/placeboTable/included.title
+msgid "In filtered test"
+msgstr "絞り込み後の検定に含む"
+
+#: bscm/results/gapsPlot.title
+#: demsc/results/gapsPlot.title
+#: enet/results/gapsPlot.title
+#: ife/results/gapsPlot.title
+#: mc/results/gapsPlot.title
+#: pensc/results/gapsPlot.title
+msgid "Gap and placebo gaps"
+msgstr "差とプラセボの差"
+
+#: compare/results/summary.title
+msgid "Estimates by method"
+msgstr "手法ごとの推定値"
+
+#: compare/results/summary/rmspePost.title
+msgid "Post RMSPE"
+msgstr "処置後のRMSPE"
+
+#: compare/results/summary/ratio.title
+msgid "Post/pre ratio"
+msgstr "処置後/処置前の比"
+
+#: compare/results/summary/nw.title
+msgid "Donors used"
+msgstr "使ったドナーの数"
+
+#: compare/results/summary/se.title
+msgid "SE"
+msgstr "標準誤差"
+
+#: compare/results/summary/lower.title
+msgid "Lower 95%"
+msgstr "下限（95%）"
+
+#: compare/results/summary/upper.title
+msgid "Upper 95%"
+msgstr "上限（95%）"
+
+#: compare/results/summary/p.title
+#: scm/results/permTable/p.title
+msgid "p-value"
+msgstr "p値"
+
+#: compare/results/summary/basis.title
+msgid "Uncertainty based on"
+msgstr "不確実性の根拠"
+
+#: compare/results/pathTable.title
+msgid "Period-by-period counterfactuals"
+msgstr "期ごとの反事実"
+
+#: compare/results/pathsPlot.title
+msgid "Treated vs counterfactuals"
+msgstr "処置個体と反事実の比較"
+
+#: compare/results/gapsPlot.title
+msgid "Gaps by method"
+msgstr "手法ごとの差"
+
+#: compare/results/attPlot.title
+msgid "ATT by method"
+msgstr "手法ごとのATT"
+
+#: demsc/results/balance/synthetic.title
+#: pensc/results/balance/synthetic.title
+#: scm/results/balance/synthetic.title
+msgid "Synthetic"
+msgstr "合成コントロール"
+
+#: ife/results/covCoef.title
+#: sdid/results/covCoef.title
+msgid "Covariate coefficients"
+msgstr "共変量の係数"
+
+#: scm/results/notes.title
+msgid "Notes"
+msgstr "注記"
+
+#: scm/results/summary.title
+msgid "Pre- and post-treatment fit"
+msgstr "処置前後の当てはまり"
+
+#: scm/results/permTable.title
+msgid "Permutation test"
+msgstr "順列検定"
+
+#: scm/results/permTable/sample.title
+msgid "Placebo set"
+msgstr "プラセボの集合"
+
+#: scm/results/permTable/n.title
+msgid "Placebos"
+msgstr "プラセボの数"
+
+#: scm/results/balance.title
+msgid "Predictor balance"
+msgstr "予測変数のバランス"
+
+#: scm/results/balance/predictor.title
+msgid "Predictor"
+msgstr "予測変数"
+
+#: scm/results/pathsPlot.title
+msgid "Treated vs synthetic"
+msgstr "処置個体と合成コントロールの比較"
+
+#: scm/results/gapsPlot.title
+msgid "Gap in outcome"
+msgstr "結果変数の差"
+
+#: scm/results/looTable.title
+msgid "Leave-one-out donor robustness"
+msgstr "ドナーを1つ除く頑健性"
+
+#: scm/results/looTable/removed.title
+msgid "Removed donor"
+msgstr "除いたドナー"
+
+#: scm/results/looTable/att.title
+#: scm/results/timingTable/att.title
+#: scm/results/preLengthTable/att.title
+#: scm/results/intimeTable/att.title
+msgid "Average post-treatment gap"
+msgstr "処置後の平均の差"
+
+#: scm/results/looTable/ratio.title
+#: scm/results/timingTable/ratio.title
+#: scm/results/preLengthTable/ratio.title
+#: scm/results/intimeTable/ratio.title
+msgid "Post / pre RMSPE ratio"
+msgstr "処置後/処置前のRMSPE比"
+
+#: scm/results/looPlot.title
+msgid "Leave-one-out ATT"
+msgstr "1つ除く分析のATT"
+
+#: scm/results/timingTable.title
+#: scm/results/timingPlot.title
+msgid "Treatment timing sensitivity"
+msgstr "処置時点への感度"
+
+#: scm/results/timingTable/scenario.title
+#: scm/results/preLengthTable/scenario.title
+#: scm/results/intimeTable/scenario.title
+msgid "Scenario"
+msgstr "シナリオ"
+
+#: scm/results/preLengthTable.title
+#: scm/results/preLengthPlot.title
+msgid "Pre-period length sensitivity"
+msgstr "処置前の期間の長さへの感度"
+
+#: scm/results/intimeTable.title
+#: scm/results/intimePlot.title
+msgid "In-time placebo"
+msgstr "時間のプラセボ"
+
+#: scm/results/placeboState.title
+msgid "Placebo fits (internal)"
+msgstr "プラセボの当てはまり（内部用）"
+
+#: scm/results/looState.title
+msgid "Leave-one-out fits (internal)"
+msgstr "1つ除く分析の当てはまり（内部用）"
+
+#: scm/results/timingState.title
+msgid "Timing fits (internal)"
+msgstr "処置時点の当てはまり（内部用）"
+
+#: scm/results/preLengthState.title
+msgid "Pre-period fits (internal)"
+msgstr "処置前の期間の当てはまり（内部用）"
+
+#: scm/results/intimeState.title
+msgid "In-time fits (internal)"
+msgstr "時間のプラセボの当てはまり（内部用）"
+
+#: sdid/results/weights.title
+msgid "Unit weights (omega)"
+msgstr "個体の重み（omega）"
+
+#: sdid/results/weights/unit.title
+msgid "Control unit"
+msgstr "対照個体"
+
+#: sdid/results/timeWeights.title
+msgid "Time weights (lambda)"
+msgstr "時間の重み（lambda）"
+
+#: sdid/results/timeWeights/time.title
+msgid "Pre-treatment period"
+msgstr "処置前の期間"
+
+#: sdid/results/effectCurve.title
+msgid "Effect curve (post-treatment periods)"
+msgstr "効果の曲線（処置後の期間）"
+
+#: sdid/results/effectCurve/effect.title
+msgid "Effect"
+msgstr "効果"
+
+#: sdid/results/gapsPlot.title
+msgid "Gap between treated and counterfactual"
+msgstr "処置個体と反事実の差"
+
+#: stagascm/results/summary.title
+msgid "Overall estimate and balance"
+msgstr "全体の推定値とバランス"
+
+#: stagascm/results/units.title
+msgid "Effect by treated unit (or adoption cohort)"
+msgstr "処置個体（または導入コホート）ごとの効果"
+
+#: stagascm/results/units/att.title
+msgid "Average post-treatment effect"
+msgstr "処置後の平均効果"
+
+#: stagascm/results/event.title
+msgid "Average effect by event time"
+msgstr "イベント時間ごとの平均効果"
+
+#: stagascm/results/event/k.title
+msgid "Periods since adoption"
+msgstr "導入からの期間数"
+
+#: stagascm/results/balance.title
+msgid "Covariate imbalance after weighting"
+msgstr "重みづけ後の共変量の不均衡"
+
+#: stagascm/results/balance/average.title
+msgid "Average over treated units"
+msgstr "処置個体にわたる平均"
+
+#: stagascm/results/eventPlot.title
+msgid "Event-study plot"
+msgstr "イベントスタディのプロット"
+
+#: R code
+msgid "Average treatment effect on the treated (ATT)"
+msgstr "処置を受けた個体への平均処置効果（ATT）"
+
+#: R code
+msgid "RMSPE, pre-treatment"
+msgstr "RMSPE（処置前）"
+
+#: R code
+msgid "RMSPE, post-treatment"
+msgstr "RMSPE（処置後）"
+
+#: R code
+msgid "ATT 95% credible interval, lower"
+msgstr "ATTの95%信用区間の下限"
+
+#: R code
+msgid "ATT 95% credible interval, upper"
+msgstr "ATTの95%信用区間の上限"
+
+#: R code
+msgid "Elastic-net mixing alpha (selected)"
+msgstr "エラスティックネットの混合パラメータalpha（選択値）"
+
+#: R code
+msgid "Elastic-net penalty lambda (selected, paper scale)"
+msgstr "エラスティックネットのペナルティlambda（選択値、論文の尺度）"
+
+#: R code
+msgid "Intercept"
+msgstr "切片"
+
+#: R code
+msgid "Donors with nonzero weight"
+msgstr "重みが0でないドナーの数"
+
+#: R code
+msgid "Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)"
+msgstr "コンフォーマルp値、ATT = 0（Chernozhukov et al., 2021）"
+
+#: R code
+msgid "Conformal 95% interval, lower"
+msgstr "コンフォーマル95%区間の下限"
+
+#: R code
+msgid "Conformal 95% interval, upper"
+msgstr "コンフォーマル95%区間の上限"
+
+#: R code
+msgid "Permutation p, RMSPE ratio (all donors)"
+msgstr "順列p値、RMSPE比（全ドナー）"
+
+#: R code
+msgid "Permutation p, |ATT| (two-sided)"
+msgstr "順列p値、|ATT|（両側）"
+
+#: R code
+msgid "Placebo units kept by the pre-fit filter"
+msgstr "当てはまりの絞り込みで残ったプラセボ個体の数"
+
+#: R code
+msgid "No placebo fits could be computed."
+msgstr "プラセボの当てはめを計算できませんでした。"
+
+#: R code
+msgid "Treated unit vs counterfactual"
+msgstr "処置個体と反事実の比較"
+
+#: R code
+msgid "Gap: treated minus counterfactual"
+msgstr "差：処置個体 − 反事実"
+
+#: R code
+msgid "yes"
+msgstr "はい"
+
+#: R code
+msgid "no"
+msgstr "いいえ"
+
+#: R code
+msgid "Permutation p, RMSPE ratio (pre-fit filter %.1f)"
+msgstr "順列p値、RMSPE比（当てはまりの絞り込み %.1f）"
+
+#: R code
+msgid "%s (treated)"
+msgstr "%s（処置個体）"
+
+#: R code
+msgid "Gap in %s"
+msgstr "%sの差"
+
+#: R code
+msgid "Average post-treatment gap (ATT)"
+msgstr "処置後の平均の差（ATT）"
+
+#: R code
+msgid "All placebos"
+msgstr "すべてのプラセボ"
+
+#: R code
+msgid "Pre-fit filtered"
+msgstr "当てはまりで絞り込み後"
+
+#: R code
+msgid "Treatment year"
+msgstr "処置年"
+
+#: R code
+msgid "Last pre-treatment year used"
+msgstr "使った処置前の最後の年"
+
+#: R code
+msgid "Fake treatment year"
+msgstr "偽の処置年"
+
+#: R code
+msgid "two-sided, |average gap|"
+msgstr "両側、|平均の差|"
+
+#: R code
+msgid "one-sided, RMSPE ratio"
+msgstr "片側、RMSPE比"
+
+#: R code
+msgid "Donor pool: %d units. Pre-treatment periods: %d. Post-treatment periods: %d."
+msgstr "ドナープール：%d個体。処置前の期間：%d。処置後の期間：%d。"
+
+#: R code
+msgid "Pre-fit RMSPE ≤ %s × treated"
+msgstr "処置前RMSPE ≤ 処置個体の%s倍"
+
+#: R code
+msgid "Statistic: %s. p is the share of placebos, counting the treated unit, with a statistic at least as large as the treated unit's."
+msgstr "統計量：%s。pは、処置個体を含めたプラセボのうち、統計量が処置個体以上のものの割合です。"
+
+#: R code
+msgid "Treatment year %s"
+msgstr "処置年 %s"
+
+#: R code
+msgid "Drop last %s pre-treatment period(s)"
+msgstr "処置前の最後の%s期間を除く"
+
+#: R code
+msgid "Fake treatment year %s"
+msgstr "偽の処置年 %s"
+
+#: R code
+msgid "Gap (treated - synthetic)"
+msgstr "差（処置個体 − 合成コントロール）"
+
+#: R code
+msgid "Leave-one-out"
+msgstr "1つ除く分析"
+
+#: R code
+msgid "Dashed line: full-sample ATT."
+msgstr "破線：全標本のATT。"
+
+#: R code
+msgid "Robustness check"
+msgstr "頑健性の確認"
+
+#: R code
+msgid "Grey lines: placebo gaps with pre-fit RMSPE <= %g x treated (%d shown)."
+msgstr "灰色の線：処置前RMSPEが処置個体の%g倍以下のプラセボの差（%d本を表示）。"
+
+#: R code
+msgid "Average post-treatment effect (ATT)"
+msgstr "処置後の平均効果（ATT）"
+
+#: R code
+msgid "Standard error (jackknife)"
+msgstr "標準誤差（ジャックナイフ法）"
+
+#: R code
+msgid "p-value, average effect = 0 (conformal)"
+msgstr "p値、平均効果 = 0（コンフォーマル）"
+
+#: R code
+msgid "Ridge penalty (lambda)"
+msgstr "リッジのペナルティ（lambda）"
+
+#: R code
+msgid "Pre-treatment L2 imbalance"
+msgstr "処置前のL2不均衡"
+
+#: R code
+msgid "L2 imbalance, scaled by uniform weights"
+msgstr "L2不均衡（一様な重みで基準化）"
+
+#: R code
+msgid "%s interval, lower (%s)"
+msgstr "%s区間の下限（%s）"
+
+#: R code
+msgid "%s interval, upper (%s)"
+msgstr "%s区間の上限（%s）"
+
+#: R code
+msgid "conformal"
+msgstr "コンフォーマル"
+
+#: R code
+msgid "time jackknife+"
+msgstr "時間ジャックナイフ+"
+
+#: R code
+msgid "jackknife"
+msgstr "ジャックナイフ法"
+
+#: R code
+msgid "none"
+msgstr "なし"
+
+#: R code
+msgid "permutation, post/pre RMSPE ratio (all donors)"
+msgstr "順列、処置後/処置前のRMSPE比（全ドナー）"
+
+#: R code
+msgid "posterior 95% credible interval"
+msgstr "事後分布の95%信用区間"
+
+#: R code
+msgid "conformal p-value, average effect = 0 (no interval for the average)"
+msgstr "コンフォーマルp値、平均効果 = 0（平均の区間なし）"
+
+#: R code
+msgid "placebo standard error, normal approximation"
+msgstr "プラセボの標準誤差、正規近似"
+
+#: R code
+msgid "Treated unit vs counterfactuals"
+msgstr "処置個体と各反事実の比較"
+
+#: R code
+msgid "95% interval (if available)"
+msgstr "95%区間（ある場合）"
+
+#: R code
+msgid "Treated units"
+msgstr "処置個体の数"
+
+#: R code
+msgid "Never-treated donor units"
+msgstr "処置を受けないドナー個体の数"
+
+#: R code
+msgid "Pooling parameter nu"
+msgstr "プーリングのパラメータnu"
+
+#: R code
+msgid "Pooled pre-treatment imbalance (global L2)"
+msgstr "プールした処置前の不均衡（全体のL2）"
+
+#: R code
+msgid "Global L2, scaled by uniform weights"
+msgstr "全体のL2（一様な重みで基準化）"
+
+#: R code
+msgid "Individual imbalance (L2)"
+msgstr "個別の不均衡（L2）"
+
+#: R code
+msgid "Individual L2, scaled by uniform weights"
+msgstr "個別のL2（一様な重みで基準化）"
+
+#: R code
+msgid "Effect on %s"
+msgstr "%sへの効果"
+
+#: R code
+msgid "Standard error (%s)"
+msgstr "標準誤差（%s）"
+
+#: R code
+msgid "%s interval, lower"
+msgstr "%s区間の下限"
+
+#: R code
+msgid "%s interval, upper"
+msgstr "%s区間の上限"
+
+#: R code
+msgid "95% CI, lower (normal approximation)"
+msgstr "95%信頼区間の下限（正規近似）"
+
+#: R code
+msgid "95% CI, upper (normal approximation)"
+msgstr "95%信頼区間の上限（正規近似）"
+
+#: R code
+msgid "Two-sided p-value"
+msgstr "両側p値"
+
+#: R code (notes)
+msgid "<h2>Data</h2>"
+msgstr "<h2>データ</h2>"
+
+#: R code (notes)
+msgid "<p>The data must be a <strong>balanced panel in long format</strong>: one row per unit and period, with an outcome value for every unit in every period.</p><ul>"
+msgstr "<p>データは<strong>long形式の均衡パネル</strong>でなければなりません。1つの個体・1つの期間につき1行とし、すべての個体について、すべての期間に結果変数の値が必要です。</p><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Outcome</strong>: numeric variable to analyse.</li>"
+msgstr "<li><strong>結果変数</strong>：分析する数値変数。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Unit</strong>: identifier of the cross-sectional unit (for example, state name).</li>"
+msgstr "<li><strong>個体</strong>：横断面の個体を識別する変数（例：州の名前）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Time</strong>: period variable, numeric years or consecutive period indices.</li>"
+msgstr "<li><strong>時点</strong>：期間を表す変数。数値の年か、連続する期間番号を使います。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Treated unit</strong>: the unit that receives the treatment. All other units form the donor pool.</li>"
+msgstr "<li><strong>処置個体</strong>：処置を受ける個体。それ以外のすべての個体がドナープールになります。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Additional treated units</strong>: further units treated in the same first period, comma-separated. Their outcomes are averaged with the main treated unit.</li>"
+msgstr "<li><strong>追加の処置個体</strong>：同じ最初の処置時点に処置を受けた別の個体（カンマ区切り）。これらの結果変数は主たる処置個体と平均されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>First treated period</strong>: the first period in which the treatment is in effect. Earlier periods are pre-treatment; this period and later ones are post-treatment.</li>"
+msgstr "<li><strong>最初の処置時点</strong>：処置が効力を持つ最初の期間。それより前の期間は処置前、この期間以降は処置後です。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Exclude donors</strong>: comma-separated units removed from the donor pool in all analyses (for example units with confounding policies). The treated unit cannot be excluded.</li>"
+msgstr "<li><strong>除外するドナー</strong>：すべての分析でドナープールから外す個体（カンマ区切り。例：交絡する政策のある個体）。処置個体は除外できません。</li>"
+
+#: R code (notes)
+msgid "<h2>Permutation (placebo) inference</h2>"
+msgstr "<h2>順列（プラセボ）による推測</h2>"
+
+#: R code (notes)
+msgid "<p>Each donor is treated as if it were the treated unit and the same estimator is re-run on the remaining donors. The treated unit's result is compared with this placebo distribution.</p><ul>"
+msgstr "<p>各ドナーを処置個体であるかのように扱い、残りのドナーに対して同じ推定量を実行し直します。処置個体の結果を、このプラセボの分布と比較します。</p><ul>"
+
+#: R code (notes)
+msgid "<li><strong>RMSPE-ratio p-value (one-sided)</strong>: share of units, counting the treated unit, whose post/pre-treatment RMSPE ratio is at least as large as the treated unit's.</li>"
+msgstr "<li><strong>RMSPE比のp値（片側）</strong>：処置個体を含めた個体のうち、処置後/処置前のRMSPE比が処置個体以上のものの割合。</li>"
+
+#: R code (notes)
+msgid "<li><strong>|ATT| p-value (two-sided)</strong>: the same with the absolute average effect.</li>"
+msgstr "<li><strong>|ATT|のp値（両側）</strong>：平均効果の絶対値を使って同様に求めたもの。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Pre-fit filter (max RMSPE ratio)</strong>: placebo units whose pre-treatment RMSPE exceeds this multiple of the treated unit's are left out of the filtered p-value, because a poor pre-treatment fit makes the ratio uninformative. The default is 2.</li></ul>"
+msgstr "<li><strong>処置前の当てはまりによる絞り込み（RMSPE比の上限）</strong>：処置前のRMSPEが処置個体の処置前RMSPEのこの倍数を超えるプラセボ個体は、絞り込み後のp値から除きます。処置前の当てはまりが悪いと比が意味を持たなくなるためです。既定値は2です。</li></ul>"
+
+#: R code (notes)
+msgid "<p>The smallest attainable p-value is 1 divided by the number of units, so power is low with few donors. The placebo table lists every unit's ratio, pre-treatment RMSPE and ATT.</p>"
+msgstr "<p>達成できる最小のp値は、個体数分の1です。そのため、ドナーが少ないと検出力は低くなります。プラセボの表には、すべての個体について比、処置前RMSPE、ATTを載せています。</p>"
+
+#: R code (notes)
+msgid "<h2>Conformal inference</h2>"
+msgstr "<h2>コンフォーマル推測</h2>"
+
+#: R code (notes)
+msgid "<p>Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values. "
+msgstr "<p>Chernozhukov, Wuthrich and Zhu (2021)。効果をある帰無値に固定し、すべての期間で反事実を推定し直して、処置後の残差の大きさを、残差系列を巡回的にずらしたものと比較します。報告されるp値は平均効果がゼロであるという仮説の検定で、95%区間は、効果の値の格子上でこの検定を反転して求めます。 "
+
+#: R code (notes)
+msgid "<h2>Results and output options</h2><ul>"
+msgstr "<h2>結果と出力オプション</h2><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Estimate and fit</strong>: the average post-treatment effect (ATT), pre- and post-treatment RMSPE and their ratio.</li>"
+msgstr "<li><strong>推定値と当てはまり</strong>：処置後の平均効果（ATT）、処置前後のRMSPEとその比。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Donor weights</strong>: weight on each donor, largest first.</li>"
+msgstr "<li><strong>ドナーの重み</strong>：各ドナーの重み（大きい順）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Treated vs counterfactual</strong> and <strong>Gap</strong> plots: the outcome path against the estimated counterfactual, and their difference over time; placebo gaps appear in grey when permutation inference is on.</li>"
+msgstr "<li><strong>処置個体と反事実の比較</strong>図と<strong>差</strong>の図：結果変数の経路と推定した反事実、およびその差の推移。順列による推測をオンにすると、プラセボの差が灰色で表示されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Period-by-period table</strong>: treated outcome, counterfactual and gap for every period.</li>"
+msgstr "<li><strong>期ごとの表</strong>：各期間の処置個体の結果変数、反事実、差。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Method notes</strong> (this text) and <strong>Data and setup guide</strong>: shown at the top of the results when ticked.</li></ul>"
+msgstr "<li><strong>手法の注記</strong>（この文章）と<strong>データと設定のガイド</strong>：チェックを入れると、結果の先頭に表示されます。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Covariates</strong> (optional): each covariate is averaged over the pre-treatment periods for every unit (missing years are skipped), standardised across units and balanced together with the pre-treatment outcomes. <strong>Covariate weight</strong> sets the weight of the whole covariate block relative to the outcome block: 0 ignores the covariates, 1 gives both blocks equal total weight.</li>"
+msgstr "<li><strong>共変量</strong>（任意）：各共変量を、個体ごとに処置前の期間で平均し（欠測の年は飛ばします）、個体間で標準化して、処置前の結果変数と一緒にバランスさせます。<strong>共変量の重み</strong>は、共変量のブロック全体の、結果変数のブロックに対する重みを決めます。0なら共変量を無視し、1なら2つのブロックの合計の重みが等しくなります。</li>"
+
+#: R code (notes)
+msgid "Abadie and L'Hour (2021). Donor weights are non-negative and sum to one, and they minimise the squared pre-treatment gap to the treated unit plus a penalty on the distance between the treated unit and each donor with positive weight. The penalty discourages weights on donors that resemble the treated unit only in combination, and makes the solution unique."
+msgstr "Abadie and L'Hour (2021)。ドナーの重みは非負で合計が1になり、処置前の処置個体との差の2乗に、処置個体と、正の重みを持つ各ドナーとの距離に対するペナルティを加えたものを最小にします。このペナルティにより、組み合わせたときだけ処置個体に似るドナーに重みが乗ることが抑えられ、解が一意になります。"
+
+#: R code (notes)
+msgid "<h2>Estimation</h2><ul>"
+msgstr "<h2>推定</h2><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Penalty lambda (standardised units)</strong>: outcomes are standardised by their SD across the donors, and lambda is in those units. It multiplies the sum, over donors, of weight times squared distance to the treated unit, in the objective of the paper (squared gap plus lambda times that sum). The <em>pensynth</em> package halves the squared gap, so its lambda is half of this one. Lambda = 0 gives the ordinary synthetic control; larger values move towards nearest-neighbour matching. Report results for several values.</li>"
+msgstr "<li><strong>ペナルティlambda（標準化した単位）</strong>：結果変数はドナー間の標準偏差で標準化され、lambdaはその単位で表されます。論文の目的関数（差の2乗にlambdaを掛けた和を加えたもの）では、lambdaは、ドナーごとの「重み × 処置個体との距離の2乗」の合計に掛かります。<em>pensynth</em>パッケージは差の2乗を半分にしているため、そのlambdaはここでの値の半分になります。lambda = 0なら通常の合成コントロール法になり、値を大きくすると最近傍マッチングに近づきます。複数の値で結果を報告してください。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Covariate weight (relative to outcomes)</strong>: see Covariates above.</li></ul>"
+msgstr "<li><strong>共変量の重み（結果変数に対する相対値）</strong>：上の「共変量」を参照。</li></ul>"
+
+#: R code (notes)
+msgid "Available for this estimator."
+msgstr "この推定量で使えます。"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>With many pre-treatment periods, outcome lags usually carry most of the information, and covariates change the weights little.</li><li>Permutation inference reruns the estimator for every donor and takes longer with many donors.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>処置前の期間が多いと、結果変数のラグが情報の大半を担うことが多く、共変量による重みの変化は小さくなります。</li><li>順列による推測は、すべてのドナーについて推定量を実行し直すため、ドナーが多いと時間がかかります。</li></ul>"
+
+#: R code (notes)
+msgid "Ferman and Pinto (2021). Each unit's pre-treatment mean is removed before the simplex weights are fitted, so donors can match the treated unit's trend even when their levels differ. The counterfactual adds back the treated unit's pre-treatment mean."
+msgstr "Ferman and Pinto (2021)。シンプレックス制約の重みを当てはめる前に、各個体の処置前の平均を引きます。そのため、水準が違っていても、ドナーは処置個体のトレンドに合わせられます。反事実には、処置個体の処置前の平均を足し戻します。"
+
+#: R code (notes)
+msgid "<li>There is no tuning parameter for the weights; they solve a constrained least-squares problem on the demeaned pre-treatment outcomes. Without covariates the result equals <em>augsynth</em> with unit fixed effects and no outcome model.</li>"
+msgstr "<li>重みには調整パラメータがなく、平均を引いた処置前の結果変数に対する制約付き最小二乗問題の解になります。共変量がなければ、結果は<em>augsynth</em>で個体固定効果を入れ、結果のモデルを使わない場合と一致します。</li>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>Use this version when the treated unit's level lies outside the range of the donors but its trend is similar.</li><li>The demeaned estimator is not invariant to which pre-treatment periods are used, so check that the result is stable when the window changes.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>処置個体の水準がドナーの範囲の外にあるが、トレンドは似ているときに、この版を使います。</li><li>平均除去による推定量は、どの処置前の期間を使うかに対して不変ではありません。期間の取り方を変えても結果が安定しているか確認してください。</li></ul>"
+
+#: R code (notes)
+msgid "Interactive Fixed Effects (Generalized Synthetic Control)"
+msgstr "交差固定効果（一般化合成コントロール法）"
+
+#: R code (notes)
+msgid "Xu (2017). Two-way fixed effects and r latent factors are estimated from the donor pool only. The treated unit's factor loadings come from a regression of its pre-treatment outcomes on the factors, and the counterfactual is built from them. This is the control-only version; it does not cross-validate the number of factors."
+msgstr "Xu (2017)。2元配置の固定効果とr個の潜在因子を、ドナープールだけから推定します。処置個体の因子負荷量は、処置前の結果変数を因子に回帰して求め、反事実はそれから作ります。これは対照のみを使う版で、因子の数は交差検証で選びません。"
+
+#: R code (notes)
+msgid "<li><strong>Covariates</strong> (optional): time-varying regressors with one coefficient common to all units, estimated jointly with the factors by alternating least squares and SVD. They must be observed in <em>every period for every unit</em> and must not be affected by the treatment, otherwise they absorb part of the effect. Their estimates appear in the covariate coefficient table.</li>"
+msgstr "<li><strong>共変量</strong>（任意）：すべての個体で係数が共通の、時間とともに変わる説明変数。交互最小二乗法と特異値分解（SVD）により、因子と同時に推定します。<em>すべての個体について、すべての期間で</em>観測されていて、処置の影響を受けていないことが必要です。そうでないと、効果の一部を吸収してしまいます。推定値は共変量の係数の表に表示されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Number of factors (r)</strong>: at least 1 and at most the number of pre-treatment periods minus 2. Compare several values; a value that is too small leaves common shocks unexplained, one that is too large over-fits the pre-treatment period. For a fixed r and no covariates the estimates equal those of the <em>gsynth</em> package (two-way fixed effects, no cross-validation).</li></ul>"
+msgstr "<li><strong>因子の数（r）</strong>：1以上、処置前の期間の数から2を引いた値以下。複数の値を比べてください。小さすぎると共通のショックが説明されずに残り、大きすぎると処置前の期間に過剰に当てはまります。rを固定し共変量がない場合、推定値は<em>gsynth</em>パッケージ（2元配置の固定効果、交差検証なし）と一致します。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>No donor weights are reported because the estimator is a factor model, not a weighted average of donors.</li><li>Factors are only identified up to rotation, so compare the fit and the effect, not the factors themselves.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>この推定量は因子モデルであり、ドナーの加重平均ではないため、ドナーの重みは報告されません。</li><li>因子は回転の不定性を除いてしか識別されないので、因子そのものではなく、当てはまりと効果を比べてください。</li></ul>"
+
+#: R code (notes)
+msgid "Doudchenko and Imbens (2016). Weights are unrestricted: they may be negative, need not sum to one, and an intercept is included. The weights come from an elastic-net regression of the treated unit's pre-treatment outcomes on the donors' outcomes."
+msgstr "Doudchenko and Imbens (2016)。重みには制約がなく、負でもよく、合計が1でなくてもよく、切片を含みます。重みは、処置個体の処置前の結果変数をドナーの結果変数に回帰するエラスティックネットから得られます。"
+
+#: R code (notes)
+msgid "<li><strong>Choose alpha by cross-validation (0.1 to 0.9)</strong>: on (default), alpha and the penalty lambda are chosen jointly as in the paper: each donor in turn is treated as the pseudo-treated unit, its pre-treatment outcomes are fitted on the other donors, and the squared prediction error in the post-treatment periods is averaged over donors; the pair with the smallest error is used. Off, alpha is fixed and only lambda is chosen this way.</li>"
+msgstr "<li><strong>alphaを交差検証で選ぶ（0.1から0.9）</strong>：オン（既定）のとき、alphaとペナルティlambdaを、論文と同じく同時に選びます。各ドナーを順に疑似的な処置個体として扱い、その処置前の結果変数を他のドナーで当てはめて、処置後の期間の予測誤差の2乗をドナー間で平均し、最も小さくなる組を使います。オフのときは、alphaを固定し、lambdaだけをこの方法で選びます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Mixing alpha (0 ridge, 1 lasso)</strong>: used when cross-validation of alpha is off. 0 is pure ridge (many small weights), 1 is pure lasso (few non-zero weights).</li></ul>"
+msgstr "<li><strong>混合パラメータalpha（0はリッジ、1はラッソ）</strong>：alphaの交差検証がオフのときに使います。0は純粋なリッジ（小さな重みが多数）、1は純粋なラッソ（0でない重みが少数）です。</li></ul>"
+
+#: R code (notes)
+msgid "<p>The objective is the paper's: the sum of squared pre-treatment gaps plus lambda times (half of (1 minus alpha) times the squared L2 norm of the weights plus alpha times the L1 norm), with an unpenalised intercept and no scaling of the donors. The summary reports the selected alpha, the selected lambda on the paper's scale, and the intercept.</p>"
+msgstr "<p>目的関数は論文のものです。処置前の差の2乗和に、lambdaと「（1 − alpha）× 重みのL2ノルムの2乗の半分 ＋ alpha × L1ノルム」との積を足したもので、切片にはペナルティがかからず、ドナーのスケール調整は行いません。要約には、選ばれたalpha、論文の尺度でのlambda、切片が報告されます。</p>"
+
+#: R code (notes)
+msgid "Available for this estimator; the penalty and alpha selected for the main fit are kept fixed inside the test."
+msgstr "この推定量で使えます。検定の内部では、主な推定で選ばれたペナルティとalphaを固定します。"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>This analysis uses the outcome only; it has no covariate option.</li><li>Negative weights extrapolate beyond the donors. With few pre-treatment periods the estimate can be unstable; compare with the simplex-weight methods.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>この分析で使うのは結果変数のみで、共変量のオプションはありません。</li><li>負の重みは、ドナーの範囲を超えた外挿になります。処置前の期間が少ないと推定が不安定になることがあるので、シンプレックス制約の重みを使う手法と比べてください。</li></ul>"
+
+#: R code (notes)
+msgid "Kim, Lee and Gupta (2020). The treated unit's pre-treatment outcomes are regressed on the donors with horseshoe shrinkage priors on the coefficients, no simplex constraint and a free intercept. The posterior is sampled by Gibbs sampling."
+msgstr "Kim, Lee and Gupta (2020)。処置個体の処置前の結果変数を、係数にホースシュー縮小事前分布（horseshoe prior）を置いてドナーに回帰します。シンプレックス制約はなく、切片は自由です。事後分布はギブスサンプリングで抽出します。"
+
+#: R code (notes)
+msgid "<li><strong>Posterior draws (after burn-in)</strong>: number of retained draws; the same number is discarded as burn-in. More draws give smoother intervals and take longer.</li></ul>"
+msgstr "<li><strong>事後分布の抽出数（バーンイン後）</strong>：残す抽出の数。同じ数をバーンインとして捨てます。抽出数が多いほど区間は滑らかになりますが、時間がかかります。</li></ul>"
+
+#: R code (notes)
+msgid "<p>The horseshoe prior (half-Cauchy global and local scales, Jeffreys prior on the error variance) is placed on the coefficients of the donors and the outcome standardised to unit SD, and the coefficients are transformed back to the donors' own scale. The ATT is the posterior mean of the average post-treatment gap, reported with a 95% credible interval; the interval reflects both the uncertainty of the coefficients and the sampling error of the post-treatment outcomes (error variance divided by the number of post-treatment periods). The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler was checked against an independent implementation of the same Gibbs scheme.</p>"
+msgstr "<p>ホースシュー事前分布（半コーシーの大域スケールと局所スケール、誤差分散にはジェフリーズの事前分布）は、ドナーの係数と、標準偏差1に標準化した結果変数に置かれ、係数はその後、ドナー自身のスケールに戻されます。ATTは、処置後の平均の差の事後平均で、95%信用区間とともに報告されます。この区間は、係数の不確実性と、処置後の結果変数の標本誤差（誤差分散を処置後の期間の数で割ったもの）の両方を反映します。重みの表には事後平均の係数が表示され、非負であることも合計が1であることも必要ありません。サンプラーは、同じギブス法を独立に実装したものと照らして確認しました。</p>"
+
+#: R code (notes)
+msgid "The option appears on every screen but is computed only for the penalized, demeaned, elastic-net and interactive fixed-effects estimators; for this analysis, ticking it only adds a note."
+msgstr "このオプションはすべての画面に表示されますが、計算されるのはペナルティ付き、平均除去、エラスティックネット、交差固定効果の推定量だけです。この分析では、チェックを入れても注記が加わるだけです。"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>This analysis uses the outcome only; it has no covariate option.</li><li>The prior specification follows the paper in spirit; check it against the paper before publication.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>この分析で使うのは結果変数のみで、共変量のオプションはありません。</li><li>事前分布の設定は、趣旨として論文に従っています。公表前に論文と照らして確認してください。</li></ul>"
+
+#: R code (notes)
+msgid "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021). The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects, estimated by nuclear-norm regularisation (soft-impute)."
+msgstr "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021)。処置個体の処置後の結果変数を欠測として扱い、低ランク行列と個体・時点の固定効果から補完します。推定は核ノルムによる正則化（ソフトインピュート）で行います。"
+
+#: R code (notes)
+msgid "<li><strong>Nuclear-norm penalty (relative)</strong>: the penalty as a fraction of the smallest penalty that sets the low-rank part to zero (1 = no low-rank part, small values = close to a perfect fit of the observed cells). Larger values give a lower-rank fit. The paper chooses the penalty by cross-validation; here it is set by hand, so try several values. For a given value the estimate equals that of the authors' <em>MCPanel</em> package at convergence.</li></ul>"
+msgstr "<li><strong>核ノルムのペナルティ（相対値）</strong>：低ランクの部分を0にする最小のペナルティに対する割合（1 = 低ランクの部分なし、小さい値 = 観測されたセルにほぼ完全に当てはまる）。値が大きいほど、ランクの低い当てはめになります。論文はペナルティを交差検証で選びますが、ここでは手動で設定するので、いくつかの値を試してください。値を決めれば、収束したときの推定値は、著者らの<em>MCPanel</em>パッケージと一致します。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>No donor weights are reported because the estimator is not a weighted average of donors.</li><li>This analysis uses the outcome only; it has no covariate option.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>この推定量はドナーの加重平均ではないため、ドナーの重みは報告されません。</li><li>この分析で使うのは結果変数のみで、共変量のオプションはありません。</li></ul>"
+
+#: R code (notes)
+msgid "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021). This analysis is a port of the R package synthdid and reproduces its estimates and standard errors. Unit weights (omega) make the controls resemble the treated units before treatment, time weights (lambda) make the pre-treatment periods resemble the post-treatment ones, and the effect is the weighted difference-in-differences."
+msgstr "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021)。この分析はRパッケージsynthdidの移植で、その推定値と標準誤差を再現します。個体の重み（omega）は処置前に対照が処置個体に似るようにし、時間の重み（lambda）は処置前の期間が処置後の期間に似るようにして、効果は重みづけした差の差になります。"
+
+#: R code (notes)
+msgid "<li><strong>Covariates</strong> (optional): time-varying regressors with common coefficients, estimated jointly with the weights; the effect is computed on the outcome net of their linear effect. They must be observed in every period for every unit and must not respond to the treatment.</li>"
+msgstr "<li><strong>共変量</strong>（任意）：係数が共通で、時間とともに変わる説明変数。重みと同時に推定され、効果は、その線形の影響を除いた結果変数で計算します。すべての個体について、すべての期間で観測されていて、処置に反応しないことが必要です。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Estimator</strong>: synthetic difference-in-differences; synthetic control (unit weights only, with a small ridge penalty and no intercept); or difference-in-differences (uniform weights). All three run in the same framework so that they can be compared.</li></ul>"
+msgstr "<li><strong>推定量</strong>：合成差の差法、合成コントロール法（個体の重みのみ、小さなリッジのペナルティつき、切片なし）、差の差（一様な重み）のいずれか。3つとも同じ枠組みで実行されるので、比較できます。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Inference</h2><ul>"
+msgstr "<h2>推測</h2><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Standard error</strong>: <em>Placebo</em> (Algorithm 4) reassigns treatment to random controls and is the only choice with a single treated unit; <em>Bootstrap</em> (Algorithm 2) and <em>Jackknife</em> (Algorithm 3) need several treated units; <em>None</em> skips it.</li>"
+msgstr "<li><strong>標準誤差</strong>：<em>プラセボ</em>（アルゴリズム4）は、処置をランダムな対照に割り当て直す方法で、処置個体が1つのときに選べる唯一の方法です。<em>ブートストラップ</em>（アルゴリズム2）と<em>ジャックナイフ</em>（アルゴリズム3）には複数の処置個体が必要です。<em>なし</em>は計算を省きます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Replications</strong>: number of placebo or bootstrap replications.</li>"
+msgstr "<li><strong>反復回数</strong>：プラセボまたはブートストラップの反復の回数。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Random seed</strong>: makes the replications reproducible.</li></ul>"
+msgstr "<li><strong>乱数のシード</strong>：反復を再現できるようにします。</li></ul>"
+
+#: R code (notes)
+msgid "<p>The confidence interval uses a normal approximation, estimate plus or minus 1.96 standard errors.</p>"
+msgstr "<p>信頼区間は正規近似で、推定値 ± 1.96 × 標準誤差です。</p>"
+
+#: R code (notes)
+msgid "<li><strong>Unit weights (omega)</strong> and <strong>time weights (lambda)</strong>: only non-zero weights are listed.</li>"
+msgstr "<li><strong>個体の重み（omega）</strong>と<strong>時間の重み（lambda）</strong>：0でない重みだけを表示します。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Effect curve</strong>: the effect for each post-treatment period; the ATT is its average.</li>"
+msgstr "<li><strong>効果の曲線</strong>：処置後の各期間の効果。ATTはその平均です。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Covariate coefficients</strong>: shown when covariates are selected.</li>"
+msgstr "<li><strong>共変量の係数</strong>：共変量を選んだときに表示されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Period-by-period table</strong>, <strong>Method notes</strong> and <strong>Data and setup guide</strong>: optional output.</li></ul>"
+msgstr "<li><strong>期ごとの表</strong>、<strong>手法の注記</strong>、<strong>データと設定のガイド</strong>：任意の出力です。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>Treated units must adopt in the same period. For staggered adoption use the Staggered Augmented SC analysis.</li><li>Placebo standard errors need more control units than treated units.</li><li>Standard errors re-estimate the weights in every replication and can be slow, especially with covariates (minutes for 200 replications). Try 20 replications first; the run can be stopped from jamovi.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>処置個体はすべて同じ期間に導入していなければなりません。導入時点が異なる場合は、「処置時点が異なる拡張SC」の分析を使ってください。</li><li>プラセボによる標準誤差には、処置個体より多くの対照個体が必要です。</li><li>標準誤差は反復のたびに重みを推定し直すため、特に共変量があると時間がかかります（200回の反復で数分）。まず20回で試してください。実行はjamovi上で止められます。</li></ul>"
+
+#: R code (notes)
+msgid "Ben-Michael, Feller and Rothstein (2021). This analysis is a port of the single-period part of the R package augsynth and reproduces its results. Simplex synthetic control weights are corrected for imperfect pre-treatment fit by a ridge regression of outcomes on pre-treatment outcomes."
+msgstr "Ben-Michael, Feller and Rothstein (2021)。この分析はRパッケージaugsynthの単一時点の部分の移植で、その結果を再現します。シンプレックス制約の合成コントロールの重みを、処置前の当てはまりの不完全さを補うために、処置前の結果変数に対するリッジ回帰で補正します。"
+
+#: R code (notes)
+msgid "<li><strong>Covariates</strong> (optional): auxiliary covariates averaged over the pre-treatment periods (missing values omitted). By default they are standardised to the scale of the outcomes and balanced together with them; with <em>Residualize covariates</em> they are instead regressed out of the pre-treatment outcomes.</li>"
+msgstr "<li><strong>共変量</strong>（任意）：処置前の期間で平均した補助的な共変量（欠測は除きます）。既定では、結果変数のスケールに標準化して、結果変数と一緒にバランスさせます。<em>共変量を残差化する</em>を選ぶと、代わりに処置前の結果変数から共変量の影響を取り除きます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Outcome model</strong>: <em>Ridge augmentation</em> adds the ridge correction; <em>None</em> gives the plain synthetic control.</li>"
+msgstr "<li><strong>結果のモデル</strong>：<em>リッジによる拡張</em>はリッジの補正を加え、<em>なし</em>は通常の合成コントロール法になります。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Use synthetic control weights</strong>: if unticked, uniform weights are used and only the ridge model adjusts the estimate.</li>"
+msgstr "<li><strong>合成コントロールの重みを使う</strong>：チェックを外すと一様な重みを使い、推定値はリッジのモデルだけで調整されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Unit fixed effects</strong>: demeans each unit by its pre-treatment mean.</li>"
+msgstr "<li><strong>個体固定効果</strong>：各個体の処置前の平均を引きます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Residualize covariates</strong>: see Covariates above.</li>"
+msgstr "<li><strong>共変量を残差化する</strong>：上の「共変量」を参照。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Ridge penalty</strong>: blank chooses it by leave-out cross-validation over the pre-treatment periods.</li>"
+msgstr "<li><strong>リッジのペナルティ</strong>：空欄にすると、処置前の期間にわたる除外つきの交差検証で選びます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Largest lambda within one SE of the CV minimum</strong>: the more conservative choice; untick to use the minimiser.</li></ul>"
+msgstr "<li><strong>交差検証の最小値から1標準誤差以内で最大のlambda</strong>：より保守的な選び方です。チェックを外すと、最小値を与えるlambdaを使います。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Inference</strong>: <em>Conformal</em> (default) gives period-by-period intervals and p-values; <em>Time jackknife+</em> gives prediction intervals by leaving out pre-treatment periods; <em>Jackknife</em> leaves out one donor at a time to get a standard error; <em>None</em> skips inference.</li>"
+msgstr "<li><strong>推測</strong>：<em>コンフォーマル</em>（既定）は期ごとの区間とp値を与えます。<em>時間ジャックナイフ+</em>は、処置前の期間を1つずつ除いて予測区間を作ります。<em>ジャックナイフ</em>はドナーを1つずつ除いて標準誤差を求めます。<em>なし</em>は推測を省きます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Significance level</strong>: 0.05 gives 95% intervals.</li>"
+msgstr "<li><strong>有意水準</strong>：0.05なら95%区間になります。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Conformal permutations</strong>: <em>iid</em> permutes residuals at random, <em>Moving block</em> rotates them cyclically.</li>"
+msgstr "<li><strong>コンフォーマルの順列</strong>：<em>iid</em>は残差をランダムに並べ替え、<em>移動ブロック</em>は残差を巡回的にずらします。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Random permutations</strong> and <strong>Grid size</strong>: number of random permutations (iid) and the number of effect values tried when inverting the test.</li>"
+msgstr "<li><strong>ランダムな順列の数</strong>と<strong>グリッドの大きさ</strong>：ランダムな順列（iid）の数と、検定を反転するときに試す効果の値の数。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Random seed</strong>: makes the random permutations reproducible.</li></ul>"
+msgstr "<li><strong>乱数のシード</strong>：ランダムな順列を再現できるようにします。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Average effect and fit</strong>, <strong>Donor weights</strong> (weights can be negative with ridge augmentation), <strong>Covariate balance</strong>, and <strong>Effect by post-treatment period</strong> with standard errors, intervals and p-values where available.</li>"
+msgstr "<li><strong>平均効果と当てはまり</strong>、<strong>ドナーの重み</strong>（リッジによる拡張では重みが負になることもあります）、<strong>共変量のバランス</strong>、<strong>処置後の期間ごとの効果</strong>（標準誤差、区間、p値があれば併記）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Period-by-period path table</strong>, <strong>Method notes</strong> and <strong>Data and setup guide</strong>: optional output.</li></ul>"
+msgstr "<li><strong>期ごとの経路の表</strong>、<strong>手法の注記</strong>、<strong>データと設定のガイド</strong>：任意の出力です。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>Treated units must adopt in the same period. For staggered adoption use the Staggered Augmented SC analysis.</li><li>The conformal interval for the average effect is not defined in the package, so the table reports its p-value only.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>処置個体はすべて同じ期間に導入していなければなりません。導入時点が異なる場合は、「処置時点が異なる拡張SC」の分析を使ってください。</li><li>平均効果に対するコンフォーマル区間はパッケージで定義されていないため、表にはそのp値だけを載せています。</li></ul>"
+
+#: R code (notes)
+msgid "Ben-Michael, Feller and Rothstein (2022). This analysis is a port of the multisynth function of the R package augsynth and reproduces its results. Balancing weights for all treated units are estimated jointly: they trade off the imbalance of each treated unit against the imbalance of the pooled average, after removing fixed effects."
+msgstr "Ben-Michael, Feller and Rothstein (2022)。この分析はRパッケージaugsynthのmultisynth関数の移植で、その結果を再現します。すべての処置個体のバランシングの重みを同時に推定します。固定効果を除いたうえで、各処置個体の不均衡と、プールした平均の不均衡とのトレードオフを取ります。"
+
+#: R code (notes)
+msgid "<h2>Data</h2><p>A balanced long-format panel with at least two never-treated donor units.</p><ul>"
+msgstr "<h2>データ</h2><p>long形式の均衡パネルで、一度も処置を受けないドナー個体が2つ以上必要です。</p><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Outcome</strong>, <strong>Unit</strong>, <strong>Time</strong>: as in the other analyses.</li>"
+msgstr "<li><strong>結果変数</strong>、<strong>個体</strong>、<strong>時点</strong>：ほかの分析と同じです。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Treatment indicator (1 = treated)</strong>: a 0/1 variable that switches from 0 to 1 at a unit's adoption and stays 1. Use this <em>or</em> the next variable.</li>"
+msgstr "<li><strong>処置の指標（1 = 処置あり）</strong>：個体が処置を導入した時点で0から1に変わり、その後は1のままの0/1変数。これか、次の変数のどちらかを使います。</li>"
+
+#: R code (notes)
+msgid "<li><strong>First treated period (optional)</strong>: each unit's adoption period, blank for never-treated units.</li>"
+msgstr "<li><strong>最初の処置時点（任意）</strong>：各個体の導入時点。一度も処置を受けない個体は空欄にします。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Covariates</strong> (optional): averaged over the periods before the earliest adoption (missing values omitted), standardised to the scale of the outcomes and balanced together with them.</li></ul>"
+msgstr "<li><strong>共変量</strong>（任意）：最も早い導入より前の期間で平均し（欠測は除きます）、結果変数のスケールに標準化して、結果変数と一緒にバランスさせます。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Unit fixed effects</strong>: removes each unit's pre-treatment mean; time effects from the never-treated units are always removed. Units with a single pre-treatment period are not allowed when this is on.</li>"
+msgstr "<li><strong>個体固定効果</strong>：各個体の処置前の平均を除きます。一度も処置を受けない個体から求めた時間効果は、常に除かれます。これをオンにしたときは、処置前の期間が1つだけの個体は使えません。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Aggregate units by adoption time (time cohorts)</strong>: one set of weights per adoption period instead of one per unit. Use it when many units adopt in the same period.</li>"
+msgstr "<li><strong>導入時点ごとに個体をまとめる（時点別コホート）</strong>：個体ごとではなく、導入時点ごとに1組の重みを求めます。同じ時点に導入する個体が多いときに使います。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Pooling parameter nu</strong>: weight on the pooled balance relative to the separate balance. Blank chooses it automatically from the separate fits; 0 fits each unit on its own; 1 balances only the average.</li>"
+msgstr "<li><strong>プーリングのパラメータnu</strong>：プールしたバランスに、個別のバランスに対してかける重み。空欄にすると、個別の当てはめから自動で選びます。0なら各個体を単独で当てはめ、1なら平均だけをバランスさせます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Ridge penalty on weights</strong>: shrinks weights towards equal weights (default 0).</li>"
+msgstr "<li><strong>重みへのリッジのペナルティ</strong>：重みを等しい重みの方向へ縮めます（既定は0）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Post-treatment periods</strong> and <strong>Pre-treatment periods</strong>: how many periods after adoption to estimate and how many before to balance (blank = all).</li></ul>"
+msgstr "<li><strong>処置後の期間</strong>と<strong>処置前の期間</strong>：導入後の何期間を推定し、導入前の何期間をバランスさせるか（空欄 = すべて）。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Inference</strong>: <em>Wild bootstrap</em> reweights units with random weights and reports percentile intervals; <em>Jackknife</em> leaves out one unit at a time (it refits once per unit, so it is slow with many units) and uses a normal approximation; <em>None</em> skips it.</li>"
+msgstr "<li><strong>推測</strong>：<em>ワイルドブートストラップ</em>は、個体にランダムな重みをつけ直して、パーセンタイル区間を報告します。<em>ジャックナイフ</em>は個体を1つずつ除き（個体ごとに推定し直すので、個体が多いと遅くなります）、正規近似を使います。<em>なし</em>は省きます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Bootstrap replications</strong>, <strong>Significance level</strong>, <strong>Random seed</strong>: replications, interval level (0.05 gives 95%) and reproducibility.</li></ul>"
+msgstr "<li><strong>ブートストラップの反復回数</strong>、<strong>有意水準</strong>、<strong>乱数のシード</strong>：反復の回数、区間の水準（0.05なら95%）、再現性のための設定です。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Overall estimate and balance</strong>: the average post-treatment effect with standard error and interval, the pooling parameter, and the pooled and individual pre-treatment imbalance, also scaled by the imbalance under uniform weights (smaller than 1 means the weights help).</li>"
+msgstr "<li><strong>全体の推定値とバランス</strong>：処置後の平均効果（標準誤差と区間つき）、プーリングのパラメータ、プールした処置前の不均衡と個別の不均衡。一様な重みのときの不均衡で基準化した値も併記します（1より小さければ、重みが役立っています）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Effect by treated unit (or cohort)</strong> and <strong>Average effect by event time</strong> (periods since adoption), with the matching event-study plot.</li>"
+msgstr "<li><strong>処置個体（またはコホート）ごとの効果</strong>と<strong>イベント時間ごとの平均効果</strong>（導入からの期間数）、およびそれに対応するイベントスタディのプロット。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Covariate imbalance</strong>: shown when covariates are selected.</li>"
+msgstr "<li><strong>共変量の不均衡</strong>：共変量を選んだときに表示されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Donor weights table</strong>, <strong>Method notes</strong> and <strong>Data and setup guide</strong>: optional output.</li></ul>"
+msgstr "<li><strong>ドナーの重みの表</strong>、<strong>手法の注記</strong>、<strong>データと設定のガイド</strong>：任意の出力です。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>Periods after the last adoption are not used for balancing, and units adopting in the last period count as treated there.</li><li>Matching on covariates by exact or nearest-neighbour rules, multiple outcomes and the time-regression outcome model of multisynth are not included.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>最後の導入より後の期間は、バランスには使いません。最後の期間に導入する個体は、その期間に処置を受けたものとして扱います。</li><li>共変量の完全一致や最近傍による照合、複数の結果変数、multisynthの時間回帰による結果モデルは含まれていません。</li></ul>"
+
+#: R code (notes)
+msgid "Runs several synthetic-control estimators on the same panel and reports them side by side, so that you can see whether the conclusion depends on the estimator. Report all the results, not only the most favourable one."
+msgstr "同じパネルに対して複数の合成コントロール系の推定量を実行し、結果を並べて示します。結論が推定量に依存するかどうかを確かめられます。最も都合のよい結果だけでなく、すべての結果を報告してください。"
+
+#: R code (notes)
+msgid "<h2>Data</h2><p>The data must be a <strong>balanced panel in long format</strong>: one row per unit and period, with an outcome for every unit in every period.</p><ul>"
+msgstr "<h2>データ</h2><p>データは<strong>long形式の均衡パネル</strong>でなければなりません。1つの個体・1つの期間につき1行とし、すべての個体について、すべての期間に結果変数の値が必要です。</p><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Outcome</strong>, <strong>Unit</strong>, <strong>Time</strong>: the outcome variable, the unit identifier and the numeric period.</li>"
+msgstr "<li><strong>結果変数</strong>、<strong>個体</strong>、<strong>時点</strong>：結果変数、個体の識別子、数値の期間。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Treated unit</strong> and <strong>First treated period</strong>: the unit that receives the treatment and the first period in which it is treated. All other units form the donor pool.</li>"
+msgstr "<li><strong>処置個体</strong>と<strong>最初の処置時点</strong>：処置を受ける個体と、それが処置を受ける最初の期間。それ以外のすべての個体がドナープールになります。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Exclude donors</strong>: comma-separated units removed from the donor pool for all methods.</li></ul>"
+msgstr "<li><strong>除外するドナー</strong>：すべての手法でドナープールから外す個体（カンマ区切り）。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Methods to compare</h2><ul>"
+msgstr "<h2>比較する手法</h2><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Synthetic Control (classic)</strong>: Abadie, Diamond and Hainmueller (2010), outcomes of all pre-treatment periods as predictors.</li>"
+msgstr "<li><strong>合成コントロール法（古典的）</strong>：Abadie, Diamond and Hainmueller (2010)。処置前のすべての期間の結果変数を予測変数に使います。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Penalized</strong>: Abadie and L'Hour (2021). <strong>Demeaned</strong>: Ferman and Pinto (2021). <strong>Augmented (ridge)</strong>: Ben-Michael, Feller and Rothstein (2021), cross-validated ridge penalty, no fixed effects.</li>"
+msgstr "<li><strong>ペナルティ付き</strong>：Abadie and L'Hour (2021)。<strong>平均除去</strong>：Ferman and Pinto (2021)。<strong>拡張（リッジ）</strong>：Ben-Michael, Feller and Rothstein (2021)。リッジのペナルティは交差検証で選び、固定効果はありません。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Elastic-Net</strong>: Doudchenko and Imbens (2016), alpha and penalty by cross-validation. <strong>Bayesian</strong>: Kim, Lee and Gupta (2020). <strong>Interactive Fixed Effects</strong>: Xu (2017). <strong>Matrix Completion</strong>: Athey et al. (2021). <strong>SDID</strong>: Arkhangelsky et al. (2021), SDID estimator.</li></ul>"
+msgstr "<li><strong>エラスティックネット</strong>：Doudchenko and Imbens (2016)。alphaとペナルティは交差検証で選びます。<strong>ベイズ</strong>：Kim, Lee and Gupta (2020)。<strong>交差固定効果</strong>：Xu (2017)。<strong>行列補完法</strong>：Athey et al. (2021)。<strong>SDID</strong>：Arkhangelsky et al. (2021)、SDID推定量。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Method settings</h2><ul>"
+msgstr "<h2>手法の設定</h2><ul>"
+
+#: R code (notes)
+msgid "<li><strong>Penalized, penalty lambda</strong>, <strong>Interactive fixed effects, number of factors</strong>, <strong>Matrix completion, nuclear-norm penalty</strong>, <strong>Bayesian, posterior draws</strong>, <strong>Synthetic control, random starts</strong> and <strong>Random seed</strong> have the same meaning as in the analysis of each method. All other settings are the defaults of that analysis.</li></ul>"
+msgstr "<li><strong>ペナルティ付き：ペナルティlambda</strong>、<strong>交差固定効果：因子の数</strong>、<strong>行列補完法：核ノルムのペナルティ</strong>、<strong>ベイズ：事後分布の抽出数</strong>、<strong>合成コントロール法：ランダムな初期値の数</strong>、<strong>乱数のシード</strong>は、各手法の分析と同じ意味です。それ以外の設定は、その分析の既定値です。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Inference</h2><ul><li><strong>Add each method's own uncertainty measure</strong>: a permutation p-value (post/pre RMSPE ratio over all donors) for Synthetic Control, Penalized, Demeaned, Elastic-Net, Interactive Fixed Effects and Matrix Completion; a conformal p-value for Augmented (the conformal method gives intervals per period, not for the average); a placebo standard error with a normal-approximation interval for SDID. The Bayesian estimator always reports its 95% credible interval. The measures are of different kinds and are not directly comparable. Switched off by default because it can take several minutes.</li></ul>"
+msgstr "<h2>推測</h2><ul><li><strong>各手法に固有の不確実性の指標を加える</strong>：合成コントロール法、ペナルティ付き、平均除去、エラスティックネット、交差固定効果、行列補完法には順列p値（全ドナーでの処置後/処置前のRMSPE比）、拡張にはコンフォーマルp値（コンフォーマル法は期ごとの区間を与えるもので、平均には与えません）、SDIDには正規近似の区間つきのプラセボ標準誤差を加えます。ベイズ推定量は、常に95%信用区間を報告します。これらの指標は種類が異なるため、直接比べることはできません。数分かかることがあるので、既定ではオフです。</li></ul>"
+
+#: R code (notes)
+msgid "<li><strong>Estimates by method</strong>: ATT, pre- and post-treatment RMSPE and their ratio, the number of donors with non-zero weight (blank for Matrix Completion and Interactive Fixed Effects without weights), and the uncertainty measure when requested. For SDID the RMSPE uses the counterfactual shifted by the weighted pre-treatment gap, so it is not comparable with the other rows.</li>"
+msgstr "<li><strong>手法ごとの推定値</strong>：ATT、処置前後のRMSPEとその比、重みが0でないドナーの数（重みを持たない行列補完法と交差固定効果では空欄）、および指定したときは不確実性の指標。SDIDのRMSPEは、重みづけした処置前の差だけずらした反事実を使うため、ほかの行とは比較できません。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Treated vs counterfactuals</strong>, <strong>Gaps by method</strong> and <strong>ATT by method</strong>: the outcome path with every counterfactual, the gaps, and the ATT of each method with its interval.</li>"
+msgstr "<li><strong>処置個体と各反事実の比較</strong>、<strong>手法ごとの差</strong>、<strong>手法ごとのATT</strong>：すべての反事実を重ねた結果変数の経路、差、および各手法のATTとその区間。</li>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2><ul><li>Methods with a poor pre-treatment fit (large pre RMSPE) deserve less weight, but choosing the best-fitting method after seeing the effects is specification search; decide on the set of methods in advance.</li>"
+msgstr "<h2>注意点と限界</h2><ul><li>処置前の当てはまりが悪い（処置前RMSPEが大きい）手法の重みは小さくすべきですが、効果を見てから最も当てはまりの良い手法を選ぶのは、特定化の探索になります。比較する手法の組は、あらかじめ決めておいてください。</li>"
+
+#: R code (notes)
+msgid "<li>Covariates, the staggered estimator, the placebo plots and the other method-specific options are available only in the analysis of each method.</li></ul>"
+msgstr "<li>共変量、導入時点が異なる場合の推定量、プラセボのプロット、そのほか各手法に固有のオプションは、各手法の分析でのみ使えます。</li></ul>"
+
+#: R code (notes)
+msgid "<h4>Data layout</h4>"
+msgstr "<h4>データの構造</h4>"
+
+#: R code (notes)
+msgid "<p>One row per unit and period (long format). Illustrative example:</p>"
+msgstr "<p>1つの個体・1つの期間につき1行（long形式）です。例：</p>"
+
+#: R code (notes)
+msgid "<li><b>Balanced panel</b>: every unit is observed in every period, with no duplicate unit-period rows and no missing outcomes.</li>"
+msgstr "<li><b>均衡パネル</b>：すべての個体がすべての期間で観測されていて、個体と期間の組が重複する行がなく、結果変数に欠測がありません。</li>"
+
+#: R code (notes)
+msgid "<li><b>Variable types in jamovi</b>: set the unit variable to Nominal (or ID) and the time variable to Continuous (a numeric year or period index); the outcome and covariates are Continuous.</li>"
+msgstr "<li><b>jamoviでの変数の種類</b>：個体の変数は名義（またはID）、時点の変数は連続（数値の年または期間番号）に設定します。結果変数と共変量は連続です。</li>"
+
+#: R code (notes)
+msgid "<li>The first treated period must be one of the observed time values, and there must be at least two pre-treatment periods and two never-treated donor units.</li>"
+msgstr "<li>最初の処置時点は観測された時点の値のどれかでなければなりません。また、処置前の期間が2つ以上、一度も処置を受けないドナー個体が2つ以上必要です。</li>"
+
+#: R code (notes)
+msgid ": data and setup</h3><p>"
+msgstr "：データと設定</h3><p>"
+
+#: R code (notes)
+msgid "Classic synthetic control (Abadie, Diamond and Hainmueller, 2010) for one treated unit and a pool of untreated donors."
+msgstr "1つの処置個体と、処置を受けないドナーのプールに対する、古典的な合成コントロール法（Abadie, Diamond and Hainmueller, 2010）。"
+
+#: R code (notes)
+msgid "Sample data"
+msgstr "サンプルデータ"
+
+#: R code (notes)
+msgid "<p>Leave <i>Predictors</i> empty to match on pre-treatment outcomes, or open the dataset <b>with covariates</b> and add lnincome, beer, age15to24 and retprice: their pre-treatment means (or median / last value, see <i>Predictor summary</i>) are then matched.</p>"
+msgstr "<p><i>予測変数</i>を空にすると、処置前の結果変数で照合します。または<b>共変量つき</b>のデータセットを開き、lnincome、beer、age15to24、retpriceを加えると、それらの処置前の平均（または中央値・最後の値。<i>予測変数の要約方法</i>を参照）が照合されます。</p>"
+
+#: R code (notes)
+msgid "<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990; covariates such as trade and industry can be added (their missing years are skipped).</p>"
+msgstr "<p>2つ目の例は<b>West Germany reunification</b>です。結果変数はgdp、個体はcountry、時点はyear、処置個体はWest Germany、最初の処置時点は1990です。tradeやindustryなどの共変量を加えることもできます（欠測の年は飛ばされます）。</p>"
+
+#: R code (notes)
+msgid "Options worth knowing"
+msgstr "知っておきたいオプション"
+
+#: R code (notes)
+msgid "<ul><li><b>Exclude donors</b>: comma-separated units removed from the donor pool (for example states with similar policies).</li>"
+msgstr "<ul><li><b>除外するドナー</b>：ドナープールから外す個体（カンマ区切り。例：似た政策のある州）。</li>"
+
+#: R code (notes)
+msgid "<li><b>In-space placebo test</b> reruns the method on every donor to get permutation p-values; the robustness checks (leave-one-out, treatment timing, pre-period length, in-time placebo) need no extra data.</li></ul>"
+msgstr "<li><b>空間のプラセボ検定</b>は、すべてのドナーで手法を実行し直して順列p値を求めます。頑健性の確認（1つ除く分析、処置時点、処置前の期間の長さ、時間のプラセボ）には、追加のデータは要りません。</li></ul>"
+
+#: R code (notes)
+msgid "Abadie and L'Hour (2021): simplex weights with a penalty that favours donors close to the treated unit."
+msgstr "Abadie and L'Hour (2021)：シンプレックス制約の重みに、処置個体に近いドナーを優先するペナルティを加えたもの。"
+
+#: R code (notes)
+msgid "<p>With covariates, add lnincome, beer, age15to24 and retprice. Another example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990, covariates trade and industry.</p>"
+msgstr "<p>共変量を使うときは、lnincome、beer、age15to24、retpriceを加えます。別の例は<b>West Germany reunification</b>です。結果変数はgdp、個体はcountry、時点はyear、処置個体はWest Germany、最初の処置時点は1990、共変量はtradeとindustryです。</p>"
+
+#: R code (notes)
+msgid "<li><b>Covariates</b> enter through their pre-treatment means (missing years are skipped), standardised and balanced with the outcomes; <i>Covariate weight</i> sets the weight of the whole block (0 = ignore, 1 = equal to the outcomes).</li>"
+msgstr "<li><b>共変量</b>は処置前の平均（欠測の年は飛ばします）として入り、標準化されて結果変数と一緒にバランスされます。<i>共変量の重み</i>は、ブロック全体の重みを決めます（0 = 無視、1 = 結果変数と同じ）。</li>"
+
+#: R code (notes)
+msgid "<ul><li><b>Penalty lambda</b>: 0 gives the plain synthetic control; larger values favour similar donors. Try a few values.</li><li><b>Permutation inference</b> reruns the method on each donor; the pre-fit filter drops donors that fit badly before the treatment.</li></ul>"
+msgstr "<ul><li><b>ペナルティlambda</b>：0なら通常の合成コントロール法になり、大きくすると似たドナーを優先します。いくつかの値を試してください。</li><li><b>順列による推測</b>は、各ドナーで手法を実行し直します。当てはまりによる絞り込みは、処置前の当てはまりが悪いドナーを除きます。</li></ul>"
+
+#: R code (notes)
+msgid "Ferman and Pinto (2021): simplex weights fitted to outcomes after removing each unit's pre-treatment mean, so donors can match trends when levels differ."
+msgstr "Ferman and Pinto (2021)：各個体の処置前の平均を引いた結果変数にシンプレックス制約の重みを当てはめます。水準が違っても、ドナーがトレンドに合わせられます。"
+
+#: R code (notes)
+msgid "<p>Optionally open the <b>with covariates</b> version and add lnincome, beer, age15to24 and retprice (pre-treatment means, see <i>Covariate weight</i>).</p>"
+msgstr "<p>必要なら<b>共変量つき</b>の版を開き、lnincome、beer、age15to24、retpriceを加えます（処置前の平均。<i>共変量の重み</i>を参照）。</p>"
+
+#: R code (notes)
+msgid "<ul><li>Use this version when the treated unit has a very different level from the donors but a similar trend.</li><li><b>Permutation inference</b> and the optional conformal inference are available.</li></ul>"
+msgstr "<ul><li>処置個体の水準がドナーと大きく違うが、トレンドは似ているときに、この版を使います。</li><li><b>順列による推測</b>と、任意でコンフォーマル推測が使えます。</li></ul>"
+
+#: R code (notes)
+msgid "Ben-Michael, Feller and Rothstein (2021): synthetic control weights plus a ridge regression correction. This analysis follows the R package <i>augsynth</i>."
+msgstr "Ben-Michael, Feller and Rothstein (2021)：合成コントロールの重みに、リッジ回帰による補正を加えます。この分析はRパッケージ<i>augsynth</i>に従っています。"
+
+#: R code (notes)
+msgid "<p>For covariates open the <b>with covariates</b> dataset, or <b>West Germany reunification</b> (settings: gdp, country, year, West Germany, 1990; covariates infrate, trade, schooling, industry).</p>"
+msgstr "<p>共変量を使うには、<b>共変量つき</b>のデータセットか、<b>West Germany reunification</b>を開きます（設定：gdp、country、year、West Germany、1990。共変量はinfrate、trade、schooling、industry）。</p>"
+
+#: R code (notes)
+msgid "<li><b>Covariates</b> are averaged over the pre-treatment periods (missing values omitted) and balanced together with the outcomes, or residualized if you tick that option.</li><li><b>Additional treated units</b> (comma-separated) are averaged with the main treated unit; they must be treated in the same period.</li>"
+msgstr "<li><b>共変量</b>は処置前の期間で平均し（欠測は除きます）、結果変数と一緒にバランスさせます。オプションを選ぶと、代わりに残差化します。</li><li><b>追加の処置個体</b>（カンマ区切り）は、主たる処置個体と平均されます。同じ期間に処置を受けていなければなりません。</li>"
+
+#: R code (notes)
+msgid "<ul><li><b>Ridge penalty</b>: leave blank for cross-validation.</li><li><b>Inference</b>: conformal (default), time jackknife+ or leave-one-unit-out jackknife.</li><li><b>Unit fixed effects</b> demeans each unit by its pre-treatment mean.</li></ul>"
+msgstr "<ul><li><b>リッジのペナルティ</b>：空欄にすると交差検証で選びます。</li><li><b>推測</b>：コンフォーマル（既定）、時間ジャックナイフ+、または個体を1つずつ除くジャックナイフ法。</li><li><b>個体固定効果</b>は、各個体の処置前の平均を引きます。</li></ul>"
+
+#: R code (notes)
+msgid "Doudchenko and Imbens (2016): unrestricted weights (may be negative, need not sum to one) with an intercept, fitted by elastic net."
+msgstr "Doudchenko and Imbens (2016)：制約のない重み（負でもよく、合計が1でなくてもよい）と切片を、エラスティックネットで当てはめます。"
+
+#: R code (notes)
+msgid "<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990. This analysis uses the outcome only.</p>"
+msgstr "<p>2つ目の例は<b>West Germany reunification</b>です。結果変数はgdp、個体はcountry、時点はyear、処置個体はWest Germany、最初の処置時点は1990です。この分析で使うのは結果変数のみです。</p>"
+
+#: R code (notes)
+msgid "<li>This analysis uses the outcome only; it has no covariate option.</li>"
+msgstr "<li>この分析で使うのは結果変数のみで、共変量のオプションはありません。</li>"
+
+#: R code (notes)
+msgid "<ul><li><b>Choose alpha by cross-validation</b> (on by default) picks alpha and the penalty jointly, as in the paper; switch it off to fix <b>Mixing alpha</b> (0 = ridge, 1 = lasso). The selected alpha, penalty and intercept are reported.</li><li>With few pre-treatment periods the estimate can be unstable; compare with the simplex-weight methods.</li></ul>"
+msgstr "<ul><li><b>alphaを交差検証で選ぶ</b>（既定でオン）と、論文と同じくalphaとペナルティを同時に選びます。オフにすると<b>混合パラメータalpha</b>（0 = リッジ、1 = ラッソ）を固定できます。選ばれたalpha、ペナルティ、切片が報告されます。</li><li>処置前の期間が少ないと推定が不安定になることがあります。シンプレックス制約の重みを使う手法と比べてください。</li></ul>"
+
+#: R code (notes)
+msgid "Kim, Lee and Gupta (2020): horseshoe-shrinkage regression of the treated outcome on the donors; the ATT comes with a 95% credible interval."
+msgstr "Kim, Lee and Gupta (2020)：処置個体の結果変数をドナーに回帰するホースシュー縮小回帰。ATTには95%信用区間がつきます。"
+
+#: R code (notes)
+msgid "<ul><li><b>Posterior draws</b>: more draws give smoother intervals but take longer.</li><li>The weights table shows posterior-mean coefficients; they need not be non-negative or sum to one.</li></ul>"
+msgstr "<ul><li><b>事後分布の抽出数</b>：抽出数が多いほど区間は滑らかになりますが、時間がかかります。</li><li>重みの表には事後平均の係数が表示され、非負であることも合計が1であることも必要ありません。</li></ul>"
+
+#: R code (notes)
+msgid "Xu (2017): two-way fixed effects and latent factors estimated from the donor pool, with optional time-varying covariates."
+msgstr "Xu (2017)：2元配置の固定効果と潜在因子をドナープールから推定します。時間とともに変わる共変量を加えることもできます。"
+
+#: R code (notes)
+msgid "<p>Set <i>Number of factors (r)</i> to 1 or 2 and compare several values.</p>"
+msgstr "<p><i>因子の数（r）</i>を1または2にして、複数の値を比べてください。</p>"
+
+#: R code (notes)
+msgid "<p>A second example is <b>West Germany reunification</b>: gdp, country, year, West Germany, 1990, with no covariates (its covariates have missing years, so they cannot be used here).</p>"
+msgstr "<p>2つ目の例は<b>West Germany reunification</b>です。gdp、country、year、West Germany、1990で、共変量は使いません（共変量には欠測の年があり、ここでは使えないためです）。</p>"
+
+#: R code (notes)
+msgid "<li><b>Covariates</b> are time-varying regressors with one coefficient for all units. They must be observed in <b>every period for every unit</b> and must not be affected by the treatment. The sample datasets have no covariate that satisfies this (the gaps in income, beer and age, and the price response of retprice), so run the sample without covariates and use your own panel for covariates.</li>"
+msgstr "<li><b>共変量</b>は、すべての個体で係数が共通の、時間とともに変わる説明変数です。<b>すべての個体について、すべての期間で</b>観測されていて、処置の影響を受けていないことが必要です。サンプルのデータセットには、この条件を満たす共変量がありません（income、beer、ageの欠測と、retpriceの価格反応のため）。そのため、サンプルは共変量なしで実行し、共変量を使うときは自分のパネルを使ってください。</li>"
+
+#: R code (notes)
+msgid "<ul><li>The number of factors cannot exceed the number of pre-treatment periods minus 2.</li><li>Conformal inference is available.</li></ul>"
+msgstr "<ul><li>因子の数は、処置前の期間の数から2を引いた値を超えられません。</li><li>コンフォーマル推測が使えます。</li></ul>"
+
+#: R code (notes)
+msgid "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021): the treated unit's post-treatment outcomes are imputed from a low-rank matrix plus unit and time effects."
+msgstr "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021)：処置個体の処置後の結果変数を、低ランク行列と個体・時点の効果から補完します。"
+
+#: R code (notes)
+msgid "<ul><li><b>Nuclear-norm penalty</b> is relative to the largest singular value; try several values.</li><li>No donor weights are reported because the estimator is not a weighted average of donors.</li></ul>"
+msgstr "<ul><li><b>核ノルムのペナルティ</b>は、最大の特異値に対する相対値です。いくつかの値を試してください。</li><li>この推定量はドナーの加重平均ではないため、ドナーの重みは報告されません。</li></ul>"
+
+#: R code (notes)
+msgid "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021). This analysis is a port of the R package <i>synthdid</i> and reproduces it."
+msgstr "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021)。この分析はRパッケージ<i>synthdid</i>の移植で、その結果を再現します。"
+
+#: R code (notes)
+msgid "<p>Another example is <b>West Germany reunification</b>: gdp, country, year, West Germany, 1990.</p>"
+msgstr "<p>別の例は<b>West Germany reunification</b>です。gdp、country、year、West Germany、1990。</p>"
+
+#: R code (notes)
+msgid "<li><b>Additional treated units</b>: units treated in the same first period, comma-separated. With one treated unit only the placebo standard error is available; the bootstrap and jackknife need several treated units.</li><li><b>Covariates</b> must be observed in every period for every unit and must not respond to the treatment. The sample datasets have none that qualify, so run them without covariates.</li>"
+msgstr "<li><b>追加の処置個体</b>：同じ最初の処置時点に処置を受けた個体（カンマ区切り）。処置個体が1つのときは、プラセボによる標準誤差しか使えません。ブートストラップとジャックナイフには、複数の処置個体が必要です。</li><li><b>共変量</b>は、すべての個体について、すべての期間で観測されていて、処置に反応しないことが必要です。サンプルのデータセットにはそのようなものがないので、共変量なしで実行してください。</li>"
+
+#: R code (notes)
+msgid "<ul><li><b>Estimator</b>: SDID, synthetic control or difference-in-differences within the same framework, for comparison.</li><li>Unit weights (omega) and time weights (lambda) are reported, with the effect curve for the post-treatment periods.</li><li>Standard errors can be slow (placebo with 200 replications takes about half a minute on the sample, much longer with covariates): try 20 replications first.</li></ul>"
+msgstr "<ul><li><b>推定量</b>：SDID、合成コントロール法、差の差のいずれかを、同じ枠組みの中で選べます。比較に使えます。</li><li>個体の重み（omega）と時間の重み（lambda）が、処置後の期間の効果の曲線とともに報告されます。</li><li>標準誤差は遅いことがあります（サンプルでは、200回のプラセボ反復で約30秒、共変量があるとずっと長くなります）。まず20回の反復で試してください。</li></ul>"
+
+#: R code (notes)
+msgid "Staggered Augmented Synthetic Control"
+msgstr "処置時点が異なる場合の拡張合成コントロール法"
+
+#: R code (notes)
+msgid "Ben-Michael, Feller and Rothstein (2022): several units adopt the treatment at different times. This analysis follows the <i>multisynth</i> function of the R package <i>augsynth</i>."
+msgstr "Ben-Michael, Feller and Rothstein (2022)：複数の個体が異なる時点で処置を導入する場合。この分析はRパッケージ<i>augsynth</i>の<i>multisynth</i>関数に従っています。"
+
+#: R code (notes)
+msgid "first_treat (blank for never-treated counties)"
+msgstr "first_treat（一度も処置を受けない郡は空欄）"
+
+#: R code (notes)
+msgid "leave empty (or use <i>treated</i> instead of first_treat)"
+msgstr "空にする（またはfirst_treatの代わりに<i>treated</i>を使う）"
+
+#: R code (notes)
+msgid "<b>off</b> (2004 counties have a single pre-treatment year)"
+msgstr "<b>オフ</b>（2004年に導入した郡は、処置前の年が1つしかないため）"
+
+#: R code (notes)
+msgid "<b>on</b> (otherwise 191 treated counties each get their own weights)"
+msgstr "<b>オン</b>（オフだと、処置を受けた191の郡のそれぞれに別々の重みがつきます）"
+
+#: R code (notes)
+msgid "wild bootstrap"
+msgstr "ワイルドブートストラップ"
+
+#: R code (notes)
+msgid "Data layout"
+msgstr "データの構造"
+
+#: R code (notes)
+msgid "<p>Long format with one row per unit and period, as above, plus <b>either</b> a variable with each unit's first treated period (blank for never-treated units) <b>or</b> a 0/1 treatment indicator that switches from 0 to 1 at adoption and stays 1.</p><ul>"
+msgstr "<p>上と同じく、1つの個体・1つの期間につき1行のlong形式です。これに加えて、<b>各個体の最初の処置時点を入れた変数</b>（一度も処置を受けない個体は空欄）<b>か</b>、導入時に0から1に変わりその後は1のままの0/1の処置の指標が必要です。</p><ul>"
+
+#: R code (notes)
+msgid "<li>The panel must be balanced, with at least two never-treated donor units.</li>"
+msgstr "<li>パネルは均衡していて、一度も処置を受けないドナー個体が2つ以上必要です。</li>"
+
+#: R code (notes)
+msgid "<li>Adoption times must be observed periods, and no unit may be treated in the first period.</li>"
+msgstr "<li>導入時点は観測された期間でなければならず、最初の期間に処置を受ける個体があってはなりません。</li>"
+
+#: R code (notes)
+msgid "<li>Periods after the last adoption are dropped from the pre-treatment window; units adopting in that last period count as treated in the final period.</li>"
+msgstr "<li>最後の導入より後の期間は、処置前の窓から外されます。その最後の期間に導入する個体は、最終期間に処置を受けたものとして数えます。</li>"
+
+#: R code (notes)
+msgid "<li>Covariates are averaged over the periods before the earliest adoption.</li></ul>"
+msgstr "<li>共変量は、最も早い導入より前の期間で平均します。</li></ul>"
+
+#: R code (notes)
+msgid "<ul><li><b>Pooling parameter nu</b>: blank chooses it automatically; 0 fits each unit separately and 1 only balances the pooled average.</li><li>With many treated units, prefer the wild bootstrap; the jackknife refits the model once per unit.</li></ul>"
+msgstr "<ul><li><b>プーリングのパラメータnu</b>：空欄なら自動で選びます。0なら各個体を別々に当てはめ、1ならプールした平均だけをバランスさせます。</li><li>処置個体が多いときは、ワイルドブートストラップを使ってください。ジャックナイフは個体ごとにモデルを当てはめ直します。</li></ul>"
+
+#: R code (notes)
+msgid "Runs several of the module's estimators on the same panel and shows their estimates, fit and counterfactual paths side by side. It uses pre-treatment outcomes only."
+msgstr "このモジュールの複数の推定量を同じパネルに実行し、推定値、当てはまり、反事実の経路を並べて示します。使うのは処置前の結果変数だけです。"
+
+#: R code (notes)
+msgid "<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990.</p>"
+msgstr "<p>2つ目の例は<b>West Germany reunification</b>です。結果変数はgdp、個体はcountry、時点はyear、処置個体はWest Germany、最初の処置時点は1990です。</p>"
+
+#: R code (notes)
+msgid "<p>Under <i>Methods to compare</i> tick the estimators to include. Synthetic Control, Demeaned, Augmented and SDID are ticked by default.</p>"
+msgstr "<p><i>比較する手法</i>で、含める推定量にチェックを入れます。合成コントロール法、平均除去、拡張、SDIDは、既定でチェックされています。</p>"
+
+#: R code (notes)
+msgid "<li>This analysis has no covariate option: every method uses the pre-treatment outcomes only. For covariates use the analysis of the method itself.</li>"
+msgstr "<li>この分析には共変量のオプションがなく、どの手法も処置前の結果変数だけを使います。共変量を使うときは、各手法の分析を使ってください。</li>"
+
+#: R code (notes)
+msgid "<ul><li><b>Method settings</b> hold the one setting per method that matters most (penalty, number of factors, and so on); everything else follows the defaults of the method's own analysis.</li>"
+msgstr "<ul><li><b>手法の設定</b>には、手法ごとに最も重要な設定（ペナルティ、因子の数など）が1つずつあります。それ以外はすべて、その手法の分析の既定値に従います。</li>"
+
+#: R code (notes)
+msgid "<li><b>Add each method's own uncertainty measure</b> adds a permutation p-value, a conformal interval, a placebo standard error or a credible interval, depending on the method. This can take several minutes.</li>"
+msgstr "<li><b>各手法に固有の不確実性の指標を加える</b>と、手法に応じて、順列p値、コンフォーマル区間、プラセボの標準誤差、信用区間のいずれかが加わります。数分かかることがあります。</li>"
+
+#: R code (notes)
+msgid "<li>The estimates equal those of the stand-alone analyses run with their defaults.</li></ul>"
+msgstr "<li>推定値は、既定の設定で単独の分析を実行したときと同じです。</li></ul>"
+
+#: R code (notes)
+msgid "<h1>Synthetic Control</h1>"
+msgstr "<h1>合成コントロール法</h1>"
+
+#: R code (notes)
+msgid "<p>Estimates the effect of a treatment on one unit (for example, a state that passed a policy) by comparing its outcome path with a weighted combination of untreated donor units. The method follows Abadie, Diamond and Hainmueller (2010). The references are listed under <em>References</em> in the results.</p>"
+msgstr "<p>1つの個体（例：ある政策を導入した州）に対する処置の効果を、その結果変数の経路と、処置を受けていないドナー個体の加重和の経路とを比べて推定します。手法はAbadie, Diamond and Hainmueller (2010)に従っています。参考文献は、結果の<em>参考文献</em>に載せています。</p>"
+
+#: R code (notes)
+msgid "<p>The data must be a <strong>balanced panel in long format</strong>: one row per unit and period. Every unit needs an outcome value in every period.</p>"
+msgstr "<p>データは<strong>long形式の均衡パネル</strong>でなければなりません。1つの個体・1つの期間につき1行とし、すべての個体について、すべての期間に結果変数の値が必要です。</p>"
+
+#: R code (notes)
+msgid "<li><strong>Outcome</strong>: numeric variable to analyse (for example, cigarette sales per capita).</li>"
+msgstr "<li><strong>結果変数</strong>：分析する数値変数（例：1人あたりのたばこ販売量）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Time</strong>: period variable. Use numeric years (1970, 1971, ...) or consecutive period indices.</li>"
+msgstr "<li><strong>時点</strong>：期間を表す変数。数値の年（1970, 1971, ...）か、連続する期間番号を使います。</li>"
+
+#: R code (notes)
+msgid "<li><strong>First treated period</strong>: the first period in which the treatment is in effect. Periods before this value are pre-treatment; periods from this value onward are post-treatment.</li>"
+msgstr "<li><strong>最初の処置時点</strong>：処置が効力を持つ最初の期間。この値より前の期間は処置前、この値以降の期間は処置後です。</li>"
+
+#: R code (notes)
+msgid "<h2>Predictors</h2>"
+msgstr "<h2>予測変数</h2>"
+
+#: R code (notes)
+msgid "<p>Optional. Each selected variable is summarised over the pre-treatment periods, separately for each unit (mean, median or last pre-treatment value; see <em>Predictor summary</em>). If no predictors are selected, the pre-treatment outcomes themselves are used as predictors. This is the outcome-only specification.</p>"
+msgstr "<p>任意です。選んだ各変数は、個体ごとに処置前の期間で要約されます（平均、中央値、または処置前の最後の値。<em>予測変数の要約方法</em>を参照）。予測変数を選ばないと、処置前の結果変数そのものが予測変数として使われます。これは結果変数のみの設定です。</p>"
+
+#: R code (notes)
+msgid "<h2>Estimation</h2>"
+msgstr "<h2>推定</h2>"
+
+#: R code (notes)
+msgid "<p>Donor weights are non-negative and sum to one. For given predictor weights, they minimise the weighted discrepancy between the treated unit and the donor combination. The predictor weights are chosen to minimise the pre-treatment mean squared prediction error (MSPE) of the outcome. The optimisation over predictor weights is not globally convex, so it is restarted from several random starting points. Increase <em>Random starts</em> if results change across seeds.</p>"
+msgstr "<p>ドナーの重みは非負で、合計が1になります。予測変数の重みが与えられたとき、処置個体とドナーの組み合わせとの重みづけした差を最小にします。予測変数の重みは、結果変数の処置前の平均2乗予測誤差（MSPE）を最小にするように選びます。予測変数の重みの最適化は大域的な凸問題ではないため、ランダムな複数の初期値から実行し直します。シードを変えると結果が変わる場合は、<em>ランダムな初期値の数</em>を増やしてください。</p>"
+
+#: R code (notes)
+msgid "<li><strong>Donor exclusion</strong>: drop units from the donor pool, for example states with confounding policies. The treated unit cannot be excluded.</li>"
+msgstr "<li><strong>ドナーの除外</strong>：ドナープールから個体を外します（例：交絡する政策のある州）。処置個体は除外できません。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Random seed</strong>: makes the random starting points reproducible.</li>"
+msgstr "<li><strong>乱数のシード</strong>：ランダムな初期値を再現できるようにします。</li>"
+
+#: R code (notes)
+msgid "<h2>Results</h2>"
+msgstr "<h2>結果</h2>"
+
+#: R code (notes)
+msgid "<li><strong>Summary</strong>: pre- and post-treatment RMSPE, their ratio, and the average post-treatment gap (ATT).</li>"
+msgstr "<li><strong>要約</strong>：処置前後のRMSPE、その比、処置後の平均の差（ATT）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Donor weights</strong>: weight on each donor, sorted from largest to smallest.</li>"
+msgstr "<li><strong>ドナーの重み</strong>：各ドナーの重み（大きい順）。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Balance</strong>: treated unit and synthetic control values for each predictor (or pre-treatment outcome).</li>"
+msgstr "<li><strong>バランス</strong>：各予測変数（または処置前の結果変数）についての、処置個体と合成コントロールの値。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Paths plot</strong>: treated and synthetic outcome over time.</li>"
+msgstr "<li><strong>経路のプロット</strong>：処置個体と合成コントロールの結果変数の推移。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Gap plot</strong>: treated minus synthetic outcome over time. When the in-space placebo test is selected, grey lines show the placebo gaps that pass the pre-fit filter.</li>"
+msgstr "<li><strong>差のプロット</strong>：処置個体から合成コントロールを引いた結果変数の推移。空間のプラセボ検定を選ぶと、当てはまりによる絞り込みを通ったプラセボの差が灰色の線で表示されます。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Weights plot</strong>: donor weights as a bar chart.</li>"
+msgstr "<li><strong>重みのプロット</strong>：ドナーの重みの棒グラフ。</li>"
+
+#: R code (notes)
+msgid "<h2>In-space placebo test</h2>"
+msgstr "<h2>空間のプラセボ検定</h2>"
+
+#: R code (notes)
+msgid "<p>Each donor unit is treated as if it were the treated unit, and the synthetic control is re-estimated. The treated unit's effect is compared with this placebo distribution.</p>"
+msgstr "<p>各ドナー個体を処置個体であるかのように扱い、合成コントロールを推定し直します。処置個体の効果を、このプラセボの分布と比較します。</p>"
+
+#: R code (notes)
+msgid "<li><strong>Permutation p-value statistic</strong>:<ul>"
+msgstr "<li><strong>順列p値の統計量</strong>：<ul>"
+
+#: R code (notes)
+msgid "<li><em>RMSPE ratio (one-sided)</em>: ranks the post/pre RMSPE ratio. Appropriate when the hypothesis is a directional effect.</li>"
+msgstr "<li><em>RMSPE比（片側）</em>：処置後/処置前のRMSPE比で順位をつけます。効果の方向を仮説として立てているときに適しています。</li>"
+
+#: R code (notes)
+msgid "<li><em>Absolute average gap (two-sided)</em>: ranks |ATT|. Appropriate when the direction of the effect is not specified in advance.</li>"
+msgstr "<li><em>平均の差の絶対値（両側）</em>：|ATT|で順位をつけます。効果の方向をあらかじめ定めないときに適しています。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Pre-fit filter</strong>: placebo units whose pre-treatment RMSPE exceeds this multiple of the treated unit's pre-treatment RMSPE are excluded from the filtered p-value and from the gap plot. The default is 2. A poor pre-treatment fit makes the post/pre ratio uninformative.</li>"
+msgstr "<li><strong>処置前の当てはまりによる絞り込み</strong>：処置前のRMSPEが処置個体の処置前RMSPEのこの倍数を超えるプラセボ個体は、絞り込み後のp値と差のプロットから除かれます。既定値は2です。処置前の当てはまりが悪いと、処置後/処置前の比が意味を持たなくなります。</li></ul>"
+
+#: R code (notes)
+msgid "<p>The summary table reports the p-value both with all placebos and with the filter applied.</p>"
+msgstr "<p>要約の表には、すべてのプラセボを使ったp値と、絞り込みを適用したp値の両方が載ります。</p>"
+
+#: R code (notes)
+msgid "<h2>Robustness checks</h2>"
+msgstr "<h2>頑健性の確認</h2>"
+
+#: R code (notes)
+msgid "<p>Each check can produce a table, a figure, or both.</p>"
+msgstr "<p>各確認は、表、図、またはその両方を出力できます。</p>"
+
+#: R code (notes)
+msgid "<li><strong>Leave-one-out</strong>: re-estimates the model dropping each donor in turn. Optionally restrict to a comma-separated subset of donors. Large changes in the ATT indicate that a single donor drives the result.</li>"
+msgstr "<li><strong>1つ除く分析</strong>：ドナーを1つずつ除いて、モデルを推定し直します。カンマ区切りで、ドナーの一部だけに絞ることもできます。ATTが大きく変わるなら、1つのドナーが結果を左右しています。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Treatment timing</strong>: re-estimates the model with the treatment date shifted by the offsets given (for example, -2, -1, 1, 2 years). Results should change little if the date is correctly chosen.</li>"
+msgstr "<li><strong>処置時点</strong>：処置の時点を、指定したずらし幅（例：−2、−1、1、2年）だけ動かして、モデルを推定し直します。時点が正しく選ばれていれば、結果はあまり変わらないはずです。</li>"
+
+#: R code (notes)
+msgid "<li><strong>Pre-period length</strong>: drops the given number of years from the end of the pre-treatment period. Shows sensitivity to the length of the pre-treatment window.</li>"
+msgstr "<li><strong>処置前の期間の長さ</strong>：処置前の期間の末尾から、指定した年数を除きます。処置前の窓の長さに対する感度を示します。</li>"
+
+#: R code (notes)
+msgid "<li><strong>In-time placebo</strong>: pretends the treatment occurred earlier, at the offsets given (for example, -6, -4, -2 years before treatment), using only pre-treatment data. A credible design should show effects that are small relative to the main ATT. Large placebo effects suggest that the pre-treatment fit does not capture the outcome dynamics well.</li>"
+msgstr "<li><strong>時間のプラセボ</strong>：処置前のデータだけを使い、処置がもっと早く（例：処置の−6、−4、−2年前）起きたと仮定します。信頼できるデザインなら、効果は本来のATTに比べて小さいはずです。プラセボの効果が大きいなら、処置前の当てはまりが結果変数の動きをうまく捉えていないことを示唆します。</li></ul>"
+
+#: R code (notes)
+msgid "<h2>Notes and limitations</h2>"
+msgstr "<h2>注意点と限界</h2>"
+
+#: R code (notes)
+msgid "<li>The estimator uses only the donor pool. Unmatched donors receive zero weight.</li>"
+msgstr "<li>この推定量が使うのはドナープールだけです。照合できなかったドナーの重みは0になります。</li>"
+
+#: R code (notes)
+msgid "<li>With few predictors relative to the number of donors, donor weights are generally not unique. Several weight vectors can match the treated unit equally well, and the solution then depends on the optimiser. Check the number of non-zero weights and the pre-treatment RMSPE before relying on the estimate, and prefer more informative predictors or the outcome-only specification.</li>"
+msgstr "<li>ドナーの数に比べて予測変数が少ないと、ドナーの重みは一般に一意になりません。複数の重みのベクトルが処置個体に同じ程度に合うことがあり、解は最適化の方法に依存します。推定値を信頼する前に、0でない重みの数と処置前のRMSPEを確認し、より情報量の多い予測変数か、結果変数のみの設定を使ってください。</li>"
+
+#: R code (notes)
+msgid "<li>Predictor-weight optimisation can take a minute or more with many random starts and many donors.</li>"
+msgstr "<li>予測変数の重みの最適化は、ランダムな初期値とドナーが多いと、1分以上かかることがあります。</li>"
+
+#: R code (notes)
+msgid "<li>Permutation p-values have a minimum attainable value of 1 divided by the number of placebo units plus one. With few donors, the test has low power.</li>"
+msgstr "<li>順列p値が取れる最小の値は、1をプラセボ個体の数に1を足した数で割った値です。ドナーが少ないと、検定の検出力は低くなります。</li>"
+
+#: R code (notes)
+msgid "<li>Results depend on the pre-treatment fit. Check the paths plot and the pre-treatment RMSPE before interpreting the post-treatment gap.</li>"
+msgstr "<li>結果は処置前の当てはまりに依存します。処置後の差を解釈する前に、経路のプロットと処置前のRMSPEを確認してください。</li>"
+
+#: R code (guide)
+msgid "Ten synthetic control estimators for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference."
+msgstr "比較事例研究とパネルデータのための、10種類の合成コントロール法の推定量：古典的、ペナルティ付き、平均除去、拡張、エラスティックネット、ベイズ、交差固定効果、行列補完法、合成差の差法、処置時点が異なる場合の拡張合成コントロール法。プラセボ、コンフォーマル、ジャックナイフ、ブートストラップによる推測を備えています。"
+
+#: R code (guide)
+msgid "<p><i>Open the sample data from File &gt; Open &gt; Data Library &gt; Synthetic Control Family; the library lists each data set by the bold name below.</i></p>"
+msgstr "<p><i>サンプルデータは、ファイル ＞ 開く ＞ データライブラリ ＞ Synthetic Control Family から開きます。ライブラリでは、各データセットが下の太字の名前で並んでいます。</i></p>"
+
+#: R code (guide)
+msgid "Field"
+msgstr "項目"
+
+#: R code (guide)
+msgid "Set to"
+msgstr "設定値"
+
+#: R code (guide)
+msgid "Dataset"
+msgstr "データセット"
+
+#: R code (errors)
+msgid "Unknown unit(s) in 'Exclude donors': %s"
+msgstr "「除外するドナー」に未知の個体があります：%s"
+
+#: R code (errors)
+msgid "Covariate '%s' has no pre-treatment values for unit '%s'."
+msgstr "共変量「%s」には、個体「%s」の処置前の値がありません。"
+
+#: R code (errors)
+msgid "Interactive fixed effects needs covariates observed in every period for every unit. Missing values in: %s."
+msgstr "交差固定効果では、共変量がすべての個体について、すべての期間で観測されている必要があります。欠測のある変数：%s。"
+
+#: R code (errors)
+msgid "The following covariates have no variation across units: %s"
+msgstr "次の共変量は個体間で値が変わりません：%s"
+
+#: R code (errors)
+msgid "Predictor '%s' has no usable values in the pre-treatment periods for: %s."
+msgstr "予測変数「%s」は、処置前の期間に使える値が次の個体にありません：%s。"
+
+#: R code (errors)
+msgid "Treatment timing offset %s moves the treatment to %s, which leaves %d earlier and %d later periods. Each scenario needs at least two earlier and one later period."
+msgstr "処置時点のずらし幅%sにより、処置が%sに移ります。その結果、前の期間が%d、後の期間が%dになります。各シナリオには、前の期間が2つ以上、後の期間が1つ以上必要です。"
+
+#: R code (errors)
+msgid "Pre-period drop %s leaves fewer than two pre-treatment periods (there are %d)."
+msgstr "処置前の期間の除外幅%sでは、処置前の期間が2つ未満になります（現在は%d）。"
+
+#: R code (errors)
+msgid "In-time placebo offset %s leaves no periods between the placebo date and treatment; use negative offsets such as -6,-4,-2."
+msgstr "時間のプラセボのずらし幅%sでは、プラセボの日付と処置の間に期間が残りません。−6,−4,−2のように負の値を使ってください。"
+
+#: R code (errors)
+msgid "In-time placebo offset %s leaves fewer than two pre-treatment periods."
+msgstr "時間のプラセボのずらし幅%sでは、処置前の期間が2つ未満になります。"
+
+#: R code (errors)
+msgid "'%s' must be a comma-separated list of numbers, e.g. -2,-1,1,2"
+msgstr "「%s」は、-2,-1,1,2のように、カンマ区切りの数値で指定してください。"
+
+#: R code (errors)
+msgid "Unknown unit(s) in the exclusion list: %s"
+msgstr "除外リストに未知の個体があります：%s"
+
+#: R code (errors)
+msgid "Unknown treated unit(s): %s"
+msgstr "未知の処置個体があります：%s"
+
+#: R code (errors)
+msgid "Covariates must be observed in every period for every unit. Missing values in: %s."
+msgstr "共変量は、すべての個体について、すべての期間で観測されている必要があります。欠測のある変数：%s。"
+
+#: R code (errors)
+msgid "These units are treated in the first period and have no pre-treatment data: %s. If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption."
+msgstr "次の個体は最初の期間に処置を受けていて、処置前のデータがありません：%s。処置の指標が最初の期間からすでに1になっている場合は、導入時に0から1に変わる指標を使ってください。"
+
+#: R code (errors)
+msgid "%s must be a number >= %s, or blank."
+msgstr "%sは、%s以上の数値で指定するか、空欄にしてください。"
+
+#: R code (errors)
+msgid "%s must be a number, or blank."
+msgstr "%sは、数値で指定するか、空欄にしてください。"
+
+#: R code (errors)
+msgid "The pooling parameter nu"
+msgstr "プーリングのパラメータnu"
+
+#: R code (errors)
+msgid "The number of post-treatment periods"
+msgstr "処置後の期間の数"
+
+#: R code (errors)
+msgid "Unknown unit(s) in the leave-one-out subset: %s"
+msgstr "1つ除く分析の対象に未知の個体があります：%s"
+
+#: R code (errors)
+msgid "No method could be estimated. %s"
+msgstr "推定できた手法がありません。%s"
+
+#: R code (errors)
+msgid "The time variable must be numeric (for example a year)."
+msgstr "時点の変数は数値でなければなりません（例：年）。"
+
+#: R code (errors)
+msgid "The treated unit was not found in the data."
+msgstr "データに処置個体が見つかりません。"
+
+#: R code (errors)
+msgid "Each unit must have one row per period (duplicate unit-time rows found)."
+msgstr "各個体について、1つの期間に1行だけでなければなりません（個体と時点が重複する行があります）。"
+
+#: R code (errors)
+msgid "The first treated period must be one of the observed time periods."
+msgstr "最初の処置時点は、観測された時点のどれかでなければなりません。"
+
+#: R code (errors)
+msgid "The panel is unbalanced: every unit needs a value in every period."
+msgstr "パネルが不均衡です。すべての個体について、すべての期間に値が必要です。"
+
+#: R code (errors)
+msgid "At least two pre-treatment periods are required."
+msgstr "処置前の期間が2つ以上必要です。"
+
+#: R code (errors)
+msgid "No post-treatment periods: check the first treated period."
+msgstr "処置後の期間がありません。最初の処置時点を確認してください。"
+
+#: R code (errors)
+msgid "At least two donor units are required."
+msgstr "ドナー個体が2つ以上必要です。"
+
+#: R code (errors)
+msgid "The number of factors must be at least 1 and at most (pre-treatment periods - 2)."
+msgstr "因子の数は、1以上、処置前の期間の数から2を引いた値以下でなければなりません。"
+
+#: R code (errors)
+msgid "The covariates are collinear after removing unit and time effects."
+msgstr "個体と時間の効果を除くと、共変量が共線になります。"
+
+#: R code (errors)
+msgid "The mixing parameter alpha must lie in [0, 1]."
+msgstr "混合パラメータalphaは[0, 1]の範囲でなければなりません。"
+
+#: R code (errors)
+msgid "At least three donor units are required for the elastic-net cross-validation."
+msgstr "エラスティックネットの交差検証には、ドナー個体が3つ以上必要です。"
+
+#: R code (errors)
+msgid "Too few periods for the elastic-net cross-validation."
+msgstr "エラスティックネットの交差検証を行うには、期間が少なすぎます。"
+
+#: R code (errors)
+msgid "Package 'quadprog' is required."
+msgstr "パッケージ「quadprog」が必要です。"
+
+#: R code (errors)
+msgid "Treated unit not found in data."
+msgstr "データに処置個体が見つかりません。"
+
+#: R code (errors)
+msgid "Pre-period drops must be non-negative whole numbers of periods."
+msgstr "処置前の期間の除外幅は、0以上の整数でなければなりません。"
+
+#: R code (errors)
+msgid "The unit variable has missing values. Remove or fill in rows with a blank unit."
+msgstr "個体の変数に欠測があります。個体が空欄の行を削除するか、値を入力してください。"
+
+#: R code (errors)
+msgid "The time variable has missing values. Remove or fill in rows with a blank time."
+msgstr "時点の変数に欠測があります。時点が空欄の行を削除するか、値を入力してください。"
+
+#: R code (errors)
+msgid "The time variable must be numeric (e.g. years such as 1970, 1971, ...)."
+msgstr "時点の変数は数値でなければなりません（例：1970, 1971, ...のような年）。"
+
+#: R code (errors)
+msgid "The treated unit cannot appear in the donor exclusion list."
+msgstr "処置個体を、除外するドナーのリストに入れることはできません。"
+
+#: R code (errors)
+msgid "Need at least two donor units after exclusions."
+msgstr "除外したあとに、ドナー個体が2つ以上必要です。"
+
+#: R code (errors)
+msgid "The treated unit was not found in the unit variable."
+msgstr "個体の変数に処置個体が見つかりません。"
+
+#: R code (errors)
+msgid "Each unit must have exactly one row per time period (duplicate unit-time rows found)."
+msgstr "各個体について、1つの時点に1行だけでなければなりません（個体と時点が重複する行があります）。"
+
+#: R code (errors)
+msgid "Missing outcome values: the panel must be balanced, with an outcome for every unit in every period."
+msgstr "結果変数に欠測があります。パネルは均衡していて、すべての個体について、すべての期間に結果変数の値が必要です。"
+
+#: R code (errors)
+msgid "Need at least two pre-treatment and one post-treatment period."
+msgstr "処置前の期間が2つ以上、処置後の期間が1つ以上必要です。"
+
+#: R code (errors)
+msgid "A treated unit cannot also be excluded from the donor pool."
+msgstr "処置個体を、ドナープールから同時に除外することはできません。"
+
+#: R code (errors)
+msgid "The ridge penalty must be a non-negative number, or blank for cross-validation."
+msgstr "リッジのペナルティは0以上の数値にするか、交差検証にするには空欄にしてください。"
+
+#: R code (errors)
+msgid "Without ridge augmentation the synthetic control weights are required."
+msgstr "リッジによる拡張を使わない場合は、合成コントロールの重みが必要です。"
+
+#: R code (errors)
+msgid "At least two control units are required."
+msgstr "対照個体が2つ以上必要です。"
+
+#: R code (errors)
+msgid "No treated units were found (adoption time inside the sample)."
+msgstr "処置を受けた個体が見つかりません（標本内に導入時点がありません）。"
+
+#: R code (errors)
+msgid "Every adoption time must be one of the observed time periods."
+msgstr "導入時点は、すべて観測された時点のどれかでなければなりません。"
+
+#: R code (errors)
+msgid "The pooling parameter nu must lie between 0 and 1."
+msgstr "プーリングのパラメータnuは、0から1の間でなければなりません。"
+
+#: R code (errors)
+msgid "The treated unit cannot be in the leave-one-out subset."
+msgstr "処置個体を、1つ除く分析の対象に含めることはできません。"
+
+#: R code (errors)
+msgid "Some units are missing all covariate data in the pre-treatment periods."
+msgstr "処置前の期間に、共変量のデータがまったくない個体があります。"
+
+#: R code (errors)
+msgid "Some treated units have no possible donor units!"
+msgstr "処置個体の中に、ドナーとなりうる個体がないものがあります。"
+
+#: descriptions
+msgid "Auxiliary covariates, averaged over the periods before the earliest adoption (missing values omitted), balanced together with the pre-treatment outcomes."
+msgstr "最も早い導入より前の期間で平均した補助的な共変量（欠測は除きます）。処置前の結果変数と一緒にバランスさせます。"
+
+#: descriptions
+msgid "Auxiliary covariates, averaged over the pre-treatment periods (missing values omitted), as in the augsynth package."
+msgstr "処置前の期間で平均した補助的な共変量（欠測は除きます）。augsynthパッケージと同じ扱いです。"
+
+#: descriptions
+msgid "Cigarette sales per capita, 39 US states, 1970-2000"
+msgstr "1人あたりのたばこ販売量。米国39州、1970〜2000年。"
+
+#: descriptions
+msgid "Covariates averaged over the pre-treatment period. If empty, pre-treatment outcomes are used as predictors."
+msgstr "処置前の期間で平均した共変量。空欄の場合は、処置前の結果変数を予測変数として使います。"
+
+#: descriptions
+msgid "Covariates matched through their pre-treatment means, together with the pre-treatment outcomes."
+msgstr "処置前の平均を通して、処置前の結果変数とともに照合される共変量。"
+
+#: descriptions
+msgid "Further units treated in the same first period; their outcomes are averaged with the treated unit."
+msgstr "同じ最初の処置時点に処置を受けた別の個体。これらの結果変数は、処置個体と平均されます。"
+
+#: descriptions
+msgid "Further units treated in the same first period. The estimator needs simultaneous adoption."
+msgstr "同じ最初の処置時点に処置を受けた別の個体。この推定量では、全員が同時に導入している必要があります。"
+
+#: descriptions
+msgid "GDP per capita for 17 OECD countries, 1960-2003, with inflation, trade, schooling and industry share (data from the scpi package; Abadie, Diamond and Hainmueller, 2015). Treated country West Germany, first treated period 1990."
+msgstr "OECD17か国の1人あたりGDP、1960〜2003年。インフレ率、貿易、就学、産業の割合を含みます（scpiパッケージのデータ。Abadie, Diamond and Hainmueller, 2015）。処置国は西ドイツ、最初の処置時点は1990年です。"
+
+#: descriptions
+msgid "Identifier of the cross-sectional unit (e.g. state or country)"
+msgstr "横断面の個体を識別する変数（例：州や国）"
+
+#: descriptions
+msgid "Log teen employment in 500 US counties, 2003-2007, with minimum wage increases first applied in 2004, 2006 or 2007 and 309 never-treated counties (mpdta from the did package; Callaway and Sant'Anna, 2021). Use first_treat as the first treated period and time cohorts."
+msgstr "米国500郡の10代の雇用の対数、2003〜2007年。最低賃金の引き上げが最初に適用されたのは2004年、2006年、2007年で、一度も処置を受けない郡が309あります（didパッケージのmpdta。Callaway and Sant'Anna, 2021）。first_treatを最初の処置時点として使い、時点別コホートにまとめます。"
+
+#: descriptions
+msgid "Placebos whose pre-treatment RMSPE exceeds this multiple of the treated unit's are excluded from the filtered p-value and the gap plot."
+msgstr "処置前のRMSPEが処置個体のこの倍数を超えるプラセボは、絞り込み後のp値と差のプロットから除きます。"
+
+#: descriptions
+msgid "Same panel plus lnincome, beer, age15to24 and retprice, usable as predictors"
+msgstr "同じパネルに、lnincome、beer、age15to24、retpriceを加えたもの。予測変数として使えます。"
+
+#: descriptions
+msgid "Time period (numeric year or period index)"
+msgstr "期間を表す変数（数値の年か期間番号）"
+
+#: descriptions
+msgid "Time-varying covariates entering as regressors with common coefficients (must be observed in every period)."
+msgstr "共通の係数を持つ説明変数として入る、時間とともに変わる共変量（すべての期間で観測されている必要があります）。"
+
+#: descriptions
+msgid "Time-varying covariates partialled out of the outcome with common coefficients, estimated jointly with the unit and time weights (must be observed in every period and unaffected by the treatment)."
+msgstr "共通の係数で結果変数から取り除く、時間とともに変わる共変量。個体と時間の重みと同時に推定されます（すべての期間で観測されていて、処置の影響を受けていないことが必要です）。"
+
+#: descriptions
+msgid "Units to remove from the donor pool in all analyses, e.g. states with confounding policies."
+msgstr "すべての分析でドナープールから外す個体（例：交絡する政策のある州）。"
+
+#: descriptions
+msgid "Weight of the whole covariate block relative to the pre-treatment outcome block. 1 gives both blocks equal total weight."
+msgstr "共変量のブロック全体の、処置前の結果変数のブロックに対する重み。1なら2つのブロックの合計の重みが等しくなります。"
+
+#: descriptions
+msgid "Weight on the pooled balance relative to separate balance. 0 fits each treated unit separately, 1 only balances the average."
+msgstr "プールしたバランスに、個別のバランスに対してかける重み。0なら各処置個体を別々に当てはめ、1なら平均だけをバランスさせます。"
+

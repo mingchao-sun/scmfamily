@@ -7,6 +7,7 @@ sdid_info <- list(
 )
 
 sdid_run <- function(self, ck = NULL) {
+    scm_tr_set(self)
     opts <- self$options
     notes <- self$results$notes
     if (isTRUE(opts$showGuide)) self$results$guide$setContent(fam_guide_html("sdid"))
@@ -25,18 +26,18 @@ sdid_run <- function(self, ck = NULL) {
     extra <- splitlist(opts$extraTreated)
     main <- opts$treatedUnit
     treated <- unique(c(main, extra))
-    if (any(treated %in% excl)) reject("A treated unit cannot also be excluded from the donor pool.")
+    if (any(treated %in% excl)) reject(xl("A treated unit cannot also be excluded from the donor pool."))
     covars <- as.character(fam_opt(opts, "predictors", character()))
 
     pan <- tryCatch(
         fam_panel(self$data, opts$outcome, opts$unit, opts$time, main, opts$treatmentTime, excl, covars),
         error = function(e) reject(conditionMessage(e)))
     bad <- setdiff(treated, colnames(pan$Y))
-    if (length(bad) > 0) reject(paste0("Unknown treated unit(s): ", paste(bad, collapse = ", ")))
+    if (length(bad) > 0) reject(sprintf(xl("Unknown treated unit(s): %s"), paste(bad, collapse = ", ")))
     controls <- setdiff(colnames(pan$Y), treated)
     N0 <- length(controls); N1 <- length(treated)
     T0 <- length(pan$pre); T1 <- length(pan$post)
-    if (N0 < 2) reject("At least two control units are required.")
+    if (N0 < 2) reject(xl("At least two control units are required."))
     ord <- c(controls, treated)
     Y <- t(pan$Y[, ord, drop = FALSE])                      # N x T, controls first
     X <- array(dim = c(dim(Y), 0))
@@ -44,8 +45,7 @@ sdid_run <- function(self, ck = NULL) {
         Xc <- pan$cov[, ord, , drop = FALSE]
         if (anyNA(Xc)) {
             miss <- covars[vapply(seq_along(covars), function(k) anyNA(Xc[, , k]), NA)]
-            reject(paste0("Covariates must be observed in every period for every unit. Missing values in: ",
-                          paste(miss, collapse = ", "), "."))
+            reject(sprintf(xl("Covariates must be observed in every period for every unit. Missing values in: %s."), paste(miss, collapse = ", ")))
         }
         X <- aperm(Xc, c(2, 1, 3))                           # N x T x K
     }
@@ -96,14 +96,14 @@ sdid_run <- function(self, ck = NULL) {
     notes$setContent(notes_txt)
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = "Average treatment effect on the treated (ATT)", value = tau))
+    tbl$addRow(rowKey = "att", values = list(metric = xl("Average treatment effect on the treated (ATT)"), value = tau))
     if (method != "none") {
-        tbl$addRow(rowKey = "se", values = list(metric = paste0("Standard error (", method, ")"), value = se))
+        tbl$addRow(rowKey = "se", values = list(metric = sprintf(xl("Standard error (%s)"), method), value = se))
         if (is.finite(se)) {
             z <- stats::qnorm(0.975)
-            tbl$addRow(rowKey = "lo", values = list(metric = "95% CI, lower (normal approximation)", value = tau - z * se))
-            tbl$addRow(rowKey = "hi", values = list(metric = "95% CI, upper (normal approximation)", value = tau + z * se))
-            tbl$addRow(rowKey = "p", values = list(metric = "Two-sided p-value", value = 2 * stats::pnorm(-abs(tau / se))))
+            tbl$addRow(rowKey = "lo", values = list(metric = xl("95% CI, lower (normal approximation)"), value = tau - z * se))
+            tbl$addRow(rowKey = "hi", values = list(metric = xl("95% CI, upper (normal approximation)"), value = tau + z * se))
+            tbl$addRow(rowKey = "p", values = list(metric = xl("Two-sided p-value"), value = 2 * stats::pnorm(-abs(tau / se))))
         }
     }
 

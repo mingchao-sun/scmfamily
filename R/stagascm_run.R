@@ -5,8 +5,8 @@ stagascm_draw_event <- function(st) {
     ok <- !is.na(st$event) & !is.na(st$est)
     x <- st$event[ok]
     yl <- range(c(st$est[ok], st$lower[ok], st$upper[ok]), na.rm = TRUE)
-    graphics::plot(x, st$est[ok], type = "n", ylim = yl, xlab = "Periods since adoption",
-                   ylab = paste("Effect on", st$label), main = "Average effect by event time")
+    graphics::plot(x, st$est[ok], type = "n", ylim = yl, xlab = xl("Periods since adoption"),
+                   ylab = sprintf(xl("Effect on %s"), st$label), main = xl("Average effect by event time"))
     if (any(!is.na(st$lower[ok])))
         graphics::polygon(c(x, rev(x)), c(st$lower[ok], rev(st$upper[ok])),
                           col = grDevices::adjustcolor("steelblue", 0.25), border = NA)
@@ -17,6 +17,7 @@ stagascm_draw_event <- function(st) {
 }
 
 stagascm_run <- function(self, ck = NULL) {
+    scm_tr_set(self)
     opts <- self$options
     notes <- self$results$notes
     if (isTRUE(opts$showGuide)) self$results$guide$setContent(fam_guide_html("stagascm"))
@@ -32,7 +33,7 @@ stagascm_run <- function(self, ck = NULL) {
 
     # ---- build the panel ---------------------------------------------------------------
     tt <- suppressWarnings(as.numeric(as.character(data[[opts$time]])))
-    if (anyNA(tt)) reject("The time variable must be numeric (for example a year).")
+    if (anyNA(tt)) reject(xl("The time variable must be numeric (for example a year)."))
     d <- data.frame(u = as.character(data[[opts$unit]]), t = tt, y = as.numeric(data[[opts$outcome]]),
                     stringsAsFactors = FALSE)
     if (!is.null(opts$treatInd))
@@ -44,13 +45,13 @@ stagascm_run <- function(self, ck = NULL) {
     cc <- stats::complete.cases(d[, c("u", "t", "y")])
     d <- d[cc, , drop = FALSE]
     cm <- cm[cc, , drop = FALSE]
-    if (anyDuplicated(d[, c("u", "t")])) reject("Each unit must have one row per period (duplicate unit-time rows found).")
+    if (anyDuplicated(d[, c("u", "t")])) reject(xl("Each unit must have one row per period (duplicate unit-time rows found)."))
     times <- sort(unique(d$t))
     units <- sort(unique(d$u))
     Y <- matrix(NA_real_, length(times), length(units), dimnames = list(NULL, units))
     ix <- cbind(match(d$t, times), match(d$u, units))
     Y[ix] <- d$y
-    if (anyNA(Y)) reject("The panel is unbalanced: every unit needs a value in every period.")
+    if (anyNA(Y)) reject(xl("The panel is unbalanced: every unit needs a value in every period."))
     cov <- NULL
     if (length(covars) > 0) {
         cov <- array(NA_real_, dim = c(length(times), length(units), length(covars)),
@@ -69,25 +70,23 @@ stagascm_run <- function(self, ck = NULL) {
     }, 0)
     names(adopt) <- units
     adopt[!is.na(adopt) & adopt > max(times)] <- NA
-    if (all(is.na(adopt))) reject("No treated units were found (adoption time inside the sample).")
+    if (all(is.na(adopt))) reject(xl("No treated units were found (adoption time inside the sample)."))
     if (any(!is.na(adopt) & !(adopt %in% times)))
-        reject("Every adoption time must be one of the observed time periods.")
+        reject(xl("Every adoption time must be one of the observed time periods."))
     early <- units[!is.na(adopt) & adopt <= times[1]]
     if (length(early))
-        reject(paste0("These units are treated in the first period and have no pre-treatment data: ",
-                      paste(early, collapse = ", "),
-                      ". If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption."))
+        reject(sprintf(xl("These units are treated in the first period and have no pre-treatment data: %s. If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption."), paste(early, collapse = ", ")))
 
     # ---- options -----------------------------------------------------------------------
     num_or_null <- function(s, what, lo = -Inf) {
         s <- trimws(s)
         if (!nzchar(s)) return(NULL)
         v <- suppressWarnings(as.numeric(s))
-        if (is.na(v) || v < lo) reject(paste0(what, " must be a number", if (is.finite(lo)) paste0(" >= ", lo) else "", ", or blank."))
+        if (is.na(v) || v < lo) reject(if (is.finite(lo)) sprintf(xl("%s must be a number >= %s, or blank."), xl(what), lo) else sprintf(xl("%s must be a number, or blank."), xl(what)))
         v
     }
     nu <- num_or_null(opts$nuText, "The pooling parameter nu", 0)
-    if (!is.null(nu) && nu > 1) reject("The pooling parameter nu must lie between 0 and 1.")
+    if (!is.null(nu) && nu > 1) reject(xl("The pooling parameter nu must lie between 0 and 1."))
     n_leads <- num_or_null(opts$nLeads, "The number of post-treatment periods", 1)
     n_lags <- num_or_null(opts$nLags, "The number of pre-treatment periods", 1)
     fixedeff <- isTRUE(opts$fixedeff)
@@ -138,19 +137,19 @@ stagascm_run <- function(self, ck = NULL) {
         "Estimation follows the R package augsynth (multisynth).</p>"))
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = "Average post-treatment effect (ATT)", value = sm$att[nr, 1]))
+    tbl$addRow(rowKey = "att", values = list(metric = xl("Average post-treatment effect (ATT)"), value = sm$att[nr, 1]))
     if (inf != "none" && !nzchar(inf_err)) {
-        tbl$addRow(rowKey = "se", values = list(metric = paste0("Standard error (", inf, ")"), value = sm$se[nr, 1]))
-        tbl$addRow(rowKey = "lo", values = list(metric = paste0(levl, " interval, lower"), value = sm$lower[nr, 1]))
-        tbl$addRow(rowKey = "hi", values = list(metric = paste0(levl, " interval, upper"), value = sm$upper[nr, 1]))
+        tbl$addRow(rowKey = "se", values = list(metric = sprintf(xl("Standard error (%s)"), inf), value = sm$se[nr, 1]))
+        tbl$addRow(rowKey = "lo", values = list(metric = sprintf(xl("%s interval, lower"), levl), value = sm$lower[nr, 1]))
+        tbl$addRow(rowKey = "hi", values = list(metric = sprintf(xl("%s interval, upper"), levl), value = sm$upper[nr, 1]))
     }
-    tbl$addRow(rowKey = "ntr", values = list(metric = "Treated units", value = sum(is.finite(fit$data$trt))))
-    tbl$addRow(rowKey = "nctl", values = list(metric = "Never-treated donor units", value = sum(!is.finite(fit$data$trt))))
-    tbl$addRow(rowKey = "nu", values = list(metric = "Pooling parameter nu", value = fit$nu))
-    tbl$addRow(rowKey = "gl2", values = list(metric = "Pooled pre-treatment imbalance (global L2)", value = fit$global_l2))
-    tbl$addRow(rowKey = "sgl2", values = list(metric = "Global L2, scaled by uniform weights", value = fit$scaled_global_l2))
-    tbl$addRow(rowKey = "il2", values = list(metric = "Individual imbalance (L2)", value = fit$ind_l2))
-    tbl$addRow(rowKey = "sil2", values = list(metric = "Individual L2, scaled by uniform weights", value = fit$scaled_ind_l2))
+    tbl$addRow(rowKey = "ntr", values = list(metric = xl("Treated units"), value = sum(is.finite(fit$data$trt))))
+    tbl$addRow(rowKey = "nctl", values = list(metric = xl("Never-treated donor units"), value = sum(!is.finite(fit$data$trt))))
+    tbl$addRow(rowKey = "nu", values = list(metric = xl("Pooling parameter nu"), value = fit$nu))
+    tbl$addRow(rowKey = "gl2", values = list(metric = xl("Pooled pre-treatment imbalance (global L2)"), value = fit$global_l2))
+    tbl$addRow(rowKey = "sgl2", values = list(metric = xl("Global L2, scaled by uniform weights"), value = fit$scaled_global_l2))
+    tbl$addRow(rowKey = "il2", values = list(metric = xl("Individual imbalance (L2)"), value = fit$ind_l2))
+    tbl$addRow(rowKey = "sil2", values = list(metric = xl("Individual L2, scaled by uniform weights"), value = fit$scaled_ind_l2))
 
     for (j in seq_along(treated_names))
         self$results$units$addRow(rowKey = treated_names[j], values = list(

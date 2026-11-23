@@ -73,11 +73,10 @@ ms_covariates <- function(cov, times, adopt, units) {
     K <- dim(cov)[3]
     Z <- matrix(apply(cov[pre, units, , drop = FALSE], c(2, 3), mean, na.rm = TRUE),
                 length(units), K, dimnames = list(units, dimnames(cov)[[3]]))
-    if (any(!is.finite(Z))) stop("Some units are missing all covariate data in the pre-treatment periods.")
+    if (any(!is.finite(Z))) stop(xl("Some units are missing all covariate data in the pre-treatment periods."))
     zs <- apply(Z, 2, stats::sd)
     if (any(zs == 0))
-        stop(paste("The following covariates have no variation across units:",
-                   paste(colnames(Z)[zs == 0], collapse = ", ")))
+        stop(sprintf(xl("The following covariates have no variation across units: %s"), paste(colnames(Z)[zs == 0], collapse = ", ")))
     Z
 }
 
@@ -197,7 +196,7 @@ ms_qp <- function(X, trt, mask, Z = NULL, n_leads = NULL, n_lags = NULL,
     x_t <- lapply(x_t, function(xtk) { xtk[is.na(xtk)] <- 0; xtk })
     Xc <- lapply(Xc, function(xck) { xck[is.na(xck)] <- 0; xck })
     n0s <- sapply(Xc, nrow)
-    if (any(n0s == 0)) stop("Some treated units have no possible donor units!")
+    if (any(n0s == 0)) stop(xl("Some treated units have no possible donor units!"))
     n0 <- sum(n0s)
 
     const_mats <- ms_make_constraint_mats(trt, grps, n_leads, n_lags, Xc, Zc, d, n1)

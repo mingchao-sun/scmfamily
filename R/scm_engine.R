@@ -12,7 +12,7 @@
 
 require_quadprog <- function() {
     if (!requireNamespace("quadprog", quietly = TRUE))
-        stop("Package 'quadprog' is required.", call. = FALSE)
+        stop(xl("Package 'quadprog' is required."), call. = FALSE)
 }
 
 # Donor weights for given predictor weights v (diagonal of V).
@@ -43,7 +43,7 @@ scm_loss_v <- function(lv, X0, x1, Y0pre, y1pre) {
 scm_fit <- function(Y, treat, pre, post, X = NULL, starts = 5, seed = 1, maxit = 200) {
     require_quadprog()
     if (is.character(treat)) treat <- match(treat, colnames(Y))
-    if (is.na(treat)) stop("Treated unit not found in data.", call. = FALSE)
+    if (is.na(treat)) stop(xl("Treated unit not found in data."), call. = FALSE)
     donors <- setdiff(seq_len(ncol(Y)), treat)
 
     if (is.null(X)) X <- Y[pre, , drop = FALSE]                # K x N, rows = pre periods
@@ -114,9 +114,9 @@ scm_fit <- function(Y, treat, pre, post, X = NULL, starts = 5, seed = 1, maxit =
 # Number formatting and row labels shared by the engine and the jamovi tables,
 # so that table rows built in .init() match the rows filled in .run().
 scm_fmt <- function(x) format(x, trim = TRUE, drop0trailing = TRUE, scientific = FALSE)
-scm_lab_timing   <- function(t) sprintf("Treatment year %s", scm_fmt(t))
-scm_lab_prelength <- function(d) sprintf("Drop last %s pre-treatment period(s)", scm_fmt(d))
-scm_lab_intime   <- function(t) sprintf("Fake treatment year %s", scm_fmt(t))
+scm_lab_timing   <- function(t) sprintf(xl("Treatment year %s"), scm_fmt(t))
+scm_lab_prelength <- function(d) sprintf(xl("Drop last %s pre-treatment period(s)"), scm_fmt(d))
+scm_lab_intime   <- function(t) sprintf(xl("Fake treatment year %s"), scm_fmt(t))
 
 # In-space placebo: re-run the fit treating each donor as if treated.
 # The true treated unit is excluded from the placebo donor pool.
@@ -204,7 +204,7 @@ scm_predictor_matrix <- function(df, unit_name, time_name, predictors, units,
             us <- units[unique(bad[bad[, 1] == k, 2])]
             shown <- if (length(us) > 5) paste(c(us[1:5], "..."), collapse = ", ")
                      else paste(us, collapse = ", ")
-            sprintf("Predictor '%s' has no usable values in the pre-treatment periods for: %s.",
+            sprintf(xl("Predictor '%s' has no usable values in the pre-treatment periods for: %s."),
                     predictors[k], shown)
         }, character(1))
         stop(paste(msgs, collapse = " "), call. = FALSE)
@@ -296,28 +296,24 @@ scm_check_scenarios <- function(times, t0, timing = NULL, drops = NULL, intime =
         t <- t0 + o
         n_pre <- sum(times < t); n_post <- sum(times >= t)
         if (n_pre < 2 || n_post < 1)
-            stop(sprintf(paste("Treatment timing offset %s moves the treatment to %s, which leaves",
-                               "%d earlier and %d later periods. Each scenario needs at least two",
-                               "earlier and one later period."),
+            stop(sprintf(xl("Treatment timing offset %s moves the treatment to %s, which leaves %d earlier and %d later periods. Each scenario needs at least two earlier and one later period."),
                          scm_fmt(o), scm_fmt(t), n_pre, n_post), call. = FALSE)
     }
     if (length(drops) > 0) {
         if (any(drops < 0) || any(drops != round(drops)))
-            stop("Pre-period drops must be non-negative whole numbers of periods.", call. = FALSE)
+            stop(xl("Pre-period drops must be non-negative whole numbers of periods."), call. = FALSE)
         n_pre_all <- sum(times < t0)
         if (any(n_pre_all - drops < 2))
-            stop(sprintf(paste("Pre-period drop %s leaves fewer than two pre-treatment periods",
-                               "(there are %d)."), scm_fmt(max(drops)), n_pre_all), call. = FALSE)
+            stop(sprintf(xl("Pre-period drop %s leaves fewer than two pre-treatment periods (there are %d)."), scm_fmt(max(drops)), n_pre_all), call. = FALSE)
     }
     for (o in intime) {
         f0 <- t0 + o
         n_pre <- sum(times < f0); n_post <- sum(times >= f0 & times < t0)
         if (n_post < 1)
-            stop(sprintf(paste("In-time placebo offset %s leaves no periods between the placebo date",
-                               "and treatment; use negative offsets such as -6,-4,-2."), scm_fmt(o)),
+            stop(sprintf(xl("In-time placebo offset %s leaves no periods between the placebo date and treatment; use negative offsets such as -6,-4,-2."), scm_fmt(o)),
                  call. = FALSE)
         if (n_pre < 2)
-            stop(sprintf("In-time placebo offset %s leaves fewer than two pre-treatment periods.",
+            stop(sprintf(xl("In-time placebo offset %s leaves fewer than two pre-treatment periods."),
                          scm_fmt(o)), call. = FALSE)
     }
     invisible(TRUE)
@@ -330,7 +326,7 @@ scm_parse_list <- function(s, name = "list") {
     parts <- parts[nzchar(parts)]
     v <- suppressWarnings(as.numeric(parts))
     if (length(v) == 0 || anyNA(v))
-        stop(sprintf("'%s' must be a comma-separated list of numbers, e.g. -2,-1,1,2", name), call. = FALSE)
+        stop(sprintf(xl("'%s' must be a comma-separated list of numbers, e.g. -2,-1,1,2"), name), call. = FALSE)
     unique(v)
 }
 
@@ -340,34 +336,34 @@ scm_parse_list <- function(s, name = "list") {
 scm_build_panel <- function(df, Y_name, unit_name, time_name, treated, treatmentTime,
                             exclude = character(0)) {
     if (anyNA(df[[unit_name]]))
-        stop("The unit variable has missing values. Remove or fill in rows with a blank unit.", call. = FALSE)
+        stop(xl("The unit variable has missing values. Remove or fill in rows with a blank unit."), call. = FALSE)
     if (anyNA(df[[time_name]]))
-        stop("The time variable has missing values. Remove or fill in rows with a blank time.", call. = FALSE)
+        stop(xl("The time variable has missing values. Remove or fill in rows with a blank time."), call. = FALSE)
 
     # jamovi may read the time variable as nominal (factor/text).
     df[[time_name]] <- suppressWarnings(as.numeric(as.character(df[[time_name]])))
     if (anyNA(df[[time_name]]))
-        stop("The time variable must be numeric (e.g. years such as 1970, 1971, ...).", call. = FALSE)
+        stop(xl("The time variable must be numeric (e.g. years such as 1970, 1971, ...)."), call. = FALSE)
 
     if (length(exclude) > 0) {
         if (treated %in% exclude)
-            stop("The treated unit cannot appear in the donor exclusion list.", call. = FALSE)
+            stop(xl("The treated unit cannot appear in the donor exclusion list."), call. = FALSE)
         bad <- setdiff(exclude, unique(as.character(df[[unit_name]])))
         if (length(bad) > 0)
-            stop(paste0("Unknown unit(s) in the exclusion list: ", paste(bad, collapse = ", ")), call. = FALSE)
+            stop(sprintf(xl("Unknown unit(s) in the exclusion list: %s"), paste(bad, collapse = ", ")), call. = FALSE)
         df <- df[!(as.character(df[[unit_name]]) %in% exclude), , drop = FALSE]
     }
 
     units <- unique(as.character(df[[unit_name]]))
     if (length(units) < 3)
-        stop("Need at least two donor units after exclusions.", call. = FALSE)
+        stop(xl("Need at least two donor units after exclusions."), call. = FALSE)
     if (!(treated %in% units))
-        stop("The treated unit was not found in the unit variable.", call. = FALSE)
+        stop(xl("The treated unit was not found in the unit variable."), call. = FALSE)
     times <- sort(unique(df[[time_name]]))
 
     # Duplicate unit-period rows would be silently overwritten below.
     if (anyDuplicated(paste(df[[unit_name]], df[[time_name]])))
-        stop("Each unit must have exactly one row per time period (duplicate unit-time rows found).", call. = FALSE)
+        stop(xl("Each unit must have exactly one row per time period (duplicate unit-time rows found)."), call. = FALSE)
 
     Y <- matrix(NA_real_, nrow = length(times), ncol = length(units),
                 dimnames = list(as.character(times), units))
@@ -375,12 +371,12 @@ scm_build_panel <- function(df, Y_name, unit_name, time_name, treated, treatment
             match(as.character(df[[unit_name]]), units))] <- df[[Y_name]]
 
     if (anyNA(Y))
-        stop("Missing outcome values: the panel must be balanced, with an outcome for every unit in every period.", call. = FALSE)
+        stop(xl("Missing outcome values: the panel must be balanced, with an outcome for every unit in every period."), call. = FALSE)
 
     pre  <- which(times <  treatmentTime)
     post <- which(times >= treatmentTime)
     if (length(pre) < 2 || length(post) < 1)
-        stop("Need at least two pre-treatment and one post-treatment period.", call. = FALSE)
+        stop(xl("Need at least two pre-treatment and one post-treatment period."), call. = FALSE)
 
     list(Y = Y, pre = pre, post = post, units = units, times = times, df = df)
 }

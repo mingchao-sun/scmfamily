@@ -55,7 +55,7 @@ fam_panel <- function(df, y, unit, time, treated, t0, exclude = character(),
     tt <- df[[time]]
     if (is.factor(tt)) tt <- as.character(tt)
     tt <- suppressWarnings(as.numeric(as.character(tt)))
-    if (anyNA(tt)) stop("The time variable must be numeric (for example a year).")
+    if (anyNA(tt)) stop(xl("The time variable must be numeric (for example a year)."))
     d <- data.frame(u = as.character(df[[unit]]), t = tt,
                     y = as.numeric(df[[y]]), stringsAsFactors = FALSE)
     cm <- matrix(NA_real_, nrow(df), length(covars), dimnames = list(NULL, covars))
@@ -63,23 +63,23 @@ fam_panel <- function(df, y, unit, time, treated, t0, exclude = character(),
     cc <- stats::complete.cases(d)
     d <- d[cc, , drop = FALSE]
     cm <- cm[cc, , drop = FALSE]
-    if (!(treated %in% d$u)) stop("The treated unit was not found in the data.")
+    if (!(treated %in% d$u)) stop(xl("The treated unit was not found in the data."))
     unknown <- setdiff(exclude, unique(d$u))
     if (length(unknown) > 0)
-        stop(paste0("Unknown unit(s) in 'Exclude donors': ", paste(unknown, collapse = ", ")))
+        stop(sprintf(xl("Unknown unit(s) in 'Exclude donors': %s"), paste(unknown, collapse = ", ")))
     keep <- !(d$u %in% setdiff(exclude, treated))
     d <- d[keep, , drop = FALSE]
     cm <- cm[keep, , drop = FALSE]
     if (anyDuplicated(d[, c("u", "t")]))
-        stop("Each unit must have one row per period (duplicate unit-time rows found).")
+        stop(xl("Each unit must have one row per period (duplicate unit-time rows found)."))
     times <- sort(unique(d$t))
-    if (!(t0 %in% times)) stop("The first treated period must be one of the observed time periods.")
+    if (!(t0 %in% times)) stop(xl("The first treated period must be one of the observed time periods."))
     units <- sort(unique(d$u))
     Y <- matrix(NA_real_, nrow = length(times), ncol = length(units),
                 dimnames = list(NULL, units))
     ix <- cbind(match(d$t, times), match(d$u, units))
     Y[ix] <- d$y
-    if (anyNA(Y)) stop("The panel is unbalanced: every unit needs a value in every period.")
+    if (anyNA(Y)) stop(xl("The panel is unbalanced: every unit needs a value in every period."))
     cov <- NULL
     if (length(covars) > 0) {
         cov <- array(NA_real_, dim = c(length(times), length(units), length(covars)),
@@ -89,10 +89,10 @@ fam_panel <- function(df, y, unit, time, treated, t0, exclude = character(),
     }
     pre <- which(times < t0)
     post <- which(times >= t0)
-    if (length(pre) < 2) stop("At least two pre-treatment periods are required.")
-    if (length(post) < 1) stop("No post-treatment periods: check the first treated period.")
+    if (length(pre) < 2) stop(xl("At least two pre-treatment periods are required."))
+    if (length(post) < 1) stop(xl("No post-treatment periods: check the first treated period."))
     donors <- setdiff(units, treated)
-    if (length(donors) < 2) stop("At least two donor units are required.")
+    if (length(donors) < 2) stop(xl("At least two donor units are required."))
     list(Y = Y, times = times, pre = pre, post = post, treated = treated, donors = donors,
          cov = cov)
 }
@@ -109,7 +109,7 @@ fam_cov_rows <- function(cov, pre, cols, covw = 1, scale = 1) {
     bad <- !is.finite(M)
     if (any(bad)) {
         k <- which(colSums(bad) > 0)[1]
-        stop(sprintf("Covariate '%s' has no pre-treatment values for unit '%s'.",
+        stop(sprintf(xl("Covariate '%s' has no pre-treatment values for unit '%s'."),
                      nm[k], cols[which(bad[, k])[1]]), call. = FALSE)
     }
     sdv <- apply(M, 2, stats::sd)
@@ -160,7 +160,7 @@ fam_ife <- function(Y, tr, dn, pre, post, r = 1, cov = NULL) {
     n0 <- ncol(C)
     r <- as.integer(r)
     if (is.na(r) || r < 1 || r > length(pre) - 2)
-        stop("The number of factors must be at least 1 and at most (pre-treatment periods - 2).")
+        stop(xl("The number of factors must be at least 1 and at most (pre-treatment periods - 2)."))
     twoway <- function(M) M - rowMeans(M) - matrix(colMeans(M), nrow(M), ncol(M), byrow = TRUE) + mean(M)
     beta <- NULL
     if (is.null(cov)) {
@@ -181,14 +181,13 @@ fam_ife <- function(Y, tr, dn, pre, post, r = 1, cov = NULL) {
         Xt <- matrix(cov[, tr, ], Tn, K)
         if (anyNA(Xc) || anyNA(Xt)) {
             miss <- nm[vapply(seq_len(K), function(k) anyNA(Xc[, , k]) || anyNA(Xt[, k]), NA)]
-            stop("Interactive fixed effects needs covariates observed in every period for every unit. ",
-                 "Missing values in: ", paste(miss, collapse = ", "), ".", call. = FALSE)
+            stop(sprintf(xl("Interactive fixed effects needs covariates observed in every period for every unit. Missing values in: %s."), paste(miss, collapse = ", ")), call. = FALSE)
         }
         Xmat <- vapply(seq_len(K), function(k) as.vector(twoway(Xc[, , k])), numeric(Tn * n0))
         Xmat <- matrix(Xmat, Tn * n0, K)
         XtX <- crossprod(Xmat)
         if (qr(XtX)$rank < K)
-            stop("The covariates are collinear after removing unit and time effects.", call. = FALSE)
+            stop(xl("The covariates are collinear after removing unit and time effects."), call. = FALSE)
         Cw <- twoway(C)
         beta <- solve(XtX, crossprod(Xmat, as.vector(Cw)))
         for (it in 1:500) {
@@ -246,7 +245,7 @@ fam_enet <- function(Y, tr, dn, pre, post, alpha = 0.5, cv_alpha = FALSE, fixed 
     if (!requireNamespace("glmnet", quietly = TRUE))
         stop("The R package 'glmnet' is required. Install it with install.packages('glmnet').")
     if (!cv_alpha && (!is.finite(alpha) || alpha < 0 || alpha > 1))
-        stop("The mixing parameter alpha must lie in [0, 1].")
+        stop(xl("The mixing parameter alpha must lie in [0, 1]."))
     if (!is.null(fixed)) {                           # penalty given (conformal inference): no cross-validation
         ef <- fam_enet_fit(Y[pre, dn, drop = FALSE], Y[pre, tr], fixed$alpha, fixed$lambda)
         cf <- fam_enet_coef(ef, fixed$lambda)
@@ -254,14 +253,14 @@ fam_enet <- function(Y, tr, dn, pre, post, alpha = 0.5, cv_alpha = FALSE, fixed 
         return(list(path = as.vector(cf$mu + Y[, dn, drop = FALSE] %*% w), w = w,
                     extra = list(alpha = fixed$alpha, lambda = fixed$lambda, cv_error = NA_real_, intercept = cf$mu)))
     }
-    if (length(dn) < 3) stop("At least three donor units are required for the elastic-net cross-validation.")
+    if (length(dn) < 3) stop(xl("At least three donor units are required for the elastic-net cross-validation."))
     fit_pre <- pre
     hold <- setdiff(post, pre)                       # periods used to score the penalty
     if (length(hold) == 0) {                         # all periods are used for fitting (conformal inference)
         k <- max(1, ceiling(length(pre) / 5))
         hold <- utils::tail(pre, k)
         fit_pre <- utils::head(pre, length(pre) - k)
-        if (length(fit_pre) < 3) stop("Too few periods for the elastic-net cross-validation.")
+        if (length(fit_pre) < 3) stop(xl("Too few periods for the elastic-net cross-validation."))
     }
     alphas <- if (cv_alpha) seq(0.1, 0.9, by = 0.1) else alpha
     best <- list(err = Inf)
@@ -384,6 +383,7 @@ fam_opt <- function(opts, name, default) {
 
 # Shared analysis body used by all four jamovi analyses.
 fam_run <- function(self, method, ck = function() NULL) {
+    scm_tr_set(self)
     opts <- self$options
     info <- fam_info[[method]]
     notes <- self$results$notes
@@ -430,21 +430,21 @@ fam_run <- function(self, method, ck = function() NULL) {
     notes$setContent(notes_txt)
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = "Average treatment effect on the treated (ATT)", value = fit$att))
-    tbl$addRow(rowKey = "pre", values = list(metric = "RMSPE, pre-treatment", value = fit$rmspe_pre))
-    tbl$addRow(rowKey = "post", values = list(metric = "RMSPE, post-treatment", value = fit$rmspe_post))
-    tbl$addRow(rowKey = "ratio", values = list(metric = "Post / pre RMSPE ratio", value = fit$ratio))
+    tbl$addRow(rowKey = "att", values = list(metric = xl("Average treatment effect on the treated (ATT)"), value = fit$att))
+    tbl$addRow(rowKey = "pre", values = list(metric = xl("RMSPE, pre-treatment"), value = fit$rmspe_pre))
+    tbl$addRow(rowKey = "post", values = list(metric = xl("RMSPE, post-treatment"), value = fit$rmspe_post))
+    tbl$addRow(rowKey = "ratio", values = list(metric = xl("Post / pre RMSPE ratio"), value = fit$ratio))
     if (!is.null(fit$cri)) {
-        tbl$addRow(rowKey = "cri_lo", values = list(metric = "ATT 95% credible interval, lower", value = fit$cri[1]))
-        tbl$addRow(rowKey = "cri_hi", values = list(metric = "ATT 95% credible interval, upper", value = fit$cri[2]))
+        tbl$addRow(rowKey = "cri_lo", values = list(metric = xl("ATT 95% credible interval, lower"), value = fit$cri[1]))
+        tbl$addRow(rowKey = "cri_hi", values = list(metric = xl("ATT 95% credible interval, upper"), value = fit$cri[2]))
     }
     if (method == "enet" && !is.null(fit$extra)) {
-        tbl$addRow(rowKey = "en_alpha", values = list(metric = "Elastic-net mixing alpha (selected)", value = fit$extra$alpha))
-        tbl$addRow(rowKey = "en_lambda", values = list(metric = "Elastic-net penalty lambda (selected, paper scale)", value = fit$extra$lambda))
-        tbl$addRow(rowKey = "en_int", values = list(metric = "Intercept", value = fit$extra$intercept))
+        tbl$addRow(rowKey = "en_alpha", values = list(metric = xl("Elastic-net mixing alpha (selected)"), value = fit$extra$alpha))
+        tbl$addRow(rowKey = "en_lambda", values = list(metric = xl("Elastic-net penalty lambda (selected, paper scale)"), value = fit$extra$lambda))
+        tbl$addRow(rowKey = "en_int", values = list(metric = xl("Intercept"), value = fit$extra$intercept))
     }
     if (!is.null(fit$w)) {
-        tbl$addRow(rowKey = "nw", values = list(metric = "Donors with nonzero weight", value = sum(abs(fit$w) > 1e-6)))
+        tbl$addRow(rowKey = "nw", values = list(metric = xl("Donors with nonzero weight"), value = sum(abs(fit$w) > 1e-6)))
         w <- sort(fit$w, decreasing = TRUE)
         for (u in names(w))
             self$results$weights$addRow(rowKey = u, values = list(unit = u, weight = as.numeric(w[[u]])))
@@ -474,9 +474,9 @@ fam_run <- function(self, method, ck = function() NULL) {
             cf <- tryCatch(fam_conformal(method, Y, tr, dn, pre, post, fit$att, fit$gap, pars, ck = ck),
                            error = function(e) NULL)
             if (!is.null(cf)) {
-                tbl$addRow(rowKey = "conf_p", values = list(metric = "Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)", value = cf$p0))
-                tbl$addRow(rowKey = "conf_lo", values = list(metric = "Conformal 95% interval, lower", value = cf$lower))
-                tbl$addRow(rowKey = "conf_hi", values = list(metric = "Conformal 95% interval, upper", value = cf$upper))
+                tbl$addRow(rowKey = "conf_p", values = list(metric = xl("Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)"), value = cf$p0))
+                tbl$addRow(rowKey = "conf_lo", values = list(metric = xl("Conformal 95% interval, lower"), value = cf$lower))
+                tbl$addRow(rowKey = "conf_hi", values = list(metric = xl("Conformal 95% interval, upper"), value = cf$upper))
             }
         } else {
             notes$setContent(paste0(notes_txt, "<p>Conformal inference is available for penalized, demeaned, elastic-net and interactive fixed-effects estimators only.</p>"))
@@ -499,7 +499,7 @@ fam_run <- function(self, method, ck = function() NULL) {
                           error = function(e) NULL)
             if (!is.null(f)) { f$unit <- j; plac[[j]] <- f }
         }
-        if (length(plac) < 1) jmvcore::reject("No placebo fits could be computed.")
+        if (length(plac) < 1) jmvcore::reject(xl("No placebo fits could be computed."))
         all_ratio <- c(fit$ratio, vapply(plac, function(f) f$ratio, 0))
         all_att <- c(fit$att, vapply(plac, function(f) f$att, 0))
         all_pre <- c(fit$rmspe_pre, vapply(plac, function(f) f$rmspe_pre, 0))
@@ -510,17 +510,17 @@ fam_run <- function(self, method, ck = function() NULL) {
         p_att <- mean(abs(all_att) >= abs(fit$att))
 
         inf <- self$results$inference
-        inf$addRow(rowKey = "p_ratio", values = list(metric = "Permutation p, RMSPE ratio (all donors)", value = p_ratio))
-        inf$addRow(rowKey = "p_filt", values = list(metric = sprintf("Permutation p, RMSPE ratio (pre-fit filter %.1f)", opts$placeboPreRatio), value = p_filt))
-        inf$addRow(rowKey = "p_att", values = list(metric = "Permutation p, |ATT| (two-sided)", value = p_att))
-        inf$addRow(rowKey = "n_kept", values = list(metric = "Placebo units kept by the pre-fit filter", value = sum(incl) - 1))
+        inf$addRow(rowKey = "p_ratio", values = list(metric = xl("Permutation p, RMSPE ratio (all donors)"), value = p_ratio))
+        inf$addRow(rowKey = "p_filt", values = list(metric = sprintf(xl("Permutation p, RMSPE ratio (pre-fit filter %.1f)"), opts$placeboPreRatio), value = p_filt))
+        inf$addRow(rowKey = "p_att", values = list(metric = xl("Permutation p, |ATT| (two-sided)"), value = p_att))
+        inf$addRow(rowKey = "n_kept", values = list(metric = xl("Placebo units kept by the pre-fit filter"), value = sum(incl) - 1))
 
         pl <- self$results$placeboTable
-        pl$addRow(rowKey = "__treated__", values = list(unit = paste0(tr, " (treated)"), ratio = fit$ratio,
-                  preRmspe = fit$rmspe_pre, att = fit$att, included = "yes"))
+        pl$addRow(rowKey = "__treated__", values = list(unit = sprintf(xl("%s (treated)"), tr), ratio = fit$ratio,
+                  preRmspe = fit$rmspe_pre, att = fit$att, included = xl("yes")))
         for (f in plac)
             pl$addRow(rowKey = f$unit, values = list(unit = f$unit, ratio = f$ratio, preRmspe = f$rmspe_pre,
-                      att = f$att, included = if (f$rmspe_pre <= opts$placeboPreRatio * fit$rmspe_pre) "yes" else "no"))
+                      att = f$att, included = if (f$rmspe_pre <= opts$placeboPreRatio * fit$rmspe_pre) xl("yes") else xl("no")))
     }
 
     self$results$pathsPlot$setState(list(times = times, treated = Y[, tr], path = fit$path,
@@ -537,13 +537,13 @@ fam_draw_paths <- function(st) {
     op <- graphics::par(mar = c(6.5, 4.1, 4.1, 2.1), xpd = FALSE)
     on.exit(graphics::par(op))
     graphics::plot(st$times, st$treated, type = "l", lwd = 2, ylim = yl,
-                   xlab = "Time", ylab = st$label,
-                   main = "Treated unit vs counterfactual")
+                   xlab = xl("Time"), ylab = st$label,
+                   main = xl("Treated unit vs counterfactual"))
     graphics::lines(st$times, st$path, lty = 2, lwd = 2, col = "steelblue")
     graphics::abline(v = st$t0, lty = 3)
     graphics::par(xpd = NA)
     graphics::legend("bottom", inset = c(0, -0.33), horiz = TRUE,
-                     c("Treated", "Counterfactual"), lty = c(1, 2), lwd = 2,
+                     c(xl("Treated"), xl("Counterfactual")), lty = c(1, 2), lwd = 2,
                      col = c("black", "steelblue"), bty = "n")
     TRUE
 }
@@ -551,8 +551,8 @@ fam_draw_paths <- function(st) {
 fam_draw_gaps <- function(st) {
     if (is.null(st)) return(FALSE)
     rng <- range(c(st$gap, unlist(st$placebo)), na.rm = TRUE)
-    graphics::plot(st$times, st$gap, type = "n", ylim = rng, xlab = "Time",
-                   ylab = paste("Gap in", st$label), main = "Gap: treated minus counterfactual")
+    graphics::plot(st$times, st$gap, type = "n", ylim = rng, xlab = xl("Time"),
+                   ylab = sprintf(xl("Gap in %s"), st$label), main = xl("Gap: treated minus counterfactual"))
     for (g in st$placebo) graphics::lines(st$times, g, col = "grey70")
     graphics::lines(st$times, st$gap, lwd = 2)
     graphics::abline(h = 0, lty = 3)
@@ -660,3 +660,23 @@ fam_conformal <- function(method, Y, tr, dn, pre, post, att, gap, pars,
 
 # Drop the missing (NA or NaN) numeric entries of a row so that jamovi shows the empty cell (a dot) instead of the text "NaN".
 nonan <- function(v) v[!vapply(v, function(x) length(x) == 1L && is.numeric(x) && is.na(x), logical(1))]
+
+
+# ---- translation of strings built in R code -----------------------------------------------
+# jmvcore::. () only works inside an R6 method; the helpers of this module are plain functions,
+# so every analysis entry point and renderer stores a translator here first (scm_tr_set(self)).
+.scm_i18n <- new.env()
+scm_tr_set <- function(self) {
+    .scm_i18n$f <- function(text) tryCatch(self$options$translate(text), error = function(e) text)
+    invisible(NULL)
+}
+xl <- function(text) {
+    f <- .scm_i18n$f
+    if (is.null(f)) text else f(text)
+}
+
+# Translates an HTML text line by line (each line is one msgid; lines without a translation stay English).
+xl_html_lines <- function(x) {
+    lines <- strsplit(x, "\n", fixed = TRUE)[[1]]
+    paste(vapply(lines, function(l) if (nzchar(trimws(l))) xl(l) else l, ""), collapse = "\n")
+}

@@ -1,6 +1,7 @@
 # Analysis body for the "ascm" jamovi analysis. Uses the augsynth port in augsynth_engine.R.
 
 ascm_run <- function(self, ck = NULL) {
+    scm_tr_set(self)
     opts <- self$options
     notes <- self$results$notes
     if (isTRUE(opts$showGuide)) self$results$guide$setContent(fam_guide_html("ascm"))
@@ -19,14 +20,14 @@ ascm_run <- function(self, ck = NULL) {
     extra <- splitlist(opts$extraTreated)
     main <- opts$treatedUnit
     treated <- unique(c(main, extra))
-    if (any(treated %in% excl)) reject("A treated unit cannot also be excluded from the donor pool.")
+    if (any(treated %in% excl)) reject(xl("A treated unit cannot also be excluded from the donor pool."))
     covars <- as.character(fam_opt(opts, "predictors", character()))
 
     pan <- tryCatch(
         fam_panel(self$data, opts$outcome, opts$unit, opts$time, main, opts$treatmentTime, excl, covars),
         error = function(e) reject(conditionMessage(e)))
     bad <- setdiff(treated, colnames(pan$Y))
-    if (length(bad) > 0) reject(paste0("Unknown treated unit(s): ", paste(bad, collapse = ", ")))
+    if (length(bad) > 0) reject(sprintf(xl("Unknown treated unit(s): %s"), paste(bad, collapse = ", ")))
     times <- pan$times
     t_int <- opts$treatmentTime
     t0 <- length(pan$pre)
@@ -36,11 +37,11 @@ ascm_run <- function(self, ck = NULL) {
     lam <- NULL
     if (nzchar(trimws(opts$lambdaText))) {
         lam <- suppressWarnings(as.numeric(trimws(opts$lambdaText)))
-        if (is.na(lam) || lam < 0) reject("The ridge penalty must be a non-negative number, or blank for cross-validation.")
+        if (is.na(lam) || lam < 0) reject(xl("The ridge penalty must be a non-negative number, or blank for cross-validation."))
     }
     progfunc <- opts$progfunc
     scm <- isTRUE(opts$scm)
-    if (progfunc == "none" && !scm) reject("Without ridge augmentation the synthetic control weights are required.")
+    if (progfunc == "none" && !scm) reject(xl("Without ridge augmentation the synthetic control weights are required."))
 
     Z <- NULL
     if (!is.null(pan$cov))
@@ -83,7 +84,7 @@ ascm_run <- function(self, ck = NULL) {
             if (!is.null(res$p_val)) pv <- res$p_val
         }
     }
-    nm_inf <- c(conformal = "conformal", "jackknife+" = "time jackknife+", jackknife = "jackknife", none = "none")[[inf]]
+    nm_inf <- xl(c(conformal = "conformal", "jackknife+" = "time jackknife+", jackknife = "jackknife", none = "none")[[inf]])
 
     notes_txt <- paste0(
         "<h3>Augmented synthetic control</h3><p>",
@@ -106,25 +107,25 @@ ascm_run <- function(self, ck = NULL) {
     notes$setContent(notes_txt)
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = "Average post-treatment effect (ATT)", value = att_avg))
+    tbl$addRow(rowKey = "att", values = list(metric = xl("Average post-treatment effect (ATT)"), value = att_avg))
     if (inf != "none" && !nzchar(inf_err)) {
         if (inf == "jackknife")
-            tbl$addRow(rowKey = "se", values = list(metric = "Standard error (jackknife)", value = se_vec[t_final + 1]))
+            tbl$addRow(rowKey = "se", values = list(metric = xl("Standard error (jackknife)"), value = se_vec[t_final + 1]))
         if (inf %in% c("conformal", "jackknife+") && is.finite(lb[t_final + 1]) && is.finite(ub[t_final + 1])) {
             lvl <- sprintf("%g%%", 100 * (1 - alpha))
-            tbl$addRow(rowKey = "lo", values = list(metric = paste0(lvl, " interval, lower (", nm_inf, ")"), value = lb[t_final + 1]))
-            tbl$addRow(rowKey = "hi", values = list(metric = paste0(lvl, " interval, upper (", nm_inf, ")"), value = ub[t_final + 1]))
+            tbl$addRow(rowKey = "lo", values = list(metric = sprintf(xl("%s interval, lower (%s)"), lvl, nm_inf), value = lb[t_final + 1]))
+            tbl$addRow(rowKey = "hi", values = list(metric = sprintf(xl("%s interval, upper (%s)"), lvl, nm_inf), value = ub[t_final + 1]))
         }
         if (inf == "conformal")
-            tbl$addRow(rowKey = "p", values = list(metric = "p-value, average effect = 0 (conformal)", value = pv[t_final + 1]))
+            tbl$addRow(rowKey = "p", values = list(metric = xl("p-value, average effect = 0 (conformal)"), value = pv[t_final + 1]))
     }
     pre_gap <- att[seq_len(t0)]
-    tbl$addRow(rowKey = "pre", values = list(metric = "RMSPE, pre-treatment", value = sqrt(mean(pre_gap^2))))
-    tbl$addRow(rowKey = "post", values = list(metric = "RMSPE, post-treatment", value = sqrt(mean(att[post_idx]^2))))
+    tbl$addRow(rowKey = "pre", values = list(metric = xl("RMSPE, pre-treatment"), value = sqrt(mean(pre_gap^2))))
+    tbl$addRow(rowKey = "post", values = list(metric = xl("RMSPE, post-treatment"), value = sqrt(mean(att[post_idx]^2))))
     if (progfunc == "ridge")
-        tbl$addRow(rowKey = "lambda", values = list(metric = "Ridge penalty (lambda)", value = fit$lambda))
-    tbl$addRow(rowKey = "l2", values = list(metric = "Pre-treatment L2 imbalance", value = fit$l2_imbalance))
-    tbl$addRow(rowKey = "sl2", values = list(metric = "L2 imbalance, scaled by uniform weights", value = fit$scaled_l2_imbalance))
+        tbl$addRow(rowKey = "lambda", values = list(metric = xl("Ridge penalty (lambda)"), value = fit$lambda))
+    tbl$addRow(rowKey = "l2", values = list(metric = xl("Pre-treatment L2 imbalance"), value = fit$l2_imbalance))
+    tbl$addRow(rowKey = "sl2", values = list(metric = xl("L2 imbalance, scaled by uniform weights"), value = fit$scaled_l2_imbalance))
 
     w <- fit$weights[, 1]
     for (u in names(sort(w, decreasing = TRUE))[sort(w, decreasing = TRUE) != 0 & abs(sort(w, decreasing = TRUE)) > 1e-8])

@@ -1,6 +1,7 @@
 # Method notes shown in the results when 'Method notes' is ticked.
 # Generated from help/scm.md; regenerate this file if the help text changes.
-scm_help_html <- function() r"---(
+scm_help_html <- function() {
+    x <- r"---(
 <h1>Synthetic Control</h1>
 <p>Estimates the effect of a treatment on one unit (for example, a state that passed a policy) by comparing its outcome path with a weighted combination of untreated donor units. The method follows Abadie, Diamond and Hainmueller (2010). The references are listed under <em>References</em> in the results.</p>
 <h2>Data</h2>
@@ -57,3 +58,5 @@ scm_help_html <- function() r"---(
 <li>Results depend on the pre-treatment fit. Check the paths plot and the pre-treatment RMSPE before interpreting the post-treatment gap.</li>
 </ul>
 )---"
+    xl_html_lines(x)
+}

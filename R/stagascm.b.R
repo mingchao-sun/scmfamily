@@ -6,6 +6,6 @@ stagascmClass <- R6::R6Class(
     inherit = stagascmBase,
     private = list(
         .run = function() stagascm_run(self, function() private$.checkpoint(flush = FALSE)),
-        .plotEvent = function(image, ...) stagascm_draw_event(image$state)
+        .plotEvent = function(image, ...) { scm_tr_set(self); stagascm_draw_event(image$state) }
     )
 )

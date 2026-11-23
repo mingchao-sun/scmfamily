@@ -37,7 +37,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
             pl <- scm_placebo(Y, treat = tr, pre = pre, post = post, X = NULL, fit_true = fit,
                               checkpoint = ck, starts = opts$optStarts, seed = opts$seed)
             out$p <- pl$p_value
-            out$basis <- "permutation, post/pre RMSPE ratio (all donors)"
+            out$basis <- xl("permutation, post/pre RMSPE ratio (all donors)")
         }
     } else if (key %in% c("pen", "dem", "enet", "bscm", "ife", "mc")) {
         method <- c(pen = "penalized", dem = "demeaned", enet = "enet", bscm = "bscm", ife = "ife", mc = "mc")[[key]]
@@ -49,7 +49,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
         out$nw <- if (is.null(fit$w)) NA_integer_ else sum(abs(fit$w) > 1e-6)
         if (key == "bscm") {
             out$lower <- fit$cri[1]; out$upper <- fit$cri[2]
-            out$basis <- "posterior 95% credible interval"
+            out$basis <- xl("posterior 95% credible interval")
         } else if (inference) {
             ratios <- vapply(dn, function(j) {
                 ck()
@@ -58,7 +58,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
             }, 0)
             ratios <- ratios[is.finite(ratios)]
             out$p <- mean(c(fit$ratio, ratios) >= fit$ratio)
-            out$basis <- "permutation, post/pre RMSPE ratio (all donors)"
+            out$basis <- xl("permutation, post/pre RMSPE ratio (all donors)")
         }
     } else if (key == "ascm") {
         t0n <- length(pre); t_final <- t0n + length(post)
@@ -72,7 +72,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
             set.seed(as.integer(opts$seed))
             res <- asyn_conformal_inf(fit, alpha = 0.05, type = "iid", ns = 1000L, grid_size = 50L, checkpoint = ck)
             out$p <- res$p_val[t_final + 1]
-            out$basis <- "conformal p-value, average effect = 0 (no interval for the average)"
+            out$basis <- xl("conformal p-value, average effect = 0 (no interval for the average)")
         }
     } else if (key == "sdid") {
         N0 <- length(dn); T0 <- length(pre)
@@ -90,7 +90,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
                 z <- stats::qnorm(0.975)
                 out$se <- se; out$lower <- out$att - z * se; out$upper <- out$att + z * se
                 out$p <- 2 * stats::pnorm(-abs(out$att / se))
-                out$basis <- "placebo standard error, normal approximation"
+                out$basis <- xl("placebo standard error, normal approximation")
             }
         }
     }
@@ -98,6 +98,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
 }
 
 compare_run <- function(self, ck = function() NULL) {
+    scm_tr_set(self)
     opts <- self$options
     notes <- self$results$notes
     if (isTRUE(opts$showGuide)) self$results$guide$setContent(fam_guide_html("compare"))
@@ -129,12 +130,12 @@ compare_run <- function(self, ck = function() NULL) {
         ck()
         r <- tryCatch(compare_one(k, ctx, o, inference, ck), error = function(e) {
             if (inherits(e, "jmvcoreCancel") || grepl("interrupt|cancel", conditionMessage(e), ignore.case = TRUE)) stop(e)
-            failed <<- c(failed, paste0(compare_methods[[k]]$label, ": ", conditionMessage(e)))
+            failed <<- c(failed, paste0(xl(compare_methods[[k]]$label), ": ", conditionMessage(e)))
             NULL
         })
         if (!is.null(r)) res[[k]] <- r
     }
-    if (length(res) == 0) jmvcore::reject(paste("No method could be estimated.", paste(failed, collapse = " ")))
+    if (length(res) == 0) jmvcore::reject(sprintf(xl("No method could be estimated. %s"), paste(failed, collapse = " ")))
 
     notes$setContent(paste0(
         "<h3>Comparison of synthetic control estimators</h3><p>", length(res), " method(s) applied to the same panel, using ",
@@ -146,7 +147,7 @@ compare_run <- function(self, ck = function() NULL) {
     tbl <- self$results$summary
     for (k in names(res)) {
         r <- res[[k]]
-        tbl$addRow(rowKey = k, values = nonan(list(method = compare_methods[[k]]$label, att = r$att,
+        tbl$addRow(rowKey = k, values = nonan(list(method = xl(compare_methods[[k]]$label), att = r$att,
             rmspePre = r$rmspe_pre, rmspePost = r$rmspe_post, ratio = r$ratio,
             nw = if (is.na(r$nw)) NA_integer_ else as.integer(r$nw),
             se = r$se, lower = r$lower, upper = r$upper, p = r$p, basis = r$basis)))
@@ -160,7 +161,7 @@ compare_run <- function(self, ck = function() NULL) {
         }
     }
     cols <- vapply(compare_methods[names(res)], function(m) m$col, "")
-    labs <- vapply(compare_methods[names(res)], function(m) m$label, "")
+    labs <- vapply(compare_methods[names(res)], function(m) xl(m$label), "")
     self$results$pathsPlot$setState(list(times = ctx$times, treated = as.vector(ctx$Y[, ctx$tr]),
         paths = lapply(res, function(r) r$path), cols = cols, labels = labs,
         t0 = ctx$times[ctx$post[1]], label = opts$outcome))
@@ -188,12 +189,12 @@ compare_draw_paths <- function(st) {
     on.exit(graphics::layout(1))
     graphics::par(mar = c(4.1, 4.1, 3.1, 1))
     yl <- range(c(st$treated, unlist(st$paths)), na.rm = TRUE)
-    graphics::plot(st$times, st$treated, type = "l", lwd = 3, ylim = yl, xlab = "Time", ylab = st$label,
-                   main = "Treated unit vs counterfactuals")
+    graphics::plot(st$times, st$treated, type = "l", lwd = 3, ylim = yl, xlab = xl("Time"), ylab = st$label,
+                   main = xl("Treated unit vs counterfactuals"))
     lt <- rep(c(2, 3, 4, 5, 6), length.out = length(st$paths))
     for (i in seq_along(st$paths)) graphics::lines(st$times, st$paths[[i]], col = st$cols[i], lty = lt[i], lwd = 2)
     graphics::abline(v = st$t0, lty = 3)
-    compare_legend(st$labels, st$cols, list(label = "Treated", col = "black", lty = 1))
+    compare_legend(st$labels, st$cols, list(label = xl("Treated"), col = "black", lty = 1))
     TRUE
 }
 
@@ -203,8 +204,8 @@ compare_draw_gaps <- function(st) {
     on.exit(graphics::layout(1))
     graphics::par(mar = c(4.1, 4.1, 3.1, 1))
     rng <- range(unlist(st$paths), na.rm = TRUE)
-    graphics::plot(st$times, st$paths[[1]], type = "n", ylim = rng, xlab = "Time",
-                   ylab = paste("Gap in", st$label), main = "Gap: treated minus counterfactual")
+    graphics::plot(st$times, st$paths[[1]], type = "n", ylim = rng, xlab = xl("Time"),
+                   ylab = sprintf(xl("Gap in %s"), st$label), main = xl("Gap: treated minus counterfactual"))
     lt <- rep(c(2, 3, 4, 5, 6), length.out = length(st$paths))
     for (i in seq_along(st$paths)) graphics::lines(st$times, st$paths[[i]], col = st$cols[i], lty = lt[i], lwd = 2)
     graphics::abline(h = 0, lty = 3)
@@ -220,7 +221,7 @@ compare_draw_att <- function(st) {
     hi <- ifelse(is.finite(st$upper), st$upper, st$att)
     graphics::par(mar = c(9, 12, 3.1, 1), xpd = FALSE)
     graphics::plot(st$att, rev(seq_len(n)), type = "n", xlim = range(c(lo, hi, st$att, 0)), ylim = c(0.5, n + 0.5),
-                   yaxt = "n", ylab = "", xlab = "Average post-treatment effect (ATT)", main = "ATT by method")
+                   yaxt = "n", ylab = "", xlab = xl("Average post-treatment effect (ATT)"), main = xl("ATT by method"))
     graphics::axis(2, at = rev(seq_len(n)), labels = st$labels, las = 1)
     graphics::abline(v = 0, lty = 3)
     for (i in seq_len(n)) {
@@ -230,7 +231,7 @@ compare_draw_att <- function(st) {
         graphics::points(st$att[i], y, pch = 19, col = st$cols[i], cex = 1.3)
     }
     graphics::par(xpd = NA)
-    graphics::legend("bottom", inset = c(0, -0.37), legend = c(st$labels, "95% interval (if available)"),
+    graphics::legend("bottom", inset = c(0, -0.37), legend = c(st$labels, xl("95% interval (if available)")),
                      col = c(st$cols, "grey30"), pch = c(rep(19, n), NA), lty = c(rep(NA, n), 1), lwd = 2,
                      ncol = 3, bty = "n", cex = 0.8)
     TRUE

@@ -1,0 +1,1789 @@
+{
+    "code": "zh_Hans",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "zh_Hans",
+                "plural_forms": "nplurals=2; plural=(n!=1);"
+            },
+            "Synthetic Control Family": [
+                "合成控制法家族"
+            ],
+            "SCM": [
+                "SCM"
+            ],
+            "Synthetic Control": [
+                "合成控制法"
+            ],
+            "Penalized Synthetic Control": [
+                "惩罚合成控制法（Penalized SC）"
+            ],
+            "Demeaned Synthetic Control": [
+                "去均值合成控制法"
+            ],
+            "Augmented Synthetic Control": [
+                "增广合成控制法（Augmented SC）"
+            ],
+            "Elastic-Net Synthetic Control": [
+                "弹性网合成控制法（Elastic-Net SC）"
+            ],
+            "Bayesian Synthetic Control": [
+                "贝叶斯合成控制法（Bayesian SC）"
+            ],
+            "Interactive Fixed Effects (GSC)": [
+                "交互固定效应（广义合成控制法）"
+            ],
+            "Matrix Completion": [
+                "矩阵完成法"
+            ],
+            "Synthetic Difference-in-Differences": [
+                "合成双重差分法"
+            ],
+            "Staggered-Adoption Augmented Synthetic Control": [
+                "交叠处理的增广合成控制法（Augmented SC）"
+            ],
+            "Compare Estimators": [
+                "比较估计量"
+            ],
+            "Staggered Augmented SC": [
+                "交叠增广合成控制（ASCM）"
+            ],
+            "Side-by-side results": [
+                "并排比较结果"
+            ],
+            "Outcome": [
+                "结果变量"
+            ],
+            "Unit": [
+                "个体"
+            ],
+            "Time": [
+                "时期"
+            ],
+            "Covariates": [
+                "协变量"
+            ],
+            "Treated unit": [
+                "处理个体"
+            ],
+            "Additional treated units": [
+                "其他处理个体"
+            ],
+            "First treated period": [
+                "首次处理时期"
+            ],
+            "Exclude donors": [
+                "排除的潜在控制个体（donor）"
+            ],
+            "Estimation": [
+                "估计"
+            ],
+            "Ridge penalty (blank = cross-validation)": [
+                "岭惩罚（留空 = 交叉验证）"
+            ],
+            "Inference": [
+                "推断"
+            ],
+            "Significance level": [
+                "显著性水平"
+            ],
+            "Random permutations": [
+                "随机排列次数"
+            ],
+            "Grid size": [
+                "网格大小"
+            ],
+            "Random seed": [
+                "随机种子"
+            ],
+            "Output": [
+                "输出"
+            ],
+            "Method notes": [
+                "方法说明"
+            ],
+            "Data and setup guide": [
+                "数据与设置指南"
+            ],
+            "Covariates (optional)": [
+                "协变量（可选）"
+            ],
+            "Additional treated units (comma-separated)": [
+                "其他处理个体（逗号分隔）"
+            ],
+            "Exclude donors (comma-separated)": [
+                "排除的潜在控制个体（donor，逗号分隔）"
+            ],
+            "Outcome model": [
+                "结果模型"
+            ],
+            "Ridge augmentation": [
+                "岭增广（ridge augmentation）"
+            ],
+            "None (synthetic control only)": [
+                "无（仅合成控制）"
+            ],
+            "Use synthetic control weights": [
+                "使用合成控制权重"
+            ],
+            "Unit fixed effects (demean by pre-treatment mean)": [
+                "个体固定效应（减去处理前均值）"
+            ],
+            "Residualize covariates (instead of balancing them)": [
+                "对协变量取残差（而不是平衡它们）"
+            ],
+            "Largest lambda within one SE of the CV minimum": [
+                "交叉验证最小值一个标准误内的最大 lambda"
+            ],
+            "Conformal": [
+                "共形（Conformal）"
+            ],
+            "Time jackknife+": [
+                "时间刀切法+（time jackknife+）"
+            ],
+            "Jackknife (leave one unit out)": [
+                "刀切法（Jackknife，逐个剔除个体）"
+            ],
+            "None": [
+                "无"
+            ],
+            "Conformal permutations": [
+                "共形排列（conformal permutations）"
+            ],
+            "iid (random)": [
+                "独立同分布（随机）"
+            ],
+            "Moving block": [
+                "移动区块（moving block）"
+            ],
+            "Random permutations (iid)": [
+                "随机排列（独立同分布）"
+            ],
+            "Grid size for intervals": [
+                "区间的网格大小"
+            ],
+            "Period-by-period path table": [
+                "逐期路径表"
+            ],
+            "Pre-fit filter (max RMSPE ratio)": [
+                "处理前拟合筛选（RMSPE 比值上限）"
+            ],
+            "Posterior draws (after burn-in)": [
+                "后验抽样次数（预烧期之后，burn-in）"
+            ],
+            "Conformal inference": [
+                "共形推断（Conformal inference）"
+            ],
+            "Permutation (placebo) inference": [
+                "排列（安慰剂）推断"
+            ],
+            "Pre-fit filter (max pre-RMSPE ratio)": [
+                "处理前拟合筛选（处理前 RMSPE 比值上限）"
+            ],
+            "Period-by-period table": [
+                "逐期表"
+            ],
+            "Posterior draws (after burn-in equal to half)": [
+                "后验抽样次数（预烧期取一半，burn-in）"
+            ],
+            "Conformal inference (Chernozhukov et al. 2021)": [
+                "共形推断（Conformal inference；Chernozhukov et al. 2021）"
+            ],
+            "Methods to compare": [
+                "要比较的方法"
+            ],
+            "Method settings": [
+                "方法设置"
+            ],
+            "Synthetic Control (classic)": [
+                "合成控制法（经典）"
+            ],
+            "Penalized": [
+                "惩罚（Penalized）"
+            ],
+            "Demeaned": [
+                "去均值"
+            ],
+            "Augmented (ridge)": [
+                "增广（岭，Augmented）"
+            ],
+            "Elastic-Net": [
+                "弹性网（Elastic-Net）"
+            ],
+            "Bayesian": [
+                "贝叶斯（Bayesian）"
+            ],
+            "Interactive Fixed Effects": [
+                "交互固定效应"
+            ],
+            "SDID": [
+                "SDID"
+            ],
+            "Add each method's own uncertainty measure": [
+                "加入各方法自身的不确定性度量"
+            ],
+            "Penalized, penalty lambda": [
+                "惩罚法：惩罚参数 lambda"
+            ],
+            "Interactive fixed effects, number of factors": [
+                "交互固定效应：因子个数"
+            ],
+            "Matrix completion, nuclear-norm penalty (relative)": [
+                "矩阵完成法：核范数惩罚（相对值）"
+            ],
+            "Bayesian, posterior draws": [
+                "贝叶斯：后验抽样次数"
+            ],
+            "Synthetic control, random starts": [
+                "合成控制法：随机初始值个数"
+            ],
+            "Covariate weight (relative to outcomes)": [
+                "协变量权重（相对于结果变量）"
+            ],
+            "Mixing alpha (0 ridge, 1 lasso)": [
+                "混合参数 alpha（0 为岭，1 为 lasso）"
+            ],
+            "Elastic-net mixing alpha (0 ridge, 1 lasso)": [
+                "弹性网混合参数 alpha（0 为岭，1 为 lasso）"
+            ],
+            "Choose alpha by cross-validation (0.1 to 0.9)": [
+                "用交叉验证选择 alpha（0.1 到 0.9）"
+            ],
+            "Number of factors (r)": [
+                "因子个数（r）"
+            ],
+            "Nuclear-norm penalty (relative)": [
+                "核范数惩罚（相对值）"
+            ],
+            "Penalty lambda (standardised units)": [
+                "惩罚参数 lambda（标准化单位）"
+            ],
+            "Penalty lambda": [
+                "惩罚参数 lambda"
+            ],
+            "Predictors": [
+                "预测变量"
+            ],
+            "Random starts": [
+                "随机初始值个数"
+            ],
+            "Placebo Test": [
+                "安慰剂检验"
+            ],
+            "Robustness Checks": [
+                "稳健性检验"
+            ],
+            "Subset": [
+                "子集"
+            ],
+            "Offsets (years)": [
+                "偏移年数"
+            ],
+            "Years dropped": [
+                "剔除的年数"
+            ],
+            "Years before treatment": [
+                "处理前的年数"
+            ],
+            "Predictors (optional)": [
+                "预测变量（可选）"
+            ],
+            "In-space placebo test": [
+                "空间安慰剂检验"
+            ],
+            "Leave-one-out table": [
+                "留一法表"
+            ],
+            "Leave-one-out figure": [
+                "留一法图"
+            ],
+            "Treatment timing table": [
+                "处理时点表"
+            ],
+            "Treatment timing figure": [
+                "处理时点图"
+            ],
+            "Pre-period length table": [
+                "处理前时长表"
+            ],
+            "Pre-period length figure": [
+                "处理前时长图"
+            ],
+            "In-time placebo table": [
+                "时间安慰剂表"
+            ],
+            "In-time placebo figure": [
+                "时间安慰剂图"
+            ],
+            "Random starts for optimisation": [
+                "优化的随机初始值个数"
+            ],
+            "Timing offsets (years)": [
+                "处理时点偏移年数"
+            ],
+            "Pre-period years dropped": [
+                "剔除的处理前年数"
+            ],
+            "In-time placebo offsets (years before treatment)": [
+                "时间安慰剂的偏移（处理前的年数）"
+            ],
+            "Leave-one-out subset (comma-separated; empty = all donors)": [
+                "留一法对象（逗号分隔；留空 = 所有潜在控制个体）"
+            ],
+            "Predictor summary (pre-treatment)": [
+                "预测变量的汇总方式（处理前）"
+            ],
+            "Mean": [
+                "均值"
+            ],
+            "Median": [
+                "中位数"
+            ],
+            "Last pre-treatment value": [
+                "处理前最后一期的值"
+            ],
+            "Permutation p-value statistic": [
+                "排列 p 值所用统计量"
+            ],
+            "RMSPE ratio (one-sided)": [
+                "RMSPE 比值（单侧）"
+            ],
+            "Absolute average gap (two-sided)": [
+                "平均绝对差距（双侧）"
+            ],
+            "Replications": [
+                "重复次数"
+            ],
+            "Estimator": [
+                "估计量"
+            ],
+            "Synthetic difference-in-differences": [
+                "合成双重差分法"
+            ],
+            "Synthetic control": [
+                "合成控制法"
+            ],
+            "Difference-in-differences": [
+                "双重差分法"
+            ],
+            "Standard error": [
+                "标准误"
+            ],
+            "Placebo (Algorithm 4)": [
+                "安慰剂（算法 4）"
+            ],
+            "Bootstrap (Algorithm 2)": [
+                "自助法（算法 2）"
+            ],
+            "Jackknife (Algorithm 3)": [
+                "刀切法（算法 3，Jackknife）"
+            ],
+            "Replications (placebo and bootstrap)": [
+                "重复次数（安慰剂与自助法）"
+            ],
+            "Treatment indicator (1 = treated)": [
+                "处理指示变量（1 = 处理）"
+            ],
+            "First treated period (optional)": [
+                "首次处理时期（可选）"
+            ],
+            "Pooling parameter nu (blank = automatic)": [
+                "合并参数 nu（留空 = 自动）"
+            ],
+            "Ridge penalty on weights": [
+                "权重的岭惩罚"
+            ],
+            "Post-treatment periods (blank = all)": [
+                "处理后时期（留空 = 全部）"
+            ],
+            "Pre-treatment periods (blank = all)": [
+                "处理前时期（留空 = 全部）"
+            ],
+            "Bootstrap replications": [
+                "自助法重复次数"
+            ],
+            "Treatment indicator (1 = treated, 0 = not)": [
+                "处理指示变量（1 = 处理，0 = 未处理）"
+            ],
+            "First treated period (optional, blank for never-treated)": [
+                "首次处理时期（可选，从未处理留空）"
+            ],
+            "Unit fixed effects": [
+                "个体固定效应"
+            ],
+            "Aggregate units by adoption time (time cohorts)": [
+                "按采纳时点汇总个体（时间队列）"
+            ],
+            "Post-treatment periods to estimate (blank = all)": [
+                "要估计的处理后时期（留空 = 全部）"
+            ],
+            "Pre-treatment periods to balance (blank = all)": [
+                "要平衡的处理前时期（留空 = 全部）"
+            ],
+            "Wild bootstrap": [
+                "野自助法（wild bootstrap）"
+            ],
+            "Donor weights table": [
+                "潜在控制个体权重表"
+            ],
+            "Method": [
+                "方法"
+            ],
+            "Average post-treatment effect and fit": [
+                "处理后平均效应与拟合"
+            ],
+            "Metric": [
+                "指标"
+            ],
+            "Value": [
+                "值"
+            ],
+            "Donor weights": [
+                "潜在控制个体权重"
+            ],
+            "Donor unit": [
+                "潜在控制个体"
+            ],
+            "Weight": [
+                "权重"
+            ],
+            "Covariate balance (pre-treatment means)": [
+                "协变量平衡（处理前均值）"
+            ],
+            "Covariate": [
+                "协变量"
+            ],
+            "Treated": [
+                "处理个体"
+            ],
+            "Weighted donors": [
+                "加权后的潜在控制个体"
+            ],
+            "Effect by post-treatment period": [
+                "处理后各时期的效应"
+            ],
+            "Estimate": [
+                "估计值"
+            ],
+            "Std. error": [
+                "标准误"
+            ],
+            "Lower": [
+                "下限"
+            ],
+            "Upper": [
+                "上限"
+            ],
+            "p": [
+                "p"
+            ],
+            "Period-by-period path": [
+                "逐期路径"
+            ],
+            "Treated (average)": [
+                "处理个体（平均）"
+            ],
+            "Counterfactual": [
+                "反事实"
+            ],
+            "Gap": [
+                "差距"
+            ],
+            "Treated vs counterfactual": [
+                "处理个体与反事实的对比"
+            ],
+            "Estimated effect over time": [
+                "效应估计值随时间的变化"
+            ],
+            "Estimate and pre/post fit": [
+                "估计值与处理前后拟合"
+            ],
+            "Permutation inference": [
+                "排列推断"
+            ],
+            "Test": [
+                "检验"
+            ],
+            "Placebo units": [
+                "安慰剂个体"
+            ],
+            "Post/pre RMSPE": [
+                "处理后/处理前 RMSPE 比值"
+            ],
+            "Pre RMSPE": [
+                "处理前 RMSPE"
+            ],
+            "ATT": [
+                "ATT"
+            ],
+            "In filtered test": [
+                "纳入筛选后的检验"
+            ],
+            "Gap and placebo gaps": [
+                "差距与安慰剂差距"
+            ],
+            "Estimates by method": [
+                "各方法的估计值"
+            ],
+            "Post RMSPE": [
+                "处理后 RMSPE"
+            ],
+            "Post/pre ratio": [
+                "处理后/处理前比值"
+            ],
+            "Donors used": [
+                "使用的潜在控制个体数"
+            ],
+            "SE": [
+                "标准误"
+            ],
+            "Lower 95%": [
+                "95% 下限"
+            ],
+            "Upper 95%": [
+                "95% 上限"
+            ],
+            "p-value": [
+                "p 值"
+            ],
+            "Uncertainty based on": [
+                "不确定性的依据"
+            ],
+            "Period-by-period counterfactuals": [
+                "逐期反事实"
+            ],
+            "Treated vs counterfactuals": [
+                "处理个体与各反事实的对比"
+            ],
+            "Gaps by method": [
+                "各方法的差距"
+            ],
+            "ATT by method": [
+                "各方法的 ATT"
+            ],
+            "Synthetic": [
+                "合成控制"
+            ],
+            "Covariate coefficients": [
+                "协变量系数"
+            ],
+            "Notes": [
+                "说明"
+            ],
+            "Pre- and post-treatment fit": [
+                "处理前后的拟合"
+            ],
+            "Permutation test": [
+                "排列检验"
+            ],
+            "Placebo set": [
+                "安慰剂集合"
+            ],
+            "Placebos": [
+                "安慰剂个数"
+            ],
+            "Predictor balance": [
+                "预测变量平衡"
+            ],
+            "Predictor": [
+                "预测变量"
+            ],
+            "Treated vs synthetic": [
+                "处理个体与合成控制的对比"
+            ],
+            "Gap in outcome": [
+                "结果变量的差距"
+            ],
+            "Leave-one-out donor robustness": [
+                "剔除一个潜在控制个体的稳健性（留一法）"
+            ],
+            "Removed donor": [
+                "剔除的潜在控制个体"
+            ],
+            "Average post-treatment gap": [
+                "处理后平均差距"
+            ],
+            "Post / pre RMSPE ratio": [
+                "处理后/处理前 RMSPE 比值"
+            ],
+            "Leave-one-out ATT": [
+                "留一法 ATT"
+            ],
+            "Treatment timing sensitivity": [
+                "处理时点的敏感性"
+            ],
+            "Scenario": [
+                "情景"
+            ],
+            "Pre-period length sensitivity": [
+                "处理前时长的敏感性"
+            ],
+            "In-time placebo": [
+                "时间安慰剂"
+            ],
+            "Placebo fits (internal)": [
+                "安慰剂拟合（内部用）"
+            ],
+            "Leave-one-out fits (internal)": [
+                "留一法拟合（内部用）"
+            ],
+            "Timing fits (internal)": [
+                "处理时点拟合（内部用）"
+            ],
+            "Pre-period fits (internal)": [
+                "处理前时长拟合（内部用）"
+            ],
+            "In-time fits (internal)": [
+                "时间安慰剂拟合（内部用）"
+            ],
+            "Unit weights (omega)": [
+                "个体权重（omega）"
+            ],
+            "Control unit": [
+                "控制个体"
+            ],
+            "Time weights (lambda)": [
+                "时间权重（lambda）"
+            ],
+            "Pre-treatment period": [
+                "处理前时期"
+            ],
+            "Effect curve (post-treatment periods)": [
+                "效应曲线（处理后时期）"
+            ],
+            "Effect": [
+                "效应"
+            ],
+            "Gap between treated and counterfactual": [
+                "处理个体与反事实的差距"
+            ],
+            "Overall estimate and balance": [
+                "总体估计值与平衡"
+            ],
+            "Effect by treated unit (or adoption cohort)": [
+                "各处理个体（或采纳队列）的效应"
+            ],
+            "Average post-treatment effect": [
+                "处理后平均效应"
+            ],
+            "Average effect by event time": [
+                "各事件时间的平均效应"
+            ],
+            "Periods since adoption": [
+                "采纳后的时期数"
+            ],
+            "Covariate imbalance after weighting": [
+                "加权后的协变量失衡"
+            ],
+            "Average over treated units": [
+                "处理个体的平均"
+            ],
+            "Event-study plot": [
+                "事件研究图"
+            ],
+            "Average treatment effect on the treated (ATT)": [
+                "对处理个体的平均处理效应（ATT）"
+            ],
+            "RMSPE, pre-treatment": [
+                "RMSPE（处理前）"
+            ],
+            "RMSPE, post-treatment": [
+                "RMSPE（处理后）"
+            ],
+            "ATT 95% credible interval, lower": [
+                "ATT 的 95% 可信区间下限"
+            ],
+            "ATT 95% credible interval, upper": [
+                "ATT 的 95% 可信区间上限"
+            ],
+            "Elastic-net mixing alpha (selected)": [
+                "弹性网混合参数 alpha（选定值）"
+            ],
+            "Elastic-net penalty lambda (selected, paper scale)": [
+                "弹性网惩罚参数 lambda（选定值，论文尺度）"
+            ],
+            "Intercept": [
+                "截距"
+            ],
+            "Donors with nonzero weight": [
+                "权重非零的潜在控制个体数"
+            ],
+            "Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)": [
+                "共形 p 值，ATT = 0（Chernozhukov et al., 2021）"
+            ],
+            "Conformal 95% interval, lower": [
+                "共形 95% 区间下限"
+            ],
+            "Conformal 95% interval, upper": [
+                "共形 95% 区间上限"
+            ],
+            "Permutation p, RMSPE ratio (all donors)": [
+                "排列 p 值，RMSPE 比值（全部潜在控制个体）"
+            ],
+            "Permutation p, |ATT| (two-sided)": [
+                "排列 p 值，|ATT|（双侧）"
+            ],
+            "Placebo units kept by the pre-fit filter": [
+                "通过处理前拟合筛选而保留的安慰剂个体数"
+            ],
+            "No placebo fits could be computed.": [
+                "无法计算安慰剂拟合。"
+            ],
+            "Treated unit vs counterfactual": [
+                "处理个体与反事实的对比"
+            ],
+            "Gap: treated minus counterfactual": [
+                "差距：处理个体减去反事实"
+            ],
+            "yes": [
+                "是"
+            ],
+            "no": [
+                "否"
+            ],
+            "Permutation p, RMSPE ratio (pre-fit filter %.1f)": [
+                "排列 p 值，RMSPE 比值（拟合筛选 %.1f）"
+            ],
+            "%s (treated)": [
+                "%s（处理个体）"
+            ],
+            "Gap in %s": [
+                "%s 的差距"
+            ],
+            "Average post-treatment gap (ATT)": [
+                "处理后平均差距（ATT）"
+            ],
+            "All placebos": [
+                "全部安慰剂"
+            ],
+            "Pre-fit filtered": [
+                "拟合筛选后"
+            ],
+            "Treatment year": [
+                "处理年份"
+            ],
+            "Last pre-treatment year used": [
+                "使用的处理前最后一年"
+            ],
+            "Fake treatment year": [
+                "虚假处理年份"
+            ],
+            "two-sided, |average gap|": [
+                "双侧，|平均差距|"
+            ],
+            "one-sided, RMSPE ratio": [
+                "单侧，RMSPE 比值"
+            ],
+            "Donor pool: %d units. Pre-treatment periods: %d. Post-treatment periods: %d.": [
+                "潜在控制组：%d 个个体。处理前时期：%d 个。处理后时期：%d 个。"
+            ],
+            "Pre-fit RMSPE ≤ %s × treated": [
+                "处理前 RMSPE ≤ 处理个体的 %s 倍"
+            ],
+            "Statistic: %s. p is the share of placebos, counting the treated unit, with a statistic at least as large as the treated unit's.": [
+                "统计量：%s。p 为包括处理个体在内、统计量不小于处理个体的安慰剂所占的比例。"
+            ],
+            "Treatment year %s": [
+                "处理年份 %s"
+            ],
+            "Drop last %s pre-treatment period(s)": [
+                "去掉处理前最后 %s 个时期"
+            ],
+            "Fake treatment year %s": [
+                "虚假处理年份 %s"
+            ],
+            "Gap (treated - synthetic)": [
+                "差距（处理个体 − 合成控制）"
+            ],
+            "Leave-one-out": [
+                "留一法"
+            ],
+            "Dashed line: full-sample ATT.": [
+                "虚线：全样本的 ATT。"
+            ],
+            "Robustness check": [
+                "稳健性检验"
+            ],
+            "Grey lines: placebo gaps with pre-fit RMSPE <= %g x treated (%d shown).": [
+                "灰线：处理前 RMSPE 不超过处理个体 %g 倍的安慰剂差距（显示 %d 条）。"
+            ],
+            "Average post-treatment effect (ATT)": [
+                "处理后平均效应（ATT）"
+            ],
+            "Standard error (jackknife)": [
+                "标准误（刀切法，Jackknife）"
+            ],
+            "p-value, average effect = 0 (conformal)": [
+                "p 值，平均效应 = 0（共形）"
+            ],
+            "Ridge penalty (lambda)": [
+                "岭惩罚（lambda）"
+            ],
+            "Pre-treatment L2 imbalance": [
+                "处理前 L2 失衡"
+            ],
+            "L2 imbalance, scaled by uniform weights": [
+                "L2 失衡（以均匀权重标准化）"
+            ],
+            "%s interval, lower (%s)": [
+                "%s 区间下限（%s）"
+            ],
+            "%s interval, upper (%s)": [
+                "%s 区间上限（%s）"
+            ],
+            "conformal": [
+                "共形"
+            ],
+            "time jackknife+": [
+                "时间刀切法+"
+            ],
+            "jackknife": [
+                "刀切法"
+            ],
+            "none": [
+                "无"
+            ],
+            "permutation, post/pre RMSPE ratio (all donors)": [
+                "排列，处理后/处理前 RMSPE 比值（全部潜在控制个体）"
+            ],
+            "posterior 95% credible interval": [
+                "后验 95% 可信区间"
+            ],
+            "conformal p-value, average effect = 0 (no interval for the average)": [
+                "共形 p 值，平均效应 = 0（平均效应无区间）"
+            ],
+            "placebo standard error, normal approximation": [
+                "安慰剂标准误，正态近似"
+            ],
+            "Treated unit vs counterfactuals": [
+                "处理个体与各反事实的对比"
+            ],
+            "95% interval (if available)": [
+                "95% 区间（如有）"
+            ],
+            "Treated units": [
+                "处理个体数"
+            ],
+            "Never-treated donor units": [
+                "从未处理的潜在控制个体数"
+            ],
+            "Pooling parameter nu": [
+                "合并参数 nu"
+            ],
+            "Pooled pre-treatment imbalance (global L2)": [
+                "合并后的处理前失衡（整体 L2）"
+            ],
+            "Global L2, scaled by uniform weights": [
+                "整体 L2（以均匀权重标准化）"
+            ],
+            "Individual imbalance (L2)": [
+                "个体失衡（L2）"
+            ],
+            "Individual L2, scaled by uniform weights": [
+                "个体 L2（以均匀权重标准化）"
+            ],
+            "Effect on %s": [
+                "对 %s 的效应"
+            ],
+            "Standard error (%s)": [
+                "标准误（%s）"
+            ],
+            "%s interval, lower": [
+                "%s 区间下限"
+            ],
+            "%s interval, upper": [
+                "%s 区间上限"
+            ],
+            "95% CI, lower (normal approximation)": [
+                "95% 置信区间下限（正态近似）"
+            ],
+            "95% CI, upper (normal approximation)": [
+                "95% 置信区间上限（正态近似）"
+            ],
+            "Two-sided p-value": [
+                "双侧 p 值"
+            ],
+            "<h2>Data</h2>": [
+                "<h2>数据</h2>"
+            ],
+            "<p>The data must be a <strong>balanced panel in long format</strong>: one row per unit and period, with an outcome value for every unit in every period.</p><ul>": [
+                "<p>数据必须是<strong>长格式的平衡面板</strong>：每个个体在每个时期各占一行，且每个个体在每个时期都有结果变量的取值。</p><ul>"
+            ],
+            "<li><strong>Outcome</strong>: numeric variable to analyse.</li>": [
+                "<li><strong>结果变量</strong>：要分析的数值变量。</li>"
+            ],
+            "<li><strong>Unit</strong>: identifier of the cross-sectional unit (for example, state name).</li>": [
+                "<li><strong>个体</strong>：识别截面个体的变量（例如州名）。</li>"
+            ],
+            "<li><strong>Time</strong>: period variable, numeric years or consecutive period indices.</li>": [
+                "<li><strong>时期</strong>：表示时期的变量，用数值型的年份或连续的时期编号。</li>"
+            ],
+            "<li><strong>Treated unit</strong>: the unit that receives the treatment. All other units form the donor pool.</li>": [
+                "<li><strong>处理个体</strong>：接受处理的个体。其余所有个体构成潜在控制组。</li>"
+            ],
+            "<li><strong>Additional treated units</strong>: further units treated in the same first period, comma-separated. Their outcomes are averaged with the main treated unit.</li>": [
+                "<li><strong>其他处理个体</strong>：在同一首次处理时期接受处理的其他个体（逗号分隔）。它们的结果变量会与主处理个体取平均。</li>"
+            ],
+            "<li><strong>First treated period</strong>: the first period in which the treatment is in effect. Earlier periods are pre-treatment; this period and later ones are post-treatment.</li>": [
+                "<li><strong>首次处理时期</strong>：处理开始生效的第一个时期。此前的时期为处理前，该时期及之后为处理后。</li>"
+            ],
+            "<li><strong>Exclude donors</strong>: comma-separated units removed from the donor pool in all analyses (for example units with confounding policies). The treated unit cannot be excluded.</li>": [
+                "<li><strong>排除的潜在控制个体</strong>：在所有分析中从潜在控制组里剔除的个体（逗号分隔，例如存在混杂政策的个体）。处理个体不能被排除。</li>"
+            ],
+            "<h2>Permutation (placebo) inference</h2>": [
+                "<h2>排列（安慰剂）推断</h2>"
+            ],
+            "<p>Each donor is treated as if it were the treated unit and the same estimator is re-run on the remaining donors. The treated unit's result is compared with this placebo distribution.</p><ul>": [
+                "<p>把每个潜在控制个体当作处理个体，用其余潜在控制个体重新运行同一个估计量，再把处理个体的结果与这个安慰剂分布比较。</p><ul>"
+            ],
+            "<li><strong>RMSPE-ratio p-value (one-sided)</strong>: share of units, counting the treated unit, whose post/pre-treatment RMSPE ratio is at least as large as the treated unit's.</li>": [
+                "<li><strong>RMSPE 比值的 p 值（单侧）</strong>：包括处理个体在内，处理后/处理前 RMSPE 比值不小于处理个体的个体所占的比例。</li>"
+            ],
+            "<li><strong>|ATT| p-value (two-sided)</strong>: the same with the absolute average effect.</li>": [
+                "<li><strong>|ATT| 的 p 值（双侧）</strong>：对平均效应的绝对值做同样的计算。</li>"
+            ],
+            "<li><strong>Pre-fit filter (max RMSPE ratio)</strong>: placebo units whose pre-treatment RMSPE exceeds this multiple of the treated unit's are left out of the filtered p-value, because a poor pre-treatment fit makes the ratio uninformative. The default is 2.</li></ul>": [
+                "<li><strong>处理前拟合筛选（RMSPE 比值上限）</strong>：处理前 RMSPE 超过处理个体处理前 RMSPE 这一倍数的安慰剂个体，不纳入筛选后的 p 值，因为处理前拟合很差时，比值没有信息量。默认值为 2。</li></ul>"
+            ],
+            "<p>The smallest attainable p-value is 1 divided by the number of units, so power is low with few donors. The placebo table lists every unit's ratio, pre-treatment RMSPE and ATT.</p>": [
+                "<p>能达到的最小 p 值是 1 除以个体数，所以潜在控制个体很少时检验力较低。安慰剂表列出了每个个体的比值、处理前 RMSPE 和 ATT。</p>"
+            ],
+            "<h2>Conformal inference</h2>": [
+                "<h2>共形推断</h2>"
+            ],
+            "<p>Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values. ": [
+                "<p>Chernozhukov, Wuthrich and Zhu (2021)。把效应固定在某个原假设值上，用全部时期重新估计反事实，再把处理后残差的大小与残差序列的循环轮换比较。报告的 p 值检验的是平均效应为零，95% 区间则是在一组效应取值的网格上反转该检验得到的。 "
+            ],
+            "<h2>Results and output options</h2><ul>": [
+                "<h2>结果与输出选项</h2><ul>"
+            ],
+            "<li><strong>Estimate and fit</strong>: the average post-treatment effect (ATT), pre- and post-treatment RMSPE and their ratio.</li>": [
+                "<li><strong>估计值与拟合</strong>：处理后平均效应（ATT）、处理前后的 RMSPE 及其比值。</li>"
+            ],
+            "<li><strong>Donor weights</strong>: weight on each donor, largest first.</li>": [
+                "<li><strong>潜在控制个体权重</strong>：各潜在控制个体的权重，按从大到小排列。</li>"
+            ],
+            "<li><strong>Treated vs counterfactual</strong> and <strong>Gap</strong> plots: the outcome path against the estimated counterfactual, and their difference over time; placebo gaps appear in grey when permutation inference is on.</li>": [
+                "<li><strong>处理个体与反事实的对比</strong>图和<strong>差距</strong>图：结果变量的路径与估计出的反事实，以及两者之差随时间的变化；开启排列推断时，安慰剂差距以灰线显示。</li>"
+            ],
+            "<li><strong>Period-by-period table</strong>: treated outcome, counterfactual and gap for every period.</li>": [
+                "<li><strong>逐期表</strong>：每个时期的处理个体结果、反事实与差距。</li>"
+            ],
+            "<li><strong>Method notes</strong> (this text) and <strong>Data and setup guide</strong>: shown at the top of the results when ticked.</li></ul>": [
+                "<li><strong>方法说明</strong>（本文）与<strong>数据与设置指南</strong>：勾选后显示在结果的最上方。</li></ul>"
+            ],
+            "<li><strong>Covariates</strong> (optional): each covariate is averaged over the pre-treatment periods for every unit (missing years are skipped), standardised across units and balanced together with the pre-treatment outcomes. <strong>Covariate weight</strong> sets the weight of the whole covariate block relative to the outcome block: 0 ignores the covariates, 1 gives both blocks equal total weight.</li>": [
+                "<li><strong>协变量</strong>（可选）：对每个个体，把各协变量在处理前时期上取平均（缺失的年份跳过），在个体之间标准化，并与处理前的结果变量一起做平衡。<strong>协变量权重</strong>决定整个协变量块相对于结果变量块的权重：0 表示忽略协变量，1 表示两个块的总权重相等。</li>"
+            ],
+            "Abadie and L'Hour (2021). Donor weights are non-negative and sum to one, and they minimise the squared pre-treatment gap to the treated unit plus a penalty on the distance between the treated unit and each donor with positive weight. The penalty discourages weights on donors that resemble the treated unit only in combination, and makes the solution unique.": [
+                "Abadie and L'Hour (2021)。潜在控制个体的权重非负且和为 1，它们使处理前与处理个体之差的平方，加上对处理个体与每个权重为正的个体之间距离的惩罚，达到最小。该惩罚会抑制只有组合起来才与处理个体相似的个体获得权重，并使解唯一。"
+            ],
+            "<h2>Estimation</h2><ul>": [
+                "<h2>估计</h2><ul>"
+            ],
+            "<li><strong>Penalty lambda (standardised units)</strong>: outcomes are standardised by their SD across the donors, and lambda is in those units. It multiplies the sum, over donors, of weight times squared distance to the treated unit, in the objective of the paper (squared gap plus lambda times that sum). The <em>pensynth</em> package halves the squared gap, so its lambda is half of this one. Lambda = 0 gives the ordinary synthetic control; larger values move towards nearest-neighbour matching. Report results for several values.</li>": [
+                "<li><strong>惩罚参数 lambda（标准化单位）</strong>：结果变量按潜在控制个体之间的标准差标准化，lambda 以该单位表示。在论文的目标函数（差距平方加上 lambda 乘以某个和）中，lambda 乘在各潜在控制个体“权重乘以与处理个体距离的平方”之和上。<em>pensynth</em> 包把差距平方减半，所以它的 lambda 是这里的一半。lambda = 0 即普通合成控制法，取值越大越接近最近邻匹配。请报告几个不同取值下的结果。</li>"
+            ],
+            "<li><strong>Covariate weight (relative to outcomes)</strong>: see Covariates above.</li></ul>": [
+                "<li><strong>协变量权重（相对于结果变量）</strong>：见上面的“协变量”。</li></ul>"
+            ],
+            "Available for this estimator.": [
+                "该估计量可用。"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>With many pre-treatment periods, outcome lags usually carry most of the information, and covariates change the weights little.</li><li>Permutation inference reruns the estimator for every donor and takes longer with many donors.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>处理前时期很多时，结果变量的滞后项通常承载了大部分信息，协变量对权重的改变很小。</li><li>排列推断要对每个潜在控制个体重新运行估计量，个体多时耗时较长。</li></ul>"
+            ],
+            "Ferman and Pinto (2021). Each unit's pre-treatment mean is removed before the simplex weights are fitted, so donors can match the treated unit's trend even when their levels differ. The counterfactual adds back the treated unit's pre-treatment mean.": [
+                "Ferman and Pinto (2021)。在拟合单纯形权重之前，先减去每个个体处理前的均值，所以即使水平不同，潜在控制个体也能与处理个体的趋势相匹配。反事实则加回处理个体处理前的均值。"
+            ],
+            "<li>There is no tuning parameter for the weights; they solve a constrained least-squares problem on the demeaned pre-treatment outcomes. Without covariates the result equals <em>augsynth</em> with unit fixed effects and no outcome model.</li>": [
+                "<li>权重没有调节参数，它们是对去均值后的处理前结果变量求解带约束最小二乘问题得到的。没有协变量时，结果与 <em>augsynth</em> 在加入个体固定效应、且不用结果模型时一致。</li>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>Use this version when the treated unit's level lies outside the range of the donors but its trend is similar.</li><li>The demeaned estimator is not invariant to which pre-treatment periods are used, so check that the result is stable when the window changes.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>当处理个体的水平落在潜在控制个体的范围之外、但趋势相近时，适合使用这个版本。</li><li>去均值估计量对使用哪些处理前时期并不具有不变性，所以请检查时间窗口变化时结果是否稳定。</li></ul>"
+            ],
+            "Interactive Fixed Effects (Generalized Synthetic Control)": [
+                "交互固定效应（广义合成控制法）"
+            ],
+            "Xu (2017). Two-way fixed effects and r latent factors are estimated from the donor pool only. The treated unit's factor loadings come from a regression of its pre-treatment outcomes on the factors, and the counterfactual is built from them. This is the control-only version; it does not cross-validate the number of factors.": [
+                "Xu (2017)。仅用潜在控制组估计双向固定效应和 r 个潜在因子。处理个体的因子载荷由其处理前结果变量对因子回归得到，反事实据此构造。这是仅使用控制组的版本，不对因子个数做交叉验证。"
+            ],
+            "<li><strong>Covariates</strong> (optional): time-varying regressors with one coefficient common to all units, estimated jointly with the factors by alternating least squares and SVD. They must be observed in <em>every period for every unit</em> and must not be affected by the treatment, otherwise they absorb part of the effect. Their estimates appear in the covariate coefficient table.</li>": [
+                "<li><strong>协变量</strong>（可选）：随时间变化、所有个体共用一个系数的回归变量，用交替最小二乘和奇异值分解（SVD）与因子一起估计。它们必须在<em>每个个体的每个时期</em>都被观测到，并且不受处理影响，否则会吸收一部分效应。其估计值显示在协变量系数表中。</li>"
+            ],
+            "<li><strong>Number of factors (r)</strong>: at least 1 and at most the number of pre-treatment periods minus 2. Compare several values; a value that is too small leaves common shocks unexplained, one that is too large over-fits the pre-treatment period. For a fixed r and no covariates the estimates equal those of the <em>gsynth</em> package (two-way fixed effects, no cross-validation).</li></ul>": [
+                "<li><strong>因子个数（r）</strong>：至少为 1，至多为处理前时期数减 2。请比较几个取值：取得太小会让共同冲击得不到解释，取得太大则会过度拟合处理前时期。r 固定且没有协变量时，估计值与 <em>gsynth</em> 包（双向固定效应，不做交叉验证）一致。</li></ul>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>No donor weights are reported because the estimator is a factor model, not a weighted average of donors.</li><li>Factors are only identified up to rotation, so compare the fit and the effect, not the factors themselves.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>该估计量是因子模型，而不是潜在控制个体的加权平均，所以不报告权重。</li><li>因子只能在相差一个旋转的意义上被识别，所以请比较拟合和效应，而不要比较因子本身。</li></ul>"
+            ],
+            "Doudchenko and Imbens (2016). Weights are unrestricted: they may be negative, need not sum to one, and an intercept is included. The weights come from an elastic-net regression of the treated unit's pre-treatment outcomes on the donors' outcomes.": [
+                "Doudchenko and Imbens (2016)。权重不受限制：可以为负，不必和为 1，并包含截距。权重来自处理个体处理前结果变量对潜在控制个体结果变量的弹性网回归。"
+            ],
+            "<li><strong>Choose alpha by cross-validation (0.1 to 0.9)</strong>: on (default), alpha and the penalty lambda are chosen jointly as in the paper: each donor in turn is treated as the pseudo-treated unit, its pre-treatment outcomes are fitted on the other donors, and the squared prediction error in the post-treatment periods is averaged over donors; the pair with the smallest error is used. Off, alpha is fixed and only lambda is chosen this way.</li>": [
+                "<li><strong>用交叉验证选择 alpha（0.1 到 0.9）</strong>：开启（默认）时，像论文那样同时选择 alpha 和惩罚参数 lambda：依次把每个潜在控制个体当作伪处理个体，用其余个体拟合它处理前的结果变量，并把处理后时期的预测误差平方在各个体间取平均，选用误差最小的那一组。关闭时，alpha 固定，只用这种方法选择 lambda。</li>"
+            ],
+            "<li><strong>Mixing alpha (0 ridge, 1 lasso)</strong>: used when cross-validation of alpha is off. 0 is pure ridge (many small weights), 1 is pure lasso (few non-zero weights).</li></ul>": [
+                "<li><strong>混合参数 alpha（0 为岭，1 为 lasso）</strong>：在关闭 alpha 的交叉验证时使用。0 是纯岭回归（许多较小的权重），1 是纯 lasso（只有少数非零权重）。</li></ul>"
+            ],
+            "<p>The objective is the paper's: the sum of squared pre-treatment gaps plus lambda times (half of (1 minus alpha) times the squared L2 norm of the weights plus alpha times the L1 norm), with an unpenalised intercept and no scaling of the donors. The summary reports the selected alpha, the selected lambda on the paper's scale, and the intercept.</p>": [
+                "<p>目标函数与论文一致：处理前差距的平方和，加上 lambda 乘以“（1 − alpha）乘以权重 L2 范数平方的一半，再加 alpha 乘以 L1 范数”，截距不受惩罚，也不对潜在控制个体做缩放。汇总表报告选定的 alpha、论文尺度下选定的 lambda 以及截距。</p>"
+            ],
+            "Available for this estimator; the penalty and alpha selected for the main fit are kept fixed inside the test.": [
+                "该估计量可用；检验内部固定使用主拟合所选的惩罚参数和 alpha。"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>This analysis uses the outcome only; it has no covariate option.</li><li>Negative weights extrapolate beyond the donors. With few pre-treatment periods the estimate can be unstable; compare with the simplex-weight methods.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>该分析只使用结果变量，没有协变量选项。</li><li>负权重意味着超出潜在控制个体范围的外推。处理前时期很少时估计可能不稳定，请与使用单纯形权重的方法比较。</li></ul>"
+            ],
+            "Kim, Lee and Gupta (2020). The treated unit's pre-treatment outcomes are regressed on the donors with horseshoe shrinkage priors on the coefficients, no simplex constraint and a free intercept. The posterior is sampled by Gibbs sampling.": [
+                "Kim, Lee and Gupta (2020)。把处理个体处理前的结果变量对潜在控制个体回归，系数上取马蹄收缩先验（horseshoe prior），没有单纯形约束，截距自由。后验用吉布斯抽样（Gibbs sampling）抽取。"
+            ],
+            "<li><strong>Posterior draws (after burn-in)</strong>: number of retained draws; the same number is discarded as burn-in. More draws give smoother intervals and take longer.</li></ul>": [
+                "<li><strong>后验抽样次数（预烧期之后）</strong>：保留的抽样次数；同样多的抽样作为预烧期（burn-in）丢弃。抽样越多区间越平滑，耗时也越长。</li></ul>"
+            ],
+            "<p>The horseshoe prior (half-Cauchy global and local scales, Jeffreys prior on the error variance) is placed on the coefficients of the donors and the outcome standardised to unit SD, and the coefficients are transformed back to the donors' own scale. The ATT is the posterior mean of the average post-treatment gap, reported with a 95% credible interval; the interval reflects both the uncertainty of the coefficients and the sampling error of the post-treatment outcomes (error variance divided by the number of post-treatment periods). The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler was checked against an independent implementation of the same Gibbs scheme.</p>": [
+                "<p>马蹄先验（半柯西分布的全局与局部尺度，误差方差取 Jeffreys 先验）施加在潜在控制个体的系数上，结果变量先标准化为标准差 1，随后再把系数换回潜在控制个体自身的尺度。ATT 是处理后平均差距的后验均值，并给出 95% 可信区间；该区间同时反映系数的不确定性和处理后结果变量的抽样误差（误差方差除以处理后时期数）。权重表显示后验均值系数，它们不必非负，也不必和为 1。抽样器已与同一吉布斯方案的独立实现做过核对。</p>"
+            ],
+            "The option appears on every screen but is computed only for the penalized, demeaned, elastic-net and interactive fixed-effects estimators; for this analysis, ticking it only adds a note.": [
+                "该选项出现在每个分析界面里，但只对惩罚、去均值、弹性网和交互固定效应这几种估计量进行计算；对本分析来说，勾选它只会多出一条说明。"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>This analysis uses the outcome only; it has no covariate option.</li><li>The prior specification follows the paper in spirit; check it against the paper before publication.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>该分析只使用结果变量，没有协变量选项。</li><li>先验的设定在精神上遵循论文，正式发表前请与论文逐项核对。</li></ul>"
+            ],
+            "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021). The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects, estimated by nuclear-norm regularisation (soft-impute).": [
+                "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021)。把处理个体处理后的结果变量当作缺失值，用低秩矩阵加个体和时间固定效应来插补，通过核范数正则化（soft-impute）估计。"
+            ],
+            "<li><strong>Nuclear-norm penalty (relative)</strong>: the penalty as a fraction of the smallest penalty that sets the low-rank part to zero (1 = no low-rank part, small values = close to a perfect fit of the observed cells). Larger values give a lower-rank fit. The paper chooses the penalty by cross-validation; here it is set by hand, so try several values. For a given value the estimate equals that of the authors' <em>MCPanel</em> package at convergence.</li></ul>": [
+                "<li><strong>核范数惩罚（相对值）</strong>：惩罚参数占“能把低秩部分压为零的最小惩罚”的比例（1 = 没有低秩部分，很小的值 = 几乎完美拟合已观测的单元格）。取值越大，拟合的秩越低。论文用交叉验证选择惩罚参数，这里则由你手动设定，所以请多试几个值。给定取值后，收敛时的估计值与作者的 <em>MCPanel</em> 包一致。</li></ul>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>No donor weights are reported because the estimator is not a weighted average of donors.</li><li>This analysis uses the outcome only; it has no covariate option.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>该估计量不是潜在控制个体的加权平均，所以不报告权重。</li><li>该分析只使用结果变量，没有协变量选项。</li></ul>"
+            ],
+            "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021). This analysis is a port of the R package synthdid and reproduces its estimates and standard errors. Unit weights (omega) make the controls resemble the treated units before treatment, time weights (lambda) make the pre-treatment periods resemble the post-treatment ones, and the effect is the weighted difference-in-differences.": [
+                "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021)。该分析移植自 R 包 synthdid，复现了它的估计值和标准误。个体权重（omega）使控制个体在处理前与处理个体相似，时间权重（lambda）使处理前时期与处理后时期相似，效应就是加权后的双重差分。"
+            ],
+            "<li><strong>Covariates</strong> (optional): time-varying regressors with common coefficients, estimated jointly with the weights; the effect is computed on the outcome net of their linear effect. They must be observed in every period for every unit and must not respond to the treatment.</li>": [
+                "<li><strong>协变量</strong>（可选）：系数共用、随时间变化的回归变量，与权重一起估计；效应是在扣除其线性影响后的结果变量上计算的。它们必须在每个个体的每个时期都被观测到，并且不对处理作出反应。</li>"
+            ],
+            "<li><strong>Estimator</strong>: synthetic difference-in-differences; synthetic control (unit weights only, with a small ridge penalty and no intercept); or difference-in-differences (uniform weights). All three run in the same framework so that they can be compared.</li></ul>": [
+                "<li><strong>估计量</strong>：合成双重差分法；合成控制法（只用个体权重，带很小的岭惩罚，无截距）；或双重差分（均匀权重）。三者在同一框架内运行，因此可以相互比较。</li></ul>"
+            ],
+            "<h2>Inference</h2><ul>": [
+                "<h2>推断</h2><ul>"
+            ],
+            "<li><strong>Standard error</strong>: <em>Placebo</em> (Algorithm 4) reassigns treatment to random controls and is the only choice with a single treated unit; <em>Bootstrap</em> (Algorithm 2) and <em>Jackknife</em> (Algorithm 3) need several treated units; <em>None</em> skips it.</li>": [
+                "<li><strong>标准误</strong>：<em>安慰剂</em>（算法 4）把处理随机重新分配给控制个体，是只有一个处理个体时唯一可选的方法；<em>自助法</em>（算法 2）和<em>刀切法</em>（算法 3）需要多个处理个体；<em>无</em>则不计算。</li>"
+            ],
+            "<li><strong>Replications</strong>: number of placebo or bootstrap replications.</li>": [
+                "<li><strong>重复次数</strong>：安慰剂或自助法的重复次数。</li>"
+            ],
+            "<li><strong>Random seed</strong>: makes the replications reproducible.</li></ul>": [
+                "<li><strong>随机种子</strong>：使重复过程可以复现。</li></ul>"
+            ],
+            "<p>The confidence interval uses a normal approximation, estimate plus or minus 1.96 standard errors.</p>": [
+                "<p>置信区间采用正态近似：估计值加减 1.96 个标准误。</p>"
+            ],
+            "<li><strong>Unit weights (omega)</strong> and <strong>time weights (lambda)</strong>: only non-zero weights are listed.</li>": [
+                "<li><strong>个体权重（omega）</strong>和<strong>时间权重（lambda）</strong>：只列出非零权重。</li>"
+            ],
+            "<li><strong>Effect curve</strong>: the effect for each post-treatment period; the ATT is its average.</li>": [
+                "<li><strong>效应曲线</strong>：处理后各时期的效应；ATT 是其平均值。</li>"
+            ],
+            "<li><strong>Covariate coefficients</strong>: shown when covariates are selected.</li>": [
+                "<li><strong>协变量系数</strong>：选了协变量时显示。</li>"
+            ],
+            "<li><strong>Period-by-period table</strong>, <strong>Method notes</strong> and <strong>Data and setup guide</strong>: optional output.</li></ul>": [
+                "<li><strong>逐期表</strong>、<strong>方法说明</strong>和<strong>数据与设置指南</strong>：可选输出。</li></ul>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>Treated units must adopt in the same period. For staggered adoption use the Staggered Augmented SC analysis.</li><li>Placebo standard errors need more control units than treated units.</li><li>Standard errors re-estimate the weights in every replication and can be slow, especially with covariates (minutes for 200 replications). Try 20 replications first; the run can be stopped from jamovi.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>处理个体必须在同一时期采纳处理。采纳时点不同时，请使用“交叠增广合成控制（ASCM）”分析。</li><li>安慰剂标准误要求控制个体多于处理个体。</li><li>标准误每次重复都要重新估计权重，速度可能很慢，尤其带协变量时（200 次重复需要几分钟）。请先试 20 次；运行过程可以在 jamovi 中停止。</li></ul>"
+            ],
+            "Ben-Michael, Feller and Rothstein (2021). This analysis is a port of the single-period part of the R package augsynth and reproduces its results. Simplex synthetic control weights are corrected for imperfect pre-treatment fit by a ridge regression of outcomes on pre-treatment outcomes.": [
+                "Ben-Michael, Feller and Rothstein (2021)。该分析移植自 R 包 augsynth 中单一时点的部分，复现了它的结果。单纯形合成控制权重针对处理前拟合不完美的部分，用结果变量对处理前结果变量的岭回归进行修正。"
+            ],
+            "<li><strong>Covariates</strong> (optional): auxiliary covariates averaged over the pre-treatment periods (missing values omitted). By default they are standardised to the scale of the outcomes and balanced together with them; with <em>Residualize covariates</em> they are instead regressed out of the pre-treatment outcomes.</li>": [
+                "<li><strong>协变量</strong>（可选）：在处理前时期上取平均的辅助协变量（缺失值忽略）。默认情况下，它们被标准化到结果变量的尺度，并与结果变量一起做平衡；选择<em>对协变量取残差</em>时，则改为把它们从处理前的结果变量中回归掉。</li>"
+            ],
+            "<li><strong>Outcome model</strong>: <em>Ridge augmentation</em> adds the ridge correction; <em>None</em> gives the plain synthetic control.</li>": [
+                "<li><strong>结果模型</strong>：<em>岭增广</em>会加入岭修正；<em>无</em>则得到普通的合成控制法。</li>"
+            ],
+            "<li><strong>Use synthetic control weights</strong>: if unticked, uniform weights are used and only the ridge model adjusts the estimate.</li>": [
+                "<li><strong>使用合成控制权重</strong>：不勾选时使用均匀权重，只由岭模型来调整估计值。</li>"
+            ],
+            "<li><strong>Unit fixed effects</strong>: demeans each unit by its pre-treatment mean.</li>": [
+                "<li><strong>个体固定效应</strong>：减去每个个体处理前的均值。</li>"
+            ],
+            "<li><strong>Residualize covariates</strong>: see Covariates above.</li>": [
+                "<li><strong>对协变量取残差</strong>：见上面的“协变量”。</li>"
+            ],
+            "<li><strong>Ridge penalty</strong>: blank chooses it by leave-out cross-validation over the pre-treatment periods.</li>": [
+                "<li><strong>岭惩罚</strong>：留空则用处理前时期上的留出交叉验证来选择。</li>"
+            ],
+            "<li><strong>Largest lambda within one SE of the CV minimum</strong>: the more conservative choice; untick to use the minimiser.</li></ul>": [
+                "<li><strong>交叉验证最小值一个标准误内的最大 lambda</strong>：更保守的选择；取消勾选则使用使误差最小的 lambda。</li></ul>"
+            ],
+            "<li><strong>Inference</strong>: <em>Conformal</em> (default) gives period-by-period intervals and p-values; <em>Time jackknife+</em> gives prediction intervals by leaving out pre-treatment periods; <em>Jackknife</em> leaves out one donor at a time to get a standard error; <em>None</em> skips inference.</li>": [
+                "<li><strong>推断</strong>：<em>共形</em>（默认）给出逐期的区间和 p 值；<em>时间刀切法+</em>通过逐个剔除处理前时期给出预测区间；<em>刀切法</em>逐个剔除潜在控制个体来得到标准误；<em>无</em>则不做推断。</li>"
+            ],
+            "<li><strong>Significance level</strong>: 0.05 gives 95% intervals.</li>": [
+                "<li><strong>显著性水平</strong>：0.05 对应 95% 区间。</li>"
+            ],
+            "<li><strong>Conformal permutations</strong>: <em>iid</em> permutes residuals at random, <em>Moving block</em> rotates them cyclically.</li>": [
+                "<li><strong>共形检验的排列方式</strong>：<em>独立同分布</em>随机打乱残差，<em>移动区块</em>则把残差循环轮换。</li>"
+            ],
+            "<li><strong>Random permutations</strong> and <strong>Grid size</strong>: number of random permutations (iid) and the number of effect values tried when inverting the test.</li>": [
+                "<li><strong>随机排列次数</strong>和<strong>网格大小</strong>：随机排列（独立同分布）的次数，以及反转检验时尝试的效应取值个数。</li>"
+            ],
+            "<li><strong>Random seed</strong>: makes the random permutations reproducible.</li></ul>": [
+                "<li><strong>随机种子</strong>：使随机排列可以复现。</li></ul>"
+            ],
+            "<li><strong>Average effect and fit</strong>, <strong>Donor weights</strong> (weights can be negative with ridge augmentation), <strong>Covariate balance</strong>, and <strong>Effect by post-treatment period</strong> with standard errors, intervals and p-values where available.</li>": [
+                "<li><strong>平均效应与拟合</strong>、<strong>潜在控制个体权重</strong>（岭增广时权重可能为负）、<strong>协变量平衡</strong>，以及<strong>处理后各时期的效应</strong>（有则附标准误、区间和 p 值）。</li>"
+            ],
+            "<li><strong>Period-by-period path table</strong>, <strong>Method notes</strong> and <strong>Data and setup guide</strong>: optional output.</li></ul>": [
+                "<li><strong>逐期路径表</strong>、<strong>方法说明</strong>和<strong>数据与设置指南</strong>：可选输出。</li></ul>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>Treated units must adopt in the same period. For staggered adoption use the Staggered Augmented SC analysis.</li><li>The conformal interval for the average effect is not defined in the package, so the table reports its p-value only.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>处理个体必须在同一时期采纳处理。采纳时点不同时，请使用“交叠增广合成控制（ASCM）”分析。</li><li>该包没有定义平均效应的共形区间，所以表中只报告它的 p 值。</li></ul>"
+            ],
+            "Ben-Michael, Feller and Rothstein (2022). This analysis is a port of the multisynth function of the R package augsynth and reproduces its results. Balancing weights for all treated units are estimated jointly: they trade off the imbalance of each treated unit against the imbalance of the pooled average, after removing fixed effects.": [
+                "Ben-Michael, Feller and Rothstein (2022)。该分析移植自 R 包 augsynth 的 multisynth 函数，复现了它的结果。所有处理个体的平衡权重被联合估计：在去除固定效应之后，权衡每个处理个体自身的失衡与合并平均后的失衡。"
+            ],
+            "<h2>Data</h2><p>A balanced long-format panel with at least two never-treated donor units.</p><ul>": [
+                "<h2>数据</h2><p>长格式的平衡面板，且至少有两个从未处理的潜在控制个体。</p><ul>"
+            ],
+            "<li><strong>Outcome</strong>, <strong>Unit</strong>, <strong>Time</strong>: as in the other analyses.</li>": [
+                "<li><strong>结果变量</strong>、<strong>个体</strong>、<strong>时期</strong>：与其他分析相同。</li>"
+            ],
+            "<li><strong>Treatment indicator (1 = treated)</strong>: a 0/1 variable that switches from 0 to 1 at a unit's adoption and stays 1. Use this <em>or</em> the next variable.</li>": [
+                "<li><strong>处理指示变量（1 = 处理）</strong>：在个体采纳处理时由 0 变为 1 并保持为 1 的 0/1 变量。它与下一个变量二选一使用。</li>"
+            ],
+            "<li><strong>First treated period (optional)</strong>: each unit's adoption period, blank for never-treated units.</li>": [
+                "<li><strong>首次处理时期（可选）</strong>：各个体采纳处理的时期，从未处理的个体留空。</li>"
+            ],
+            "<li><strong>Covariates</strong> (optional): averaged over the periods before the earliest adoption (missing values omitted), standardised to the scale of the outcomes and balanced together with them.</li></ul>": [
+                "<li><strong>协变量</strong>（可选）：在最早采纳时点之前的时期上取平均（缺失值忽略），标准化到结果变量的尺度，并与结果变量一起做平衡。</li></ul>"
+            ],
+            "<li><strong>Unit fixed effects</strong>: removes each unit's pre-treatment mean; time effects from the never-treated units are always removed. Units with a single pre-treatment period are not allowed when this is on.</li>": [
+                "<li><strong>个体固定效应</strong>：去掉每个个体处理前的均值；由从未处理个体得到的时间效应则始终被去掉。开启此项时，只有一个处理前时期的个体不被允许。</li>"
+            ],
+            "<li><strong>Aggregate units by adoption time (time cohorts)</strong>: one set of weights per adoption period instead of one per unit. Use it when many units adopt in the same period.</li>": [
+                "<li><strong>按采纳时点汇总个体（时间队列）</strong>：每个采纳时点估计一组权重，而不是每个个体一组。许多个体在同一时点采纳时适合使用。</li>"
+            ],
+            "<li><strong>Pooling parameter nu</strong>: weight on the pooled balance relative to the separate balance. Blank chooses it automatically from the separate fits; 0 fits each unit on its own; 1 balances only the average.</li>": [
+                "<li><strong>合并参数 nu</strong>：合并后平衡相对于各自平衡的权重。留空则根据各个体单独的拟合自动选择；0 表示每个个体单独拟合，1 表示只平衡平均值。</li>"
+            ],
+            "<li><strong>Ridge penalty on weights</strong>: shrinks weights towards equal weights (default 0).</li>": [
+                "<li><strong>权重的岭惩罚</strong>：把权重向相等的权重收缩（默认为 0）。</li>"
+            ],
+            "<li><strong>Post-treatment periods</strong> and <strong>Pre-treatment periods</strong>: how many periods after adoption to estimate and how many before to balance (blank = all).</li></ul>": [
+                "<li><strong>处理后时期</strong>和<strong>处理前时期</strong>：采纳后要估计多少个时期、采纳前要平衡多少个时期（留空 = 全部）。</li></ul>"
+            ],
+            "<li><strong>Inference</strong>: <em>Wild bootstrap</em> reweights units with random weights and reports percentile intervals; <em>Jackknife</em> leaves out one unit at a time (it refits once per unit, so it is slow with many units) and uses a normal approximation; <em>None</em> skips it.</li>": [
+                "<li><strong>推断</strong>：<em>野自助法</em>（wild bootstrap）用随机权重对个体重新加权，并报告百分位区间；<em>刀切法</em>逐个剔除个体（每个个体都要重新估计，所以个体多时很慢），并采用正态近似；<em>无</em>则不做推断。</li>"
+            ],
+            "<li><strong>Bootstrap replications</strong>, <strong>Significance level</strong>, <strong>Random seed</strong>: replications, interval level (0.05 gives 95%) and reproducibility.</li></ul>": [
+                "<li><strong>自助法重复次数</strong>、<strong>显著性水平</strong>、<strong>随机种子</strong>：重复次数、区间水平（0.05 对应 95%）和可复现性。</li></ul>"
+            ],
+            "<li><strong>Overall estimate and balance</strong>: the average post-treatment effect with standard error and interval, the pooling parameter, and the pooled and individual pre-treatment imbalance, also scaled by the imbalance under uniform weights (smaller than 1 means the weights help).</li>": [
+                "<li><strong>总体估计值与平衡</strong>：处理后平均效应（附标准误和区间）、合并参数，以及合并后与各自的处理前失衡；还给出以均匀权重下失衡为基准标准化后的值（小于 1 表示权重起到了作用）。</li>"
+            ],
+            "<li><strong>Effect by treated unit (or cohort)</strong> and <strong>Average effect by event time</strong> (periods since adoption), with the matching event-study plot.</li>": [
+                "<li><strong>各处理个体（或队列）的效应</strong>和<strong>各事件时间的平均效应</strong>（采纳后的时期数），以及对应的事件研究图。</li>"
+            ],
+            "<li><strong>Covariate imbalance</strong>: shown when covariates are selected.</li>": [
+                "<li><strong>协变量失衡</strong>：选了协变量时显示。</li>"
+            ],
+            "<li><strong>Donor weights table</strong>, <strong>Method notes</strong> and <strong>Data and setup guide</strong>: optional output.</li></ul>": [
+                "<li><strong>潜在控制个体权重表</strong>、<strong>方法说明</strong>和<strong>数据与设置指南</strong>：可选输出。</li></ul>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>Periods after the last adoption are not used for balancing, and units adopting in the last period count as treated there.</li><li>Matching on covariates by exact or nearest-neighbour rules, multiple outcomes and the time-regression outcome model of multisynth are not included.</li></ul>": [
+                "<h2>说明与局限</h2><ul><li>最后一次采纳之后的时期不用于平衡；在最后一个时期采纳的个体，在该时期视为已处理。</li><li>按精确或最近邻规则对协变量做匹配、多个结果变量，以及 multisynth 中的时间回归结果模型，都没有包含在内。</li></ul>"
+            ],
+            "Runs several synthetic-control estimators on the same panel and reports them side by side, so that you can see whether the conclusion depends on the estimator. Report all the results, not only the most favourable one.": [
+                "在同一个面板上运行多个合成控制类估计量，并把结果并排展示，用来观察结论是否依赖于所用的估计量。请报告全部结果，而不是只报告最有利的那一个。"
+            ],
+            "<h2>Data</h2><p>The data must be a <strong>balanced panel in long format</strong>: one row per unit and period, with an outcome for every unit in every period.</p><ul>": [
+                "<h2>数据</h2><p>数据必须是<strong>长格式的平衡面板</strong>：每个个体在每个时期各占一行，且每个个体在每个时期都有结果变量的取值。</p><ul>"
+            ],
+            "<li><strong>Outcome</strong>, <strong>Unit</strong>, <strong>Time</strong>: the outcome variable, the unit identifier and the numeric period.</li>": [
+                "<li><strong>结果变量</strong>、<strong>个体</strong>、<strong>时期</strong>：结果变量、个体标识符和数值型的时期。</li>"
+            ],
+            "<li><strong>Treated unit</strong> and <strong>First treated period</strong>: the unit that receives the treatment and the first period in which it is treated. All other units form the donor pool.</li>": [
+                "<li><strong>处理个体</strong>和<strong>首次处理时期</strong>：接受处理的个体，以及它首次接受处理的时期。其余所有个体构成潜在控制组。</li>"
+            ],
+            "<li><strong>Exclude donors</strong>: comma-separated units removed from the donor pool for all methods.</li></ul>": [
+                "<li><strong>排除的潜在控制个体</strong>：在所有方法中从潜在控制组里剔除的个体（逗号分隔）。</li></ul>"
+            ],
+            "<h2>Methods to compare</h2><ul>": [
+                "<h2>要比较的方法</h2><ul>"
+            ],
+            "<li><strong>Synthetic Control (classic)</strong>: Abadie, Diamond and Hainmueller (2010), outcomes of all pre-treatment periods as predictors.</li>": [
+                "<li><strong>合成控制法（经典）</strong>：Abadie, Diamond and Hainmueller (2010)，以处理前所有时期的结果变量作为预测变量。</li>"
+            ],
+            "<li><strong>Penalized</strong>: Abadie and L'Hour (2021). <strong>Demeaned</strong>: Ferman and Pinto (2021). <strong>Augmented (ridge)</strong>: Ben-Michael, Feller and Rothstein (2021), cross-validated ridge penalty, no fixed effects.</li>": [
+                "<li><strong>惩罚法</strong>：Abadie and L'Hour (2021)。<strong>去均值</strong>：Ferman and Pinto (2021)。<strong>增广（岭）</strong>：Ben-Michael, Feller and Rothstein (2021)，岭惩罚用交叉验证选择，不含固定效应。</li>"
+            ],
+            "<li><strong>Elastic-Net</strong>: Doudchenko and Imbens (2016), alpha and penalty by cross-validation. <strong>Bayesian</strong>: Kim, Lee and Gupta (2020). <strong>Interactive Fixed Effects</strong>: Xu (2017). <strong>Matrix Completion</strong>: Athey et al. (2021). <strong>SDID</strong>: Arkhangelsky et al. (2021), SDID estimator.</li></ul>": [
+                "<li><strong>弹性网</strong>：Doudchenko and Imbens (2016)，alpha 和惩罚参数用交叉验证选择。<strong>贝叶斯</strong>：Kim, Lee and Gupta (2020)。<strong>交互固定效应</strong>：Xu (2017)。<strong>矩阵完成法</strong>：Athey et al. (2021)。<strong>SDID</strong>：Arkhangelsky et al. (2021)，SDID 估计量。</li></ul>"
+            ],
+            "<h2>Method settings</h2><ul>": [
+                "<h2>方法设置</h2><ul>"
+            ],
+            "<li><strong>Penalized, penalty lambda</strong>, <strong>Interactive fixed effects, number of factors</strong>, <strong>Matrix completion, nuclear-norm penalty</strong>, <strong>Bayesian, posterior draws</strong>, <strong>Synthetic control, random starts</strong> and <strong>Random seed</strong> have the same meaning as in the analysis of each method. All other settings are the defaults of that analysis.</li></ul>": [
+                "<li><strong>惩罚法：惩罚参数 lambda</strong>、<strong>交互固定效应：因子个数</strong>、<strong>矩阵完成法：核范数惩罚</strong>、<strong>贝叶斯：后验抽样次数</strong>、<strong>合成控制法：随机初始值个数</strong>和<strong>随机种子</strong>，与各方法自己的分析中含义相同。其他设置都取该分析的默认值。</li></ul>"
+            ],
+            "<h2>Inference</h2><ul><li><strong>Add each method's own uncertainty measure</strong>: a permutation p-value (post/pre RMSPE ratio over all donors) for Synthetic Control, Penalized, Demeaned, Elastic-Net, Interactive Fixed Effects and Matrix Completion; a conformal p-value for Augmented (the conformal method gives intervals per period, not for the average); a placebo standard error with a normal-approximation interval for SDID. The Bayesian estimator always reports its 95% credible interval. The measures are of different kinds and are not directly comparable. Switched off by default because it can take several minutes.</li></ul>": [
+                "<h2>推断</h2><ul><li><strong>加入各方法自身的不确定性度量</strong>：对合成控制法、惩罚法、去均值、弹性网、交互固定效应和矩阵完成法，加入排列 p 值（全部潜在控制个体上处理后/处理前 RMSPE 比值）；对增广法，加入共形 p 值（共形方法给出的是逐期区间，而不是平均效应的区间）；对 SDID，加入安慰剂标准误及据正态近似得到的区间。贝叶斯估计量始终报告其 95% 可信区间。这些度量的类型各不相同，不能直接比较。由于可能耗时数分钟，默认关闭。</li></ul>"
+            ],
+            "<li><strong>Estimates by method</strong>: ATT, pre- and post-treatment RMSPE and their ratio, the number of donors with non-zero weight (blank for Matrix Completion and Interactive Fixed Effects without weights), and the uncertainty measure when requested. For SDID the RMSPE uses the counterfactual shifted by the weighted pre-treatment gap, so it is not comparable with the other rows.</li>": [
+                "<li><strong>各方法的估计值</strong>：ATT、处理前后的 RMSPE 及其比值、权重非零的潜在控制个体数（没有权重的矩阵完成法和交互固定效应留空），以及在请求时给出的不确定性度量。对 SDID，RMSPE 使用按加权处理前差距平移后的反事实，因此与其他行不可比。</li>"
+            ],
+            "<li><strong>Treated vs counterfactuals</strong>, <strong>Gaps by method</strong> and <strong>ATT by method</strong>: the outcome path with every counterfactual, the gaps, and the ATT of each method with its interval.</li>": [
+                "<li><strong>处理个体与各反事实的对比</strong>、<strong>各方法的差距</strong>和<strong>各方法的 ATT</strong>：叠加了所有反事实的结果变量路径、差距，以及各方法的 ATT 及其区间。</li>"
+            ],
+            "<h2>Notes and limitations</h2><ul><li>Methods with a poor pre-treatment fit (large pre RMSPE) deserve less weight, but choosing the best-fitting method after seeing the effects is specification search; decide on the set of methods in advance.</li>": [
+                "<h2>说明与局限</h2><ul><li>处理前拟合较差（处理前 RMSPE 大）的方法应当少给些权重，但在看到效应之后再挑选拟合最好的方法，就属于设定搜索；请事先确定要比较的方法组合。</li>"
+            ],
+            "<li>Covariates, the staggered estimator, the placebo plots and the other method-specific options are available only in the analysis of each method.</li></ul>": [
+                "<li>协变量、交叠处理的估计量、安慰剂图以及其他各方法特有的选项，只能在各方法自己的分析中使用。</li></ul>"
+            ],
+            "<h4>Data layout</h4>": [
+                "<h4>数据布局</h4>"
+            ],
+            "<p>One row per unit and period (long format). Illustrative example:</p>": [
+                "<p>每个个体在每个时期各占一行（长格式）。示例：</p>"
+            ],
+            "<li><b>Balanced panel</b>: every unit is observed in every period, with no duplicate unit-period rows and no missing outcomes.</li>": [
+                "<li><b>平衡面板</b>：每个个体在每个时期都被观测到，没有重复的“个体-时期”行，结果变量也没有缺失。</li>"
+            ],
+            "<li><b>Variable types in jamovi</b>: set the unit variable to Nominal (or ID) and the time variable to Continuous (a numeric year or period index); the outcome and covariates are Continuous.</li>": [
+                "<li><b>jamovi 中的变量类型</b>：个体变量设为名义（或 ID），时期变量设为连续（数值型的年份或时期编号）；结果变量和协变量为连续。</li>"
+            ],
+            "<li>The first treated period must be one of the observed time values, and there must be at least two pre-treatment periods and two never-treated donor units.</li>": [
+                "<li>首次处理时期必须是观测到的时期值之一，并且至少要有两个处理前时期和两个从未处理的潜在控制个体。</li>"
+            ],
+            ": data and setup</h3><p>": [
+                "：数据与设置</h3><p>"
+            ],
+            "Classic synthetic control (Abadie, Diamond and Hainmueller, 2010) for one treated unit and a pool of untreated donors.": [
+                "针对一个处理个体和一组未处理潜在控制个体的经典合成控制法（Abadie, Diamond and Hainmueller, 2010）。"
+            ],
+            "Sample data": [
+                "示例数据"
+            ],
+            "<p>Leave <i>Predictors</i> empty to match on pre-treatment outcomes, or open the dataset <b>with covariates</b> and add lnincome, beer, age15to24 and retprice: their pre-treatment means (or median / last value, see <i>Predictor summary</i>) are then matched.</p>": [
+                "<p>让<i>预测变量</i>留空，则用处理前的结果变量做匹配；也可以打开<b>带协变量</b>的数据集，加入 lnincome、beer、age15to24 和 retprice，这样会匹配它们处理前的均值（或中位数、最后一个值，见<i>预测变量的汇总方式</i>）。</p>"
+            ],
+            "<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990; covariates such as trade and industry can be added (their missing years are skipped).</p>": [
+                "<p>第二个例子是 <b>West Germany reunification</b>：结果变量 gdp，个体 country，时期 year，处理个体 West Germany，首次处理时期 1990；也可以加入 trade、industry 等协变量（缺失的年份会被跳过）。</p>"
+            ],
+            "Options worth knowing": [
+                "值得了解的选项"
+            ],
+            "<ul><li><b>Exclude donors</b>: comma-separated units removed from the donor pool (for example states with similar policies).</li>": [
+                "<ul><li><b>排除的潜在控制个体</b>：从潜在控制组中剔除的个体（逗号分隔，例如有类似政策的州）。</li>"
+            ],
+            "<li><b>In-space placebo test</b> reruns the method on every donor to get permutation p-values; the robustness checks (leave-one-out, treatment timing, pre-period length, in-time placebo) need no extra data.</li></ul>": [
+                "<li><b>空间安慰剂检验</b>会对每个潜在控制个体重新运行该方法，得到排列 p 值；稳健性检验（留一法、处理时点、处理前时长、时间安慰剂）不需要额外数据。</li></ul>"
+            ],
+            "Abadie and L'Hour (2021): simplex weights with a penalty that favours donors close to the treated unit.": [
+                "Abadie and L'Hour (2021)：在单纯形权重的基础上加入惩罚，使与处理个体接近的潜在控制个体更受青睐。"
+            ],
+            "<p>With covariates, add lnincome, beer, age15to24 and retprice. Another example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990, covariates trade and industry.</p>": [
+                "<p>使用协变量时，加入 lnincome、beer、age15to24 和 retprice。另一个例子是 <b>West Germany reunification</b>：结果变量 gdp，个体 country，时期 year，处理个体 West Germany，首次处理时期 1990，协变量 trade 和 industry。</p>"
+            ],
+            "<li><b>Covariates</b> enter through their pre-treatment means (missing years are skipped), standardised and balanced with the outcomes; <i>Covariate weight</i> sets the weight of the whole block (0 = ignore, 1 = equal to the outcomes).</li>": [
+                "<li><b>协变量</b>以其处理前均值（缺失年份跳过）的形式进入，经标准化后与结果变量一起做平衡；<i>协变量权重</i>决定整个协变量块的权重（0 = 忽略，1 = 与结果变量相等）。</li>"
+            ],
+            "<ul><li><b>Penalty lambda</b>: 0 gives the plain synthetic control; larger values favour similar donors. Try a few values.</li><li><b>Permutation inference</b> reruns the method on each donor; the pre-fit filter drops donors that fit badly before the treatment.</li></ul>": [
+                "<ul><li><b>惩罚参数 lambda</b>：0 即普通的合成控制法，取值越大越偏向相似的潜在控制个体。请试几个值。</li><li><b>排列推断</b>会对每个潜在控制个体重新运行该方法；处理前拟合筛选会剔除处理前拟合很差的个体。</li></ul>"
+            ],
+            "Ferman and Pinto (2021): simplex weights fitted to outcomes after removing each unit's pre-treatment mean, so donors can match trends when levels differ.": [
+                "Ferman and Pinto (2021)：对减去各个体处理前均值后的结果变量拟合单纯形权重，这样水平不同时，潜在控制个体也能与趋势相匹配。"
+            ],
+            "<p>Optionally open the <b>with covariates</b> version and add lnincome, beer, age15to24 and retprice (pre-treatment means, see <i>Covariate weight</i>).</p>": [
+                "<p>如有需要，可打开<b>带协变量</b>的版本，加入 lnincome、beer、age15to24 和 retprice（处理前均值，见<i>协变量权重</i>）。</p>"
+            ],
+            "<ul><li>Use this version when the treated unit has a very different level from the donors but a similar trend.</li><li><b>Permutation inference</b> and the optional conformal inference are available.</li></ul>": [
+                "<ul><li>当处理个体的水平与潜在控制个体差别很大、但趋势相近时，使用这个版本。</li><li>可使用<b>排列推断</b>，也可选用共形推断。</li></ul>"
+            ],
+            "Ben-Michael, Feller and Rothstein (2021): synthetic control weights plus a ridge regression correction. This analysis follows the R package <i>augsynth</i>.": [
+                "Ben-Michael, Feller and Rothstein (2021)：合成控制权重加上岭回归修正。该分析遵循 R 包 <i>augsynth</i>。"
+            ],
+            "<p>For covariates open the <b>with covariates</b> dataset, or <b>West Germany reunification</b> (settings: gdp, country, year, West Germany, 1990; covariates infrate, trade, schooling, industry).</p>": [
+                "<p>使用协变量时，请打开<b>带协变量</b>的数据集，或 <b>West Germany reunification</b>（设置：gdp、country、year、West Germany、1990；协变量 infrate、trade、schooling、industry）。</p>"
+            ],
+            "<li><b>Covariates</b> are averaged over the pre-treatment periods (missing values omitted) and balanced together with the outcomes, or residualized if you tick that option.</li><li><b>Additional treated units</b> (comma-separated) are averaged with the main treated unit; they must be treated in the same period.</li>": [
+                "<li><b>协变量</b>在处理前时期上取平均（缺失值忽略），与结果变量一起做平衡；勾选相应选项时，则改为取残差。</li><li><b>其他处理个体</b>（逗号分隔）会与主处理个体取平均，它们必须在同一时期接受处理。</li>"
+            ],
+            "<ul><li><b>Ridge penalty</b>: leave blank for cross-validation.</li><li><b>Inference</b>: conformal (default), time jackknife+ or leave-one-unit-out jackknife.</li><li><b>Unit fixed effects</b> demeans each unit by its pre-treatment mean.</li></ul>": [
+                "<ul><li><b>岭惩罚</b>：留空则用交叉验证选择。</li><li><b>推断</b>：共形（默认）、时间刀切法+，或逐个剔除个体的刀切法。</li><li><b>个体固定效应</b>会减去每个个体处理前的均值。</li></ul>"
+            ],
+            "Doudchenko and Imbens (2016): unrestricted weights (may be negative, need not sum to one) with an intercept, fitted by elastic net.": [
+                "Doudchenko and Imbens (2016)：不受约束的权重（可以为负，不必和为 1）加截距，用弹性网拟合。"
+            ],
+            "<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990. This analysis uses the outcome only.</p>": [
+                "<p>第二个例子是 <b>West Germany reunification</b>：结果变量 gdp，个体 country，时期 year，处理个体 West Germany，首次处理时期 1990。该分析只使用结果变量。</p>"
+            ],
+            "<li>This analysis uses the outcome only; it has no covariate option.</li>": [
+                "<li>该分析只使用结果变量，没有协变量选项。</li>"
+            ],
+            "<ul><li><b>Choose alpha by cross-validation</b> (on by default) picks alpha and the penalty jointly, as in the paper; switch it off to fix <b>Mixing alpha</b> (0 = ridge, 1 = lasso). The selected alpha, penalty and intercept are reported.</li><li>With few pre-treatment periods the estimate can be unstable; compare with the simplex-weight methods.</li></ul>": [
+                "<ul><li><b>用交叉验证选择 alpha</b>（默认开启）会像论文那样同时选择 alpha 和惩罚参数；关闭后可固定<b>混合参数 alpha</b>（0 = 岭，1 = lasso）。选定的 alpha、惩罚参数和截距都会被报告。</li><li>处理前时期很少时估计可能不稳定，请与使用单纯形权重的方法比较。</li></ul>"
+            ],
+            "Kim, Lee and Gupta (2020): horseshoe-shrinkage regression of the treated outcome on the donors; the ATT comes with a 95% credible interval.": [
+                "Kim, Lee and Gupta (2020)：把处理个体的结果变量对潜在控制个体做马蹄收缩（horseshoe）回归；ATT 附有 95% 可信区间。"
+            ],
+            "<ul><li><b>Posterior draws</b>: more draws give smoother intervals but take longer.</li><li>The weights table shows posterior-mean coefficients; they need not be non-negative or sum to one.</li></ul>": [
+                "<ul><li><b>后验抽样次数</b>：抽样越多，区间越平滑，但耗时越长。</li><li>权重表显示后验均值系数，它们不必非负，也不必和为 1。</li></ul>"
+            ],
+            "Xu (2017): two-way fixed effects and latent factors estimated from the donor pool, with optional time-varying covariates.": [
+                "Xu (2017)：从潜在控制组估计双向固定效应和潜在因子，还可加入随时间变化的协变量。"
+            ],
+            "<p>Set <i>Number of factors (r)</i> to 1 or 2 and compare several values.</p>": [
+                "<p>把<i>因子个数（r）</i>设为 1 或 2，并比较几个取值。</p>"
+            ],
+            "<p>A second example is <b>West Germany reunification</b>: gdp, country, year, West Germany, 1990, with no covariates (its covariates have missing years, so they cannot be used here).</p>": [
+                "<p>第二个例子是 <b>West Germany reunification</b>：gdp、country、year、West Germany、1990，不使用协变量（它的协变量有缺失年份，这里无法使用）。</p>"
+            ],
+            "<li><b>Covariates</b> are time-varying regressors with one coefficient for all units. They must be observed in <b>every period for every unit</b> and must not be affected by the treatment. The sample datasets have no covariate that satisfies this (the gaps in income, beer and age, and the price response of retprice), so run the sample without covariates and use your own panel for covariates.</li>": [
+                "<li><b>协变量</b>是随时间变化、所有个体共用一个系数的回归变量。它们必须在<b>每个个体的每个时期</b>都被观测到，并且不受处理影响。示例数据集中没有满足这一条件的协变量（income、beer、age 有缺失，retprice 又会对价格作出反应），所以示例请不带协变量运行，需要协变量时请使用你自己的面板。</li>"
+            ],
+            "<ul><li>The number of factors cannot exceed the number of pre-treatment periods minus 2.</li><li>Conformal inference is available.</li></ul>": [
+                "<ul><li>因子个数不能超过处理前时期数减 2。</li><li>可使用共形推断。</li></ul>"
+            ],
+            "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021): the treated unit's post-treatment outcomes are imputed from a low-rank matrix plus unit and time effects.": [
+                "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021)：处理个体处理后的结果变量由低秩矩阵加个体和时间效应插补得到。"
+            ],
+            "<ul><li><b>Nuclear-norm penalty</b> is relative to the largest singular value; try several values.</li><li>No donor weights are reported because the estimator is not a weighted average of donors.</li></ul>": [
+                "<ul><li><b>核范数惩罚</b>是相对于最大奇异值的相对值，请试几个取值。</li><li>该估计量不是潜在控制个体的加权平均，所以不报告权重。</li></ul>"
+            ],
+            "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021). This analysis is a port of the R package <i>synthdid</i> and reproduces it.": [
+                "Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021)。该分析移植自 R 包 <i>synthdid</i>，并复现了它的结果。"
+            ],
+            "<p>Another example is <b>West Germany reunification</b>: gdp, country, year, West Germany, 1990.</p>": [
+                "<p>另一个例子是 <b>West Germany reunification</b>：gdp、country、year、West Germany、1990。</p>"
+            ],
+            "<li><b>Additional treated units</b>: units treated in the same first period, comma-separated. With one treated unit only the placebo standard error is available; the bootstrap and jackknife need several treated units.</li><li><b>Covariates</b> must be observed in every period for every unit and must not respond to the treatment. The sample datasets have none that qualify, so run them without covariates.</li>": [
+                "<li><b>其他处理个体</b>：在同一首次处理时期接受处理的个体（逗号分隔）。只有一个处理个体时，只能使用安慰剂标准误；自助法和刀切法需要多个处理个体。</li><li><b>协变量</b>必须在每个个体的每个时期都被观测到，并且不对处理作出反应。示例数据集中没有符合条件的协变量，所以请不带协变量运行。</li>"
+            ],
+            "<ul><li><b>Estimator</b>: SDID, synthetic control or difference-in-differences within the same framework, for comparison.</li><li>Unit weights (omega) and time weights (lambda) are reported, with the effect curve for the post-treatment periods.</li><li>Standard errors can be slow (placebo with 200 replications takes about half a minute on the sample, much longer with covariates): try 20 replications first.</li></ul>": [
+                "<ul><li><b>估计量</b>：在同一框架内选择 SDID、合成控制法或双重差分，便于比较。</li><li>报告个体权重（omega）和时间权重（lambda），以及处理后时期的效应曲线。</li><li>标准误可能很慢（示例数据上 200 次安慰剂重复约需半分钟，带协变量时要长得多）：请先试 20 次重复。</li></ul>"
+            ],
+            "Staggered Augmented Synthetic Control": [
+                "交叠处理的增广合成控制法（Augmented SC）"
+            ],
+            "Ben-Michael, Feller and Rothstein (2022): several units adopt the treatment at different times. This analysis follows the <i>multisynth</i> function of the R package <i>augsynth</i>.": [
+                "Ben-Michael, Feller and Rothstein (2022)：多个个体在不同时点采纳处理。该分析遵循 R 包 <i>augsynth</i> 的 <i>multisynth</i> 函数。"
+            ],
+            "first_treat (blank for never-treated counties)": [
+                "first_treat（从未处理的县留空）"
+            ],
+            "leave empty (or use <i>treated</i> instead of first_treat)": [
+                "留空（或用 <i>treated</i> 代替 first_treat）"
+            ],
+            "<b>off</b> (2004 counties have a single pre-treatment year)": [
+                "<b>关闭</b>（2004 年采纳的县只有一个处理前年份）"
+            ],
+            "<b>on</b> (otherwise 191 treated counties each get their own weights)": [
+                "<b>开启</b>（否则 191 个处理县各自会得到一组权重）"
+            ],
+            "wild bootstrap": [
+                "野自助法（wild bootstrap）"
+            ],
+            "Data layout": [
+                "数据布局"
+            ],
+            "<p>Long format with one row per unit and period, as above, plus <b>either</b> a variable with each unit's first treated period (blank for never-treated units) <b>or</b> a 0/1 treatment indicator that switches from 0 to 1 at adoption and stays 1.</p><ul>": [
+                "<p>与上面一样，是每个个体每个时期一行的长格式，此外还需要<b>一个记录各个体首次处理时期的变量</b>（从未处理的个体留空），<b>或者</b>一个在采纳时由 0 变为 1 并保持为 1 的 0/1 处理指示变量。</p><ul>"
+            ],
+            "<li>The panel must be balanced, with at least two never-treated donor units.</li>": [
+                "<li>面板必须是平衡的，且至少有两个从未处理的潜在控制个体。</li>"
+            ],
+            "<li>Adoption times must be observed periods, and no unit may be treated in the first period.</li>": [
+                "<li>采纳时点必须是观测到的时期，且不能有个体在第一个时期就已被处理。</li>"
+            ],
+            "<li>Periods after the last adoption are dropped from the pre-treatment window; units adopting in that last period count as treated in the final period.</li>": [
+                "<li>最后一次采纳之后的时期会从处理前窗口中剔除；在最后那个时期采纳的个体，视为在最后一期被处理。</li>"
+            ],
+            "<li>Covariates are averaged over the periods before the earliest adoption.</li></ul>": [
+                "<li>协变量在最早采纳时点之前的时期上取平均。</li></ul>"
+            ],
+            "<ul><li><b>Pooling parameter nu</b>: blank chooses it automatically; 0 fits each unit separately and 1 only balances the pooled average.</li><li>With many treated units, prefer the wild bootstrap; the jackknife refits the model once per unit.</li></ul>": [
+                "<ul><li><b>合并参数 nu</b>：留空则自动选择；0 表示每个个体单独拟合，1 表示只平衡合并后的平均值。</li><li>处理个体很多时，请使用野自助法；刀切法每个个体都要重新拟合一次模型。</li></ul>"
+            ],
+            "Runs several of the module's estimators on the same panel and shows their estimates, fit and counterfactual paths side by side. It uses pre-treatment outcomes only.": [
+                "在同一个面板上运行本模块的多个估计量，并把它们的估计值、拟合和反事实路径并排展示。只使用处理前的结果变量。"
+            ],
+            "<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990.</p>": [
+                "<p>第二个例子是 <b>West Germany reunification</b>：结果变量 gdp，个体 country，时期 year，处理个体 West Germany，首次处理时期 1990。</p>"
+            ],
+            "<p>Under <i>Methods to compare</i> tick the estimators to include. Synthetic Control, Demeaned, Augmented and SDID are ticked by default.</p>": [
+                "<p>在<i>要比较的方法</i>下，勾选要纳入的估计量。合成控制法、去均值、增广和 SDID 默认被勾选。</p>"
+            ],
+            "<li>This analysis has no covariate option: every method uses the pre-treatment outcomes only. For covariates use the analysis of the method itself.</li>": [
+                "<li>该分析没有协变量选项：每种方法都只使用处理前的结果变量。需要协变量时，请使用各方法自己的分析。</li>"
+            ],
+            "<ul><li><b>Method settings</b> hold the one setting per method that matters most (penalty, number of factors, and so on); everything else follows the defaults of the method's own analysis.</li>": [
+                "<ul><li><b>方法设置</b>包含每种方法最重要的一项设置（惩罚参数、因子个数等），其余全都沿用该方法自己分析的默认值。</li>"
+            ],
+            "<li><b>Add each method's own uncertainty measure</b> adds a permutation p-value, a conformal interval, a placebo standard error or a credible interval, depending on the method. This can take several minutes.</li>": [
+                "<li><b>加入各方法自身的不确定性度量</b>会按方法的不同，加入排列 p 值、共形区间、安慰剂标准误或可信区间。这可能需要几分钟。</li>"
+            ],
+            "<li>The estimates equal those of the stand-alone analyses run with their defaults.</li></ul>": [
+                "<li>这些估计值与各独立分析在默认设置下的结果相同。</li></ul>"
+            ],
+            "<h1>Synthetic Control</h1>": [
+                "<h1>合成控制法</h1>"
+            ],
+            "<p>Estimates the effect of a treatment on one unit (for example, a state that passed a policy) by comparing its outcome path with a weighted combination of untreated donor units. The method follows Abadie, Diamond and Hainmueller (2010). The references are listed under <em>References</em> in the results.</p>": [
+                "<p>通过把一个个体（例如通过了某项政策的州）的结果变量路径，与若干未处理潜在控制个体的加权组合进行比较，来估计处理的效应。该方法遵循 Abadie, Diamond and Hainmueller (2010)。参考文献列在结果里的<em>参考文献</em>下。</p>"
+            ],
+            "<p>The data must be a <strong>balanced panel in long format</strong>: one row per unit and period. Every unit needs an outcome value in every period.</p>": [
+                "<p>数据必须是<strong>长格式的平衡面板</strong>：每个个体在每个时期各占一行，每个个体在每个时期都要有结果变量的取值。</p>"
+            ],
+            "<li><strong>Outcome</strong>: numeric variable to analyse (for example, cigarette sales per capita).</li>": [
+                "<li><strong>结果变量</strong>：要分析的数值变量（例如人均卷烟销量）。</li>"
+            ],
+            "<li><strong>Time</strong>: period variable. Use numeric years (1970, 1971, ...) or consecutive period indices.</li>": [
+                "<li><strong>时期</strong>：表示时期的变量，用数值型的年份（1970, 1971, ...）或连续的时期编号。</li>"
+            ],
+            "<li><strong>First treated period</strong>: the first period in which the treatment is in effect. Periods before this value are pre-treatment; periods from this value onward are post-treatment.</li>": [
+                "<li><strong>首次处理时期</strong>：处理开始生效的第一个时期。早于该值的时期为处理前，从该值起的时期为处理后。</li>"
+            ],
+            "<h2>Predictors</h2>": [
+                "<h2>预测变量</h2>"
+            ],
+            "<p>Optional. Each selected variable is summarised over the pre-treatment periods, separately for each unit (mean, median or last pre-treatment value; see <em>Predictor summary</em>). If no predictors are selected, the pre-treatment outcomes themselves are used as predictors. This is the outcome-only specification.</p>": [
+                "<p>可选。所选的每个变量，会按个体在处理前时期上做汇总（均值、中位数或处理前最后一个值，见<em>预测变量的汇总方式</em>）。如果不选预测变量，则直接用处理前的结果变量作为预测变量，这就是只用结果变量的设定。</p>"
+            ],
+            "<h2>Estimation</h2>": [
+                "<h2>估计</h2>"
+            ],
+            "<p>Donor weights are non-negative and sum to one. For given predictor weights, they minimise the weighted discrepancy between the treated unit and the donor combination. The predictor weights are chosen to minimise the pre-treatment mean squared prediction error (MSPE) of the outcome. The optimisation over predictor weights is not globally convex, so it is restarted from several random starting points. Increase <em>Random starts</em> if results change across seeds.</p>": [
+                "<p>潜在控制个体的权重非负且和为 1。在给定预测变量权重的情况下，它们使处理个体与潜在控制个体组合之间的加权差距最小。预测变量的权重则选择为使结果变量处理前的均方预测误差（MSPE）最小。对预测变量权重的优化并非全局凸问题，所以会从多个随机初始值重新开始。如果换随机种子后结果会变，请增大<em>随机初始值个数</em>。</p>"
+            ],
+            "<li><strong>Donor exclusion</strong>: drop units from the donor pool, for example states with confounding policies. The treated unit cannot be excluded.</li>": [
+                "<li><strong>排除潜在控制个体</strong>：从潜在控制组中剔除个体（例如有混杂政策的州）。处理个体不能被排除。</li>"
+            ],
+            "<li><strong>Random seed</strong>: makes the random starting points reproducible.</li>": [
+                "<li><strong>随机种子</strong>：使随机初始值可以复现。</li>"
+            ],
+            "<h2>Results</h2>": [
+                "<h2>结果</h2>"
+            ],
+            "<li><strong>Summary</strong>: pre- and post-treatment RMSPE, their ratio, and the average post-treatment gap (ATT).</li>": [
+                "<li><strong>汇总</strong>：处理前后的 RMSPE、它们的比值，以及处理后平均差距（ATT）。</li>"
+            ],
+            "<li><strong>Donor weights</strong>: weight on each donor, sorted from largest to smallest.</li>": [
+                "<li><strong>潜在控制个体权重</strong>：各潜在控制个体的权重，按从大到小排列。</li>"
+            ],
+            "<li><strong>Balance</strong>: treated unit and synthetic control values for each predictor (or pre-treatment outcome).</li>": [
+                "<li><strong>平衡</strong>：处理个体与合成控制在各预测变量（或处理前结果变量）上的取值。</li>"
+            ],
+            "<li><strong>Paths plot</strong>: treated and synthetic outcome over time.</li>": [
+                "<li><strong>路径图</strong>：处理个体与合成控制的结果变量随时间的变化。</li>"
+            ],
+            "<li><strong>Gap plot</strong>: treated minus synthetic outcome over time. When the in-space placebo test is selected, grey lines show the placebo gaps that pass the pre-fit filter.</li>": [
+                "<li><strong>差距图</strong>：处理个体减去合成控制的结果变量随时间的变化。选择空间安慰剂检验时，灰线表示通过拟合筛选的安慰剂差距。</li>"
+            ],
+            "<li><strong>Weights plot</strong>: donor weights as a bar chart.</li>": [
+                "<li><strong>权重图</strong>：潜在控制个体权重的条形图。</li>"
+            ],
+            "<h2>In-space placebo test</h2>": [
+                "<h2>空间安慰剂检验</h2>"
+            ],
+            "<p>Each donor unit is treated as if it were the treated unit, and the synthetic control is re-estimated. The treated unit's effect is compared with this placebo distribution.</p>": [
+                "<p>把每个潜在控制个体当作处理个体，重新估计合成控制，再把处理个体的效应与这个安慰剂分布比较。</p>"
+            ],
+            "<li><strong>Permutation p-value statistic</strong>:<ul>": [
+                "<li><strong>排列 p 值所用的统计量</strong>：<ul>"
+            ],
+            "<li><em>RMSPE ratio (one-sided)</em>: ranks the post/pre RMSPE ratio. Appropriate when the hypothesis is a directional effect.</li>": [
+                "<li><em>RMSPE 比值（单侧）</em>：对处理后/处理前 RMSPE 比值排序。适用于假设了效应方向的情形。</li>"
+            ],
+            "<li><em>Absolute average gap (two-sided)</em>: ranks |ATT|. Appropriate when the direction of the effect is not specified in advance.</li>": [
+                "<li><em>平均差距的绝对值（双侧）</em>：对 |ATT| 排序。适用于事先没有设定效应方向的情形。</li>"
+            ],
+            "<li><strong>Pre-fit filter</strong>: placebo units whose pre-treatment RMSPE exceeds this multiple of the treated unit's pre-treatment RMSPE are excluded from the filtered p-value and from the gap plot. The default is 2. A poor pre-treatment fit makes the post/pre ratio uninformative.</li>": [
+                "<li><strong>处理前拟合筛选</strong>：处理前 RMSPE 超过处理个体处理前 RMSPE 这一倍数的安慰剂个体，会被排除在筛选后的 p 值和差距图之外。默认值为 2。处理前拟合很差时，处理后/处理前的比值就没有信息量。</li></ul>"
+            ],
+            "<p>The summary table reports the p-value both with all placebos and with the filter applied.</p>": [
+                "<p>汇总表同时报告使用全部安慰剂的 p 值和应用筛选后的 p 值。</p>"
+            ],
+            "<h2>Robustness checks</h2>": [
+                "<h2>稳健性检验</h2>"
+            ],
+            "<p>Each check can produce a table, a figure, or both.</p>": [
+                "<p>每项检验都可以输出表、图，或两者都输出。</p>"
+            ],
+            "<li><strong>Leave-one-out</strong>: re-estimates the model dropping each donor in turn. Optionally restrict to a comma-separated subset of donors. Large changes in the ATT indicate that a single donor drives the result.</li>": [
+                "<li><strong>留一法</strong>：逐个剔除潜在控制个体并重新估计模型，也可以只针对用逗号分隔的部分个体。如果 ATT 变化很大，说明结果是由某一个个体决定的。</li>"
+            ],
+            "<li><strong>Treatment timing</strong>: re-estimates the model with the treatment date shifted by the offsets given (for example, -2, -1, 1, 2 years). Results should change little if the date is correctly chosen.</li>": [
+                "<li><strong>处理时点</strong>：把处理日期按给定的偏移量（例如 −2、−1、1、2 年）平移后重新估计模型。如果日期选得正确，结果应当变化不大。</li>"
+            ],
+            "<li><strong>Pre-period length</strong>: drops the given number of years from the end of the pre-treatment period. Shows sensitivity to the length of the pre-treatment window.</li>": [
+                "<li><strong>处理前时长</strong>：从处理前时期的末尾去掉给定的年数，用来显示结果对处理前时间窗口长度的敏感性。</li>"
+            ],
+            "<li><strong>In-time placebo</strong>: pretends the treatment occurred earlier, at the offsets given (for example, -6, -4, -2 years before treatment), using only pre-treatment data. A credible design should show effects that are small relative to the main ATT. Large placebo effects suggest that the pre-treatment fit does not capture the outcome dynamics well.</li>": [
+                "<li><strong>时间安慰剂</strong>：只使用处理前的数据，假装处理发生得更早（例如处理前 6、4、2 年）。一个可信的设计应当显示相对于主 ATT 很小的效应；安慰剂效应很大，则说明处理前拟合没有很好地刻画结果变量的动态。</li></ul>"
+            ],
+            "<h2>Notes and limitations</h2>": [
+                "<h2>说明与局限</h2>"
+            ],
+            "<li>The estimator uses only the donor pool. Unmatched donors receive zero weight.</li>": [
+                "<li>该估计量只使用潜在控制组。没有被匹配上的潜在控制个体权重为零。</li>"
+            ],
+            "<li>With few predictors relative to the number of donors, donor weights are generally not unique. Several weight vectors can match the treated unit equally well, and the solution then depends on the optimiser. Check the number of non-zero weights and the pre-treatment RMSPE before relying on the estimate, and prefer more informative predictors or the outcome-only specification.</li>": [
+                "<li>当预测变量相对于潜在控制个体数偏少时，权重通常不唯一：好几组权重向量可以同样好地匹配处理个体，此时解取决于优化算法。在依赖估计值之前，请检查非零权重的个数和处理前 RMSPE，并优先选用信息量更大的预测变量，或只用结果变量的设定。</li>"
+            ],
+            "<li>Predictor-weight optimisation can take a minute or more with many random starts and many donors.</li>": [
+                "<li>随机初始值和潜在控制个体都很多时，预测变量权重的优化可能需要一分钟甚至更久。</li>"
+            ],
+            "<li>Permutation p-values have a minimum attainable value of 1 divided by the number of placebo units plus one. With few donors, the test has low power.</li>": [
+                "<li>排列 p 值能取到的最小值是 1 除以（安慰剂个体数加 1）。潜在控制个体很少时，检验力较低。</li>"
+            ],
+            "<li>Results depend on the pre-treatment fit. Check the paths plot and the pre-treatment RMSPE before interpreting the post-treatment gap.</li>": [
+                "<li>结果取决于处理前的拟合。解释处理后差距之前，请先检查路径图和处理前 RMSPE。</li>"
+            ],
+            "Ten synthetic control estimators for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference.": [
+                "用于比较案例研究和面板数据的十种合成控制估计量：经典、惩罚、去均值、增广、弹性网、贝叶斯、交互固定效应、矩阵完成法、合成双重差分法，以及交叠处理的增广合成控制法；推断方法包括安慰剂、共形、刀切法和自助法。"
+            ],
+            "<p><i>Open the sample data from File &gt; Open &gt; Data Library &gt; Synthetic Control Family; the library lists each data set by the bold name below.</i></p>": [
+                "<p><i>示例数据请从 文件 &gt; 打开 &gt; 数据库 &gt; Synthetic Control Family 中打开；库中各数据集以下面的粗体名称列出。</i></p>"
+            ],
+            "Field": [
+                "字段"
+            ],
+            "Set to": [
+                "设置为"
+            ],
+            "Dataset": [
+                "数据集"
+            ],
+            "Unknown unit(s) in 'Exclude donors': %s": [
+                "“排除的潜在控制个体”中有未知的个体：%s"
+            ],
+            "Covariate '%s' has no pre-treatment values for unit '%s'.": [
+                "协变量“%s”在个体“%s”上没有处理前的取值。"
+            ],
+            "Interactive fixed effects needs covariates observed in every period for every unit. Missing values in: %s.": [
+                "交互固定效应要求协变量在每个个体的每个时期都被观测到。存在缺失值的变量：%s。"
+            ],
+            "The following covariates have no variation across units: %s": [
+                "下列协变量在个体之间没有变化：%s"
+            ],
+            "Predictor '%s' has no usable values in the pre-treatment periods for: %s.": [
+                "预测变量“%s”在处理前时期里，下列个体没有可用的取值：%s。"
+            ],
+            "Treatment timing offset %s moves the treatment to %s, which leaves %d earlier and %d later periods. Each scenario needs at least two earlier and one later period.": [
+                "处理时点的偏移量 %s 会把处理移到 %s，之前剩下 %d 个时期，之后剩下 %d 个时期。每个情景至少需要两个之前的时期和一个之后的时期。"
+            ],
+            "Pre-period drop %s leaves fewer than two pre-treatment periods (there are %d).": [
+                "处理前时期的剔除量 %s 会使处理前时期少于两个（目前有 %d 个）。"
+            ],
+            "In-time placebo offset %s leaves no periods between the placebo date and treatment; use negative offsets such as -6,-4,-2.": [
+                "时间安慰剂的偏移量 %s 使虚假日期与处理之间没有任何时期。请使用 -6,-4,-2 这样的负值。"
+            ],
+            "In-time placebo offset %s leaves fewer than two pre-treatment periods.": [
+                "时间安慰剂的偏移量 %s 会使处理前时期少于两个。"
+            ],
+            "'%s' must be a comma-separated list of numbers, e.g. -2,-1,1,2": [
+                "“%s”必须是用逗号分隔的数字列表，例如 -2,-1,1,2。"
+            ],
+            "Unknown unit(s) in the exclusion list: %s": [
+                "排除列表中有未知的个体：%s"
+            ],
+            "Unknown treated unit(s): %s": [
+                "未知的处理个体：%s"
+            ],
+            "Covariates must be observed in every period for every unit. Missing values in: %s.": [
+                "协变量必须在每个个体的每个时期都被观测到。存在缺失值的变量：%s。"
+            ],
+            "These units are treated in the first period and have no pre-treatment data: %s. If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption.": [
+                "下列个体在第一个时期就已被处理，没有处理前的数据：%s。如果处理指示变量在最初几个时期就已经是 1，请改用在采纳时由 0 变为 1 的指示变量。"
+            ],
+            "%s must be a number >= %s, or blank.": [
+                "%s必须是不小于 %s 的数字，或者留空。"
+            ],
+            "%s must be a number, or blank.": [
+                "%s必须是数字，或者留空。"
+            ],
+            "The pooling parameter nu": [
+                "合并参数 nu"
+            ],
+            "The number of post-treatment periods": [
+                "处理后时期数"
+            ],
+            "Unknown unit(s) in the leave-one-out subset: %s": [
+                "留一法的对象中有未知的个体：%s"
+            ],
+            "No method could be estimated. %s": [
+                "没有任何方法能够完成估计。%s"
+            ],
+            "The time variable must be numeric (for example a year).": [
+                "时期变量必须是数值型的（例如年份）。"
+            ],
+            "The treated unit was not found in the data.": [
+                "数据中找不到处理个体。"
+            ],
+            "Each unit must have one row per period (duplicate unit-time rows found).": [
+                "每个个体在每个时期只能有一行（发现了重复的“个体-时期”行）。"
+            ],
+            "The first treated period must be one of the observed time periods.": [
+                "首次处理时期必须是观测到的时期之一。"
+            ],
+            "The panel is unbalanced: every unit needs a value in every period.": [
+                "面板不平衡：每个个体在每个时期都必须有取值。"
+            ],
+            "At least two pre-treatment periods are required.": [
+                "至少需要两个处理前时期。"
+            ],
+            "No post-treatment periods: check the first treated period.": [
+                "没有处理后时期，请检查首次处理时期。"
+            ],
+            "At least two donor units are required.": [
+                "至少需要两个潜在控制个体。"
+            ],
+            "The number of factors must be at least 1 and at most (pre-treatment periods - 2).": [
+                "因子个数必须至少为 1，至多为（处理前时期数 − 2）。"
+            ],
+            "The covariates are collinear after removing unit and time effects.": [
+                "去除个体和时间效应之后，协变量之间存在共线性。"
+            ],
+            "The mixing parameter alpha must lie in [0, 1].": [
+                "混合参数 alpha 必须在 [0, 1] 之内。"
+            ],
+            "At least three donor units are required for the elastic-net cross-validation.": [
+                "弹性网的交叉验证至少需要三个潜在控制个体。"
+            ],
+            "Too few periods for the elastic-net cross-validation.": [
+                "时期太少，无法进行弹性网的交叉验证。"
+            ],
+            "Package 'quadprog' is required.": [
+                "需要安装 R 包 quadprog。"
+            ],
+            "Treated unit not found in data.": [
+                "数据中找不到处理个体。"
+            ],
+            "Pre-period drops must be non-negative whole numbers of periods.": [
+                "处理前时期的剔除量必须是非负整数。"
+            ],
+            "The unit variable has missing values. Remove or fill in rows with a blank unit.": [
+                "个体变量存在缺失值。请删除个体为空的行，或补上取值。"
+            ],
+            "The time variable has missing values. Remove or fill in rows with a blank time.": [
+                "时期变量存在缺失值。请删除时期为空的行，或补上取值。"
+            ],
+            "The time variable must be numeric (e.g. years such as 1970, 1971, ...).": [
+                "时期变量必须是数值型的（例如 1970、1971 这样的年份）。"
+            ],
+            "The treated unit cannot appear in the donor exclusion list.": [
+                "处理个体不能出现在排除的潜在控制个体列表中。"
+            ],
+            "Need at least two donor units after exclusions.": [
+                "排除之后，至少还需要两个潜在控制个体。"
+            ],
+            "The treated unit was not found in the unit variable.": [
+                "个体变量中找不到处理个体。"
+            ],
+            "Each unit must have exactly one row per time period (duplicate unit-time rows found).": [
+                "每个个体在每个时期必须恰好有一行（发现了重复的“个体-时期”行）。"
+            ],
+            "Missing outcome values: the panel must be balanced, with an outcome for every unit in every period.": [
+                "结果变量存在缺失值：面板必须是平衡的，每个个体在每个时期都要有结果变量的取值。"
+            ],
+            "Need at least two pre-treatment and one post-treatment period.": [
+                "至少需要两个处理前时期和一个处理后时期。"
+            ],
+            "A treated unit cannot also be excluded from the donor pool.": [
+                "处理个体不能同时被排除出潜在控制组。"
+            ],
+            "The ridge penalty must be a non-negative number, or blank for cross-validation.": [
+                "岭惩罚必须是非负数；留空则使用交叉验证。"
+            ],
+            "Without ridge augmentation the synthetic control weights are required.": [
+                "不使用岭增广时，必须使用合成控制权重。"
+            ],
+            "At least two control units are required.": [
+                "至少需要两个控制个体。"
+            ],
+            "No treated units were found (adoption time inside the sample).": [
+                "找不到处理个体（样本内没有采纳时点）。"
+            ],
+            "Every adoption time must be one of the observed time periods.": [
+                "每个采纳时点都必须是观测到的时期之一。"
+            ],
+            "The pooling parameter nu must lie between 0 and 1.": [
+                "合并参数 nu 必须在 0 到 1 之间。"
+            ],
+            "The treated unit cannot be in the leave-one-out subset.": [
+                "处理个体不能出现在留一法的对象中。"
+            ],
+            "Some units are missing all covariate data in the pre-treatment periods.": [
+                "有些个体在处理前时期没有任何协变量数据。"
+            ],
+            "Some treated units have no possible donor units!": [
+                "有些处理个体没有任何可用的潜在控制个体。"
+            ],
+            "Auxiliary covariates, averaged over the periods before the earliest adoption (missing values omitted), balanced together with the pre-treatment outcomes.": [
+                "在最早采纳时点之前的时期上取平均的辅助协变量（缺失值忽略），与处理前的结果变量一起做平衡。"
+            ],
+            "Auxiliary covariates, averaged over the pre-treatment periods (missing values omitted), as in the augsynth package.": [
+                "在处理前时期上取平均的辅助协变量（缺失值忽略），处理方式与 augsynth 包相同。"
+            ],
+            "Cigarette sales per capita, 39 US states, 1970-2000": [
+                "人均卷烟销量，美国 39 个州，1970–2000 年。"
+            ],
+            "Covariates averaged over the pre-treatment period. If empty, pre-treatment outcomes are used as predictors.": [
+                "在处理前时期上取平均的协变量。留空时，用处理前的结果变量作为预测变量。"
+            ],
+            "Covariates matched through their pre-treatment means, together with the pre-treatment outcomes.": [
+                "通过其处理前均值，与处理前的结果变量一起做匹配的协变量。"
+            ],
+            "Further units treated in the same first period; their outcomes are averaged with the treated unit.": [
+                "在同一首次处理时期接受处理的其他个体，它们的结果变量会与处理个体取平均。"
+            ],
+            "Further units treated in the same first period. The estimator needs simultaneous adoption.": [
+                "在同一首次处理时期接受处理的其他个体。该估计量要求所有个体同时采纳处理。"
+            ],
+            "GDP per capita for 17 OECD countries, 1960-2003, with inflation, trade, schooling and industry share (data from the scpi package; Abadie, Diamond and Hainmueller, 2015). Treated country West Germany, first treated period 1990.": [
+                "17 个 OECD 国家的人均 GDP，1960–2003 年，含通货膨胀率、贸易、受教育程度和工业占比（数据来自 scpi 包；Abadie, Diamond and Hainmueller, 2015）。处理国为西德，首次处理时期为 1990 年。"
+            ],
+            "Identifier of the cross-sectional unit (e.g. state or country)": [
+                "识别截面个体的变量（例如州或国家）"
+            ],
+            "Log teen employment in 500 US counties, 2003-2007, with minimum wage increases first applied in 2004, 2006 or 2007 and 309 never-treated counties (mpdta from the did package; Callaway and Sant'Anna, 2021). Use first_treat as the first treated period and time cohorts.": [
+                "美国 500 个县的青少年就业对数，2003–2007 年；最低工资的上调最早在 2004、2006 或 2007 年实施，另有 309 个从未处理的县（来自 did 包的 mpdta；Callaway and Sant'Anna, 2021）。请把 first_treat 用作首次处理时期，并按时间队列汇总。"
+            ],
+            "Placebos whose pre-treatment RMSPE exceeds this multiple of the treated unit's are excluded from the filtered p-value and the gap plot.": [
+                "处理前 RMSPE 超过处理个体这一倍数的安慰剂，会被排除在筛选后的 p 值和差距图之外。"
+            ],
+            "Same panel plus lnincome, beer, age15to24 and retprice, usable as predictors": [
+                "同一面板，另外加上 lnincome、beer、age15to24 和 retprice，可用作预测变量。"
+            ],
+            "Time period (numeric year or period index)": [
+                "表示时期的变量（数值型的年份或时期编号）"
+            ],
+            "Time-varying covariates entering as regressors with common coefficients (must be observed in every period).": [
+                "以共同系数的回归变量形式进入模型、随时间变化的协变量（必须在每个时期都被观测到）。"
+            ],
+            "Time-varying covariates partialled out of the outcome with common coefficients, estimated jointly with the unit and time weights (must be observed in every period and unaffected by the treatment).": [
+                "以共同系数从结果变量中扣除的、随时间变化的协变量，与个体权重和时间权重一起估计（必须在每个时期都被观测到，且不受处理影响）。"
+            ],
+            "Units to remove from the donor pool in all analyses, e.g. states with confounding policies.": [
+                "在所有分析中从潜在控制组里剔除的个体（例如存在混杂政策的州）。"
+            ],
+            "Weight of the whole covariate block relative to the pre-treatment outcome block. 1 gives both blocks equal total weight.": [
+                "整个协变量块相对于处理前结果变量块的权重。1 表示两个块的总权重相等。"
+            ],
+            "Weight on the pooled balance relative to separate balance. 0 fits each treated unit separately, 1 only balances the average.": [
+                "合并后平衡相对于各自平衡的权重。0 表示每个处理个体单独拟合，1 表示只平衡平均值。"
+            ]
+        }
+    }
+}
