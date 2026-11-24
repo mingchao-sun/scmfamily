@@ -16,6 +16,28 @@ stagascm_draw_event <- function(st) {
     TRUE
 }
 
+stagascm_init <- function(self) {
+    scm_tr_set(self)
+    opts <- self$options
+    tbl <- self$results$summary
+    add <- function(key, label) tbl$addRow(rowKey = key, values = list(metric = label))
+    inf <- fam_opt(opts, "infType", "bootstrap")
+    alpha <- fam_opt(opts, "alpha", 0.05)
+    levl <- sprintf("%g%%", 100 * (1 - alpha))
+    add("att", xl("Average post-treatment effect (ATT)"))
+    if (inf != "none") {
+        add("se", sprintf(xl("Standard error (%s)"), inf))
+        add("lo", sprintf(xl("%s interval, lower"), levl))
+        add("hi", sprintf(xl("%s interval, upper"), levl))
+    }
+    add("nu", xl("Pooling parameter nu"))
+    add("gl2", xl("Pooled pre-treatment imbalance (global L2)"))
+    add("sgl2", xl("Global L2, scaled by uniform weights"))
+    add("il2", xl("Individual imbalance (L2)"))
+    add("sil2", xl("Individual L2, scaled by uniform weights"))
+    invisible(NULL)
+}
+
 stagascm_run <- function(self, ck = NULL) {
     scm_tr_set(self)
     opts <- self$options
@@ -78,17 +100,9 @@ stagascm_run <- function(self, ck = NULL) {
         reject(sprintf(xl("These units are treated in the first period and have no pre-treatment data: %s. If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption."), paste(early, collapse = ", ")))
 
     # ---- options -----------------------------------------------------------------------
-    num_or_null <- function(s, what, lo = -Inf) {
-        s <- trimws(s)
-        if (!nzchar(s)) return(NULL)
-        v <- suppressWarnings(as.numeric(s))
-        if (is.na(v) || v < lo) reject(if (is.finite(lo)) sprintf(xl("%s must be a number >= %s, or blank."), xl(what), lo) else sprintf(xl("%s must be a number, or blank."), xl(what)))
-        v
-    }
-    nu <- num_or_null(opts$nuText, "The pooling parameter nu", 0)
-    if (!is.null(nu) && nu > 1) reject(xl("The pooling parameter nu must lie between 0 and 1."))
-    n_leads <- num_or_null(opts$nLeads, "The number of post-treatment periods", 1)
-    n_lags <- num_or_null(opts$nLags, "The number of pre-treatment periods", 1)
+    nu <- if (isTRUE(opts$nuAuto)) NULL else opts$nu
+    n_leads <- if (isTRUE(opts$nLeadsAll)) NULL else opts$nLeads
+    n_lags <- if (isTRUE(opts$nLagsAll)) NULL else opts$nLags
     fixedeff <- isTRUE(opts$fixedeff)
     tcoh <- isTRUE(opts$timeCohort)
 
@@ -126,30 +140,36 @@ stagascm_run <- function(self, ck = NULL) {
         if (fixedeff) "time effects (from never-treated units) and unit pre-treatment means"
         else "time effects (from never-treated units)", ". Effects are estimated up to ",
         fit$n_leads, " periods after adoption, balancing up to ", fit$n_lags, " pre-treatment periods. ",
-        "Never-treated units: ", sum(!is.finite(fit$data$trt)), "; treated units: ", sum(is.finite(fit$data$trt)), ".</p>",
+        "</p>",
         if (length(covars) > 0) paste0("<p>Covariates (", paste(covars, collapse = ", "),
             "): means over the periods before the earliest adoption, balanced together with the outcomes.</p>") else "",
         if (inf == "bootstrap") paste0("<p>Inference: wild bootstrap (", opts$nBoot, " replications); ", levl, " intervals use bootstrap percentiles.</p>")
         else if (inf == "jackknife") paste0("<p>Inference: jackknife (leave one unit out); ", levl, " intervals use the normal approximation.</p>")
         else "",
-        if (nzchar(inf_err)) paste0("<p>Inference failed: ", inf_err, if (inf == "jackknife") " Try the wild bootstrap instead." else "", "</p>") else "",
-        "<p>Reference: Ben-Michael, Feller and Rothstein (2022), Journal of the Royal Statistical Society Series B 84(2), 351-381. ",
-        "Estimation follows the R package augsynth (multisynth).</p>"))
+        "<p>Estimation follows the R package augsynth (multisynth).</p>"))
+    if (nzchar(inf_err))
+        fam_warn(self, ".infFailed", paste0(xl("Inference could not be computed: "), inf_err,
+                                            if (inf == "jackknife") xl(" Try the wild bootstrap instead.") else ""))
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = xl("Average post-treatment effect (ATT)"), value = sm$att[nr, 1]))
+    set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))
+    set("att", sm$att[nr, 1])
     if (inf != "none" && !nzchar(inf_err)) {
-        tbl$addRow(rowKey = "se", values = list(metric = sprintf(xl("Standard error (%s)"), inf), value = sm$se[nr, 1]))
-        tbl$addRow(rowKey = "lo", values = list(metric = sprintf(xl("%s interval, lower"), levl), value = sm$lower[nr, 1]))
-        tbl$addRow(rowKey = "hi", values = list(metric = sprintf(xl("%s interval, upper"), levl), value = sm$upper[nr, 1]))
+        set("se", sm$se[nr, 1])
+        set("lo", sm$lower[nr, 1])
+        set("hi", sm$upper[nr, 1])
     }
-    tbl$addRow(rowKey = "ntr", values = list(metric = xl("Treated units"), value = sum(is.finite(fit$data$trt))))
-    tbl$addRow(rowKey = "nctl", values = list(metric = xl("Never-treated donor units"), value = sum(!is.finite(fit$data$trt))))
-    tbl$addRow(rowKey = "nu", values = list(metric = xl("Pooling parameter nu"), value = fit$nu))
-    tbl$addRow(rowKey = "gl2", values = list(metric = xl("Pooled pre-treatment imbalance (global L2)"), value = fit$global_l2))
-    tbl$addRow(rowKey = "sgl2", values = list(metric = xl("Global L2, scaled by uniform weights"), value = fit$scaled_global_l2))
-    tbl$addRow(rowKey = "il2", values = list(metric = xl("Individual imbalance (L2)"), value = fit$ind_l2))
-    tbl$addRow(rowKey = "sil2", values = list(metric = xl("Individual L2, scaled by uniform weights"), value = fit$scaled_ind_l2))
+    tbl$setNote("sample", sprintf(xl("Treated units: %d; never-treated donor units: %d."),
+                                  sum(is.finite(fit$data$trt)), sum(!is.finite(fit$data$trt))), init = FALSE)
+    set("nu", fit$nu)
+    set("gl2", fit$global_l2)
+    set("sgl2", fit$scaled_global_l2)
+    set("il2", fit$ind_l2)
+    set("sil2", fit$scaled_ind_l2)
+    self$results$units$deleteRows()
+    self$results$event$deleteRows()
+    self$results$balance$deleteRows()
+    self$results$weights$deleteRows()
 
     for (j in seq_along(treated_names))
         self$results$units$addRow(rowKey = treated_names[j], values = list(

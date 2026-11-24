@@ -91,8 +91,8 @@ fam_guide_raw <- function(key) {
         sec(xl("Sample data"), paste0(
             fam_guide_table(S$prop99),
             xl("<p>For covariates open the <b>with covariates</b> dataset, or <b>West Germany reunification</b> (settings: gdp, country, year, West Germany, 1990; covariates infrate, trade, schooling, industry).</p>"))),
-        fam_guide_layout(xl("<li><b>Covariates</b> are averaged over the pre-treatment periods (missing values omitted) and balanced together with the outcomes, or residualized if you tick that option.</li><li><b>Additional treated units</b> (comma-separated) are averaged with the main treated unit; they must be treated in the same period.</li>")),
-        sec(xl("Options worth knowing"), xl("<ul><li><b>Ridge penalty</b>: leave blank for cross-validation.</li><li><b>Inference</b>: conformal (default), time jackknife+ or leave-one-unit-out jackknife.</li><li><b>Unit fixed effects</b> demeans each unit by its pre-treatment mean.</li></ul>")))
+        fam_guide_layout(xl("<li><b>Covariates</b> are averaged over the pre-treatment periods (missing values omitted) and balanced together with the outcomes, or residualised if you tick that option.</li><li><b>Additional treated units</b> (comma-separated) are averaged with the main treated unit; they must be treated in the same period.</li>")),
+        sec(xl("Options worth knowing"), xl("<ul><li><b>Ridge penalty</b>: chosen by cross-validation unless you untick that option.</li><li><b>Inference</b>: conformal (default), time jackknife+ or leave-one-unit-out jackknife.</li><li><b>Unit fixed effects</b> demeans each unit by its pre-treatment mean.</li></ul>")))
     ,
 
     enet = paste0(
@@ -152,17 +152,17 @@ fam_guide_raw <- function(key) {
             xl("<li>Adoption times must be observed periods, and no unit may be treated in the first period.</li>"),
             xl("<li>Periods after the last adoption are dropped from the pre-treatment window; units adopting in that last period count as treated in the final period.</li>"),
             xl("<li>Covariates are averaged over the periods before the earliest adoption.</li></ul>"))),
-        sec(xl("Options worth knowing"), xl("<ul><li><b>Pooling parameter nu</b>: blank chooses it automatically; 0 fits each unit separately and 1 only balances the pooled average.</li><li>With many treated units, prefer the wild bootstrap; the jackknife refits the model once per unit.</li></ul>")))
+        sec(xl("Options worth knowing"), xl("<ul><li><b>Pooling parameter nu</b>: chosen automatically unless you untick that option; 0 fits each unit separately and 1 only balances the pooled average.</li><li>With many treated units, prefer the wild bootstrap; the jackknife refits the model once per unit.</li></ul>")))
     ,
 
     compare = paste0(
         head(xl("Compare Estimators"), xl("Runs several of the module's estimators on the same panel and shows their estimates, fit and counterfactual paths side by side. It uses pre-treatment outcomes only.")),
         sec(xl("Sample data"), paste0(fam_guide_table(S$prop99),
             xl("<p>A second example is <b>West Germany reunification</b>: outcome gdp, unit country, time year, treated unit West Germany, first treated period 1990.</p>"),
-            xl("<p>Under <i>Methods to compare</i> tick the estimators to include. Synthetic Control, Demeaned, Augmented and SDID are ticked by default.</p>"))),
+            xl("<p>Under <i>Methods to Compare</i> tick the estimators to include. Synthetic Control, Demeaned, Augmented and SDID are ticked by default.</p>"))),
         fam_guide_layout(xl("<li>This analysis has no covariate option: every method uses the pre-treatment outcomes only. For covariates use the analysis of the method itself.</li>")),
-        sec(xl("Options worth knowing"), paste0(xl("<ul><li><b>Method settings</b> hold the one setting per method that matters most (penalty, number of factors, and so on); everything else follows the defaults of the method's own analysis.</li>"),
-            xl("<li><b>Add each method's own uncertainty measure</b> adds a permutation p-value, a conformal interval, a placebo standard error or a credible interval, depending on the method. This can take several minutes.</li>"),
+        sec(xl("Options worth knowing"), paste0(xl("<ul><li><b>Method Settings</b> hold the one setting per method that matters most (penalty, number of factors, and so on); everything else follows the defaults of the method's own analysis.</li>"),
+            xl("<li><b>Method-specific uncertainty</b> adds a permutation p-value, a conformal p-value, a placebo standard error or a credible interval, depending on the method. This can take several minutes.</li>"),
             xl("<li>The estimates equal those of the stand-alone analyses run with their defaults.</li></ul>")))),
 
     stop("Unknown guide: ", key))

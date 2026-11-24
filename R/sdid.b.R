@@ -5,6 +5,7 @@ sdidClass <- R6::R6Class(
     "sdidClass",
     inherit = sdidBase,
     private = list(
+        .init = function() sdid_init(self),
         .run = function() sdid_run(self, function() private$.checkpoint(flush = FALSE)),
         .plotPaths = function(image, ...) { scm_tr_set(self); fam_draw_paths(image$state) },
         .plotGaps = function(image, ...) { scm_tr_set(self); fam_draw_gaps(image$state) }

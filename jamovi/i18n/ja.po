@@ -304,11 +304,6 @@ msgstr "除外するドナー"
 msgid "Estimation"
 msgstr "推定"
 
-#: ascm/options.lambdaText.title
-#: ascm/ui.label
-msgid "Ridge penalty (blank = cross-validation)"
-msgstr "リッジのペナルティ（空欄 = 交差検証）"
-
 #: ascm/options.infType.title
 #: ascm/ui.label
 #: bscm/ui.label
@@ -463,7 +458,7 @@ msgid "Unit fixed effects (demean by pre-treatment mean)"
 msgstr "個体固定効果（処置前の平均を引く）"
 
 #: ascm/options.residualize.title
-msgid "Residualize covariates (instead of balancing them)"
+msgid "Residualise covariates (instead of balancing them)"
 msgstr "共変量を残差化する（バランスさせる代わりに）"
 
 #: ascm/options.min1se.title
@@ -580,11 +575,11 @@ msgid "Conformal inference (Chernozhukov et al. 2021)"
 msgstr "コンフォーマル推測（Conformal inference；Chernozhukov et al. 2021）"
 
 #: compare/ui.label
-msgid "Methods to compare"
+msgid "Methods to Compare"
 msgstr "比較する手法"
 
 #: compare/ui.label
-msgid "Method settings"
+msgid "Method Settings"
 msgstr "手法の設定"
 
 #: compare/options.cmpScm.title
@@ -620,7 +615,7 @@ msgid "SDID"
 msgstr "SDID"
 
 #: compare/options.inference.title
-msgid "Add each method's own uncertainty measure"
+msgid "Method-specific uncertainty"
 msgstr "各手法に固有の不確実性の指標を加える"
 
 #: compare/options.lambda.title
@@ -848,23 +843,10 @@ msgstr "処置の指標（1 = 処置あり）"
 msgid "First treated period (optional)"
 msgstr "最初の処置時点（任意）"
 
-#: stagascm/options.nuText.title
-#: stagascm/ui.label
-msgid "Pooling parameter nu (blank = automatic)"
-msgstr "プーリングのパラメータnu（空欄 = 自動）"
-
 #: stagascm/options.lambda.title
 #: stagascm/ui.label
 msgid "Ridge penalty on weights"
 msgstr "重みへのリッジのペナルティ"
-
-#: stagascm/ui.label
-msgid "Post-treatment periods (blank = all)"
-msgstr "処置後の期間（空欄 = すべて）"
-
-#: stagascm/ui.label
-msgid "Pre-treatment periods (blank = all)"
-msgstr "処置前の期間（空欄 = すべて）"
 
 #: stagascm/options.nBoot.title
 #: stagascm/ui.label
@@ -886,14 +868,6 @@ msgstr "個体固定効果"
 #: stagascm/options.timeCohort.title
 msgid "Aggregate units by adoption time (time cohorts)"
 msgstr "導入時点ごとに個体をまとめる（時点別コホート）"
-
-#: stagascm/options.nLeads.title
-msgid "Post-treatment periods to estimate (blank = all)"
-msgstr "推定する処置後の期間（空欄 = すべて）"
-
-#: stagascm/options.nLags.title
-msgid "Pre-treatment periods to balance (blank = all)"
-msgstr "バランスさせる処置前の期間（空欄 = すべて）"
 
 #: stagascm/options.infType.options.bootstrap.title
 msgid "Wild bootstrap"
@@ -1911,10 +1885,6 @@ msgid "The option appears on every screen but is computed only for the penalized
 msgstr "このオプションはすべての画面に表示されますが、計算されるのはペナルティ付き、平均除去、エラスティックネット、交差固定効果の推定量だけです。この分析では、チェックを入れても注記が加わるだけです。"
 
 #: R code (notes)
-msgid "<h2>Notes and limitations</h2><ul><li>This analysis uses the outcome only; it has no covariate option.</li><li>The prior specification follows the paper in spirit; check it against the paper before publication.</li></ul>"
-msgstr "<h2>注意点と限界</h2><ul><li>この分析で使うのは結果変数のみで、共変量のオプションはありません。</li><li>事前分布の設定は、趣旨として論文に従っています。公表前に論文と照らして確認してください。</li></ul>"
-
-#: R code (notes)
 msgid "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021). The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects, estimated by nuclear-norm regularisation (soft-impute)."
 msgstr "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021)。処置個体の処置後の結果変数を欠測として扱い、低ランク行列と個体・時点の固定効果から補完します。推定は核ノルムによる正則化（ソフトインピュート）で行います。"
 
@@ -1983,7 +1953,7 @@ msgid "Ben-Michael, Feller and Rothstein (2021). This analysis is a port of the 
 msgstr "Ben-Michael, Feller and Rothstein (2021)。この分析はRパッケージaugsynthの単一時点の部分の移植で、その結果を再現します。シンプレックス制約の合成コントロールの重みを、処置前の当てはまりの不完全さを補うために、処置前の結果変数に対するリッジ回帰で補正します。"
 
 #: R code (notes)
-msgid "<li><strong>Covariates</strong> (optional): auxiliary covariates averaged over the pre-treatment periods (missing values omitted). By default they are standardised to the scale of the outcomes and balanced together with them; with <em>Residualize covariates</em> they are instead regressed out of the pre-treatment outcomes.</li>"
+msgid "<li><strong>Covariates</strong> (optional): auxiliary covariates averaged over the pre-treatment periods (missing values omitted). By default they are standardised to the scale of the outcomes and balanced together with them; with <em>Residualise covariates</em> they are instead regressed out of the pre-treatment outcomes.</li>"
 msgstr "<li><strong>共変量</strong>（任意）：処置前の期間で平均した補助的な共変量（欠測は除きます）。既定では、結果変数のスケールに標準化して、結果変数と一緒にバランスさせます。<em>共変量を残差化する</em>を選ぶと、代わりに処置前の結果変数から共変量の影響を取り除きます。</li>"
 
 #: R code (notes)
@@ -1999,12 +1969,8 @@ msgid "<li><strong>Unit fixed effects</strong>: demeans each unit by its pre-tre
 msgstr "<li><strong>個体固定効果</strong>：各個体の処置前の平均を引きます。</li>"
 
 #: R code (notes)
-msgid "<li><strong>Residualize covariates</strong>: see Covariates above.</li>"
+msgid "<li><strong>Residualise covariates</strong>: see Covariates above.</li>"
 msgstr "<li><strong>共変量を残差化する</strong>：上の「共変量」を参照。</li>"
-
-#: R code (notes)
-msgid "<li><strong>Ridge penalty</strong>: blank chooses it by leave-out cross-validation over the pre-treatment periods.</li>"
-msgstr "<li><strong>リッジのペナルティ</strong>：空欄にすると、処置前の期間にわたる除外つきの交差検証で選びます。</li>"
 
 #: R code (notes)
 msgid "<li><strong>Largest lambda within one SE of the CV minimum</strong>: the more conservative choice; untick to use the minimiser.</li></ul>"
@@ -2075,16 +2041,8 @@ msgid "<li><strong>Aggregate units by adoption time (time cohorts)</strong>: one
 msgstr "<li><strong>導入時点ごとに個体をまとめる（時点別コホート）</strong>：個体ごとではなく、導入時点ごとに1組の重みを求めます。同じ時点に導入する個体が多いときに使います。</li>"
 
 #: R code (notes)
-msgid "<li><strong>Pooling parameter nu</strong>: weight on the pooled balance relative to the separate balance. Blank chooses it automatically from the separate fits; 0 fits each unit on its own; 1 balances only the average.</li>"
-msgstr "<li><strong>プーリングのパラメータnu</strong>：プールしたバランスに、個別のバランスに対してかける重み。空欄にすると、個別の当てはめから自動で選びます。0なら各個体を単独で当てはめ、1なら平均だけをバランスさせます。</li>"
-
-#: R code (notes)
 msgid "<li><strong>Ridge penalty on weights</strong>: shrinks weights towards equal weights (default 0).</li>"
 msgstr "<li><strong>重みへのリッジのペナルティ</strong>：重みを等しい重みの方向へ縮めます（既定は0）。</li>"
-
-#: R code (notes)
-msgid "<li><strong>Post-treatment periods</strong> and <strong>Pre-treatment periods</strong>: how many periods after adoption to estimate and how many before to balance (blank = all).</li></ul>"
-msgstr "<li><strong>処置後の期間</strong>と<strong>処置前の期間</strong>：導入後の何期間を推定し、導入前の何期間をバランスさせるか（空欄 = すべて）。</li></ul>"
 
 #: R code (notes)
 msgid "<li><strong>Inference</strong>: <em>Wild bootstrap</em> reweights units with random weights and reports percentile intervals; <em>Jackknife</em> leaves out one unit at a time (it refits once per unit, so it is slow with many units) and uses a normal approximation; <em>None</em> skips it.</li>"
@@ -2135,7 +2093,7 @@ msgid "<li><strong>Exclude donors</strong>: comma-separated units removed from t
 msgstr "<li><strong>除外するドナー</strong>：すべての手法でドナープールから外す個体（カンマ区切り）。</li></ul>"
 
 #: R code (notes)
-msgid "<h2>Methods to compare</h2><ul>"
+msgid "<h2>Methods to Compare</h2><ul>"
 msgstr "<h2>比較する手法</h2><ul>"
 
 #: R code (notes)
@@ -2151,7 +2109,7 @@ msgid "<li><strong>Elastic-Net</strong>: Doudchenko and Imbens (2016), alpha and
 msgstr "<li><strong>エラスティックネット</strong>：Doudchenko and Imbens (2016)。alphaとペナルティは交差検証で選びます。<strong>ベイズ</strong>：Kim, Lee and Gupta (2020)。<strong>交差固定効果</strong>：Xu (2017)。<strong>行列補完法</strong>：Athey et al. (2021)。<strong>SDID</strong>：Arkhangelsky et al. (2021)、SDID推定量。</li></ul>"
 
 #: R code (notes)
-msgid "<h2>Method settings</h2><ul>"
+msgid "<h2>Method Settings</h2><ul>"
 msgstr "<h2>手法の設定</h2><ul>"
 
 #: R code (notes)
@@ -2159,7 +2117,7 @@ msgid "<li><strong>Penalized, penalty lambda</strong>, <strong>Interactive fixed
 msgstr "<li><strong>ペナルティ付き：ペナルティlambda</strong>、<strong>交差固定効果：因子の数</strong>、<strong>行列補完法：核ノルムのペナルティ</strong>、<strong>ベイズ：事後分布の抽出数</strong>、<strong>合成コントロール法：ランダムな初期値の数</strong>、<strong>乱数のシード</strong>は、各手法の分析と同じ意味です。それ以外の設定は、その分析の既定値です。</li></ul>"
 
 #: R code (notes)
-msgid "<h2>Inference</h2><ul><li><strong>Add each method's own uncertainty measure</strong>: a permutation p-value (post/pre RMSPE ratio over all donors) for Synthetic Control, Penalized, Demeaned, Elastic-Net, Interactive Fixed Effects and Matrix Completion; a conformal p-value for Augmented (the conformal method gives intervals per period, not for the average); a placebo standard error with a normal-approximation interval for SDID. The Bayesian estimator always reports its 95% credible interval. The measures are of different kinds and are not directly comparable. Switched off by default because it can take several minutes.</li></ul>"
+msgid "<h2>Inference</h2><ul><li><strong>Method-specific uncertainty</strong>: a permutation p-value (post/pre RMSPE ratio over all donors) for Synthetic Control, Penalized, Demeaned, Elastic-Net, Interactive Fixed Effects and Matrix Completion; a conformal p-value for Augmented (the conformal method gives intervals per period, not for the average); a placebo standard error with a normal-approximation interval for SDID. The Bayesian estimator always reports its 95% credible interval. The measures are of different kinds and are not directly comparable. Switched off by default because it can take several minutes.</li></ul>"
 msgstr "<h2>推測</h2><ul><li><strong>各手法に固有の不確実性の指標を加える</strong>：合成コントロール法、ペナルティ付き、平均除去、エラスティックネット、交差固定効果、行列補完法には順列p値（全ドナーでの処置後/処置前のRMSPE比）、拡張にはコンフォーマルp値（コンフォーマル法は期ごとの区間を与えるもので、平均には与えません）、SDIDには正規近似の区間つきのプラセボ標準誤差を加えます。ベイズ推定量は、常に95%信用区間を報告します。これらの指標は種類が異なるため、直接比べることはできません。数分かかることがあるので、既定ではオフです。</li></ul>"
 
 #: R code (notes)
@@ -2267,12 +2225,8 @@ msgid "<p>For covariates open the <b>with covariates</b> dataset, or <b>West Ger
 msgstr "<p>共変量を使うには、<b>共変量つき</b>のデータセットか、<b>West Germany reunification</b>を開きます（設定：gdp、country、year、West Germany、1990。共変量はinfrate、trade、schooling、industry）。</p>"
 
 #: R code (notes)
-msgid "<li><b>Covariates</b> are averaged over the pre-treatment periods (missing values omitted) and balanced together with the outcomes, or residualized if you tick that option.</li><li><b>Additional treated units</b> (comma-separated) are averaged with the main treated unit; they must be treated in the same period.</li>"
+msgid "<li><b>Covariates</b> are averaged over the pre-treatment periods (missing values omitted) and balanced together with the outcomes, or residualised if you tick that option.</li><li><b>Additional treated units</b> (comma-separated) are averaged with the main treated unit; they must be treated in the same period.</li>"
 msgstr "<li><b>共変量</b>は処置前の期間で平均し（欠測は除きます）、結果変数と一緒にバランスさせます。オプションを選ぶと、代わりに残差化します。</li><li><b>追加の処置個体</b>（カンマ区切り）は、主たる処置個体と平均されます。同じ期間に処置を受けていなければなりません。</li>"
-
-#: R code (notes)
-msgid "<ul><li><b>Ridge penalty</b>: leave blank for cross-validation.</li><li><b>Inference</b>: conformal (default), time jackknife+ or leave-one-unit-out jackknife.</li><li><b>Unit fixed effects</b> demeans each unit by its pre-treatment mean.</li></ul>"
-msgstr "<ul><li><b>リッジのペナルティ</b>：空欄にすると交差検証で選びます。</li><li><b>推測</b>：コンフォーマル（既定）、時間ジャックナイフ+、または個体を1つずつ除くジャックナイフ法。</li><li><b>個体固定効果</b>は、各個体の処置前の平均を引きます。</li></ul>"
 
 #: R code (notes)
 msgid "Doudchenko and Imbens (2016): unrestricted weights (may be negative, need not sum to one) with an intercept, fitted by elastic net."
@@ -2395,10 +2349,6 @@ msgid "<li>Covariates are averaged over the periods before the earliest adoption
 msgstr "<li>共変量は、最も早い導入より前の期間で平均します。</li></ul>"
 
 #: R code (notes)
-msgid "<ul><li><b>Pooling parameter nu</b>: blank chooses it automatically; 0 fits each unit separately and 1 only balances the pooled average.</li><li>With many treated units, prefer the wild bootstrap; the jackknife refits the model once per unit.</li></ul>"
-msgstr "<ul><li><b>プーリングのパラメータnu</b>：空欄なら自動で選びます。0なら各個体を別々に当てはめ、1ならプールした平均だけをバランスさせます。</li><li>処置個体が多いときは、ワイルドブートストラップを使ってください。ジャックナイフは個体ごとにモデルを当てはめ直します。</li></ul>"
-
-#: R code (notes)
 msgid "Runs several of the module's estimators on the same panel and shows their estimates, fit and counterfactual paths side by side. It uses pre-treatment outcomes only."
 msgstr "このモジュールの複数の推定量を同じパネルに実行し、推定値、当てはまり、反事実の経路を並べて示します。使うのは処置前の結果変数だけです。"
 
@@ -2407,7 +2357,7 @@ msgid "<p>A second example is <b>West Germany reunification</b>: outcome gdp, un
 msgstr "<p>2つ目の例は<b>West Germany reunification</b>です。結果変数はgdp、個体はcountry、時点はyear、処置個体はWest Germany、最初の処置時点は1990です。</p>"
 
 #: R code (notes)
-msgid "<p>Under <i>Methods to compare</i> tick the estimators to include. Synthetic Control, Demeaned, Augmented and SDID are ticked by default.</p>"
+msgid "<p>Under <i>Methods to Compare</i> tick the estimators to include. Synthetic Control, Demeaned, Augmented and SDID are ticked by default.</p>"
 msgstr "<p><i>比較する手法</i>で、含める推定量にチェックを入れます。合成コントロール法、平均除去、拡張、SDIDは、既定でチェックされています。</p>"
 
 #: R code (notes)
@@ -2415,11 +2365,11 @@ msgid "<li>This analysis has no covariate option: every method uses the pre-trea
 msgstr "<li>この分析には共変量のオプションがなく、どの手法も処置前の結果変数だけを使います。共変量を使うときは、各手法の分析を使ってください。</li>"
 
 #: R code (notes)
-msgid "<ul><li><b>Method settings</b> hold the one setting per method that matters most (penalty, number of factors, and so on); everything else follows the defaults of the method's own analysis.</li>"
+msgid "<ul><li><b>Method Settings</b> hold the one setting per method that matters most (penalty, number of factors, and so on); everything else follows the defaults of the method's own analysis.</li>"
 msgstr "<ul><li><b>手法の設定</b>には、手法ごとに最も重要な設定（ペナルティ、因子の数など）が1つずつあります。それ以外はすべて、その手法の分析の既定値に従います。</li>"
 
 #: R code (notes)
-msgid "<li><b>Add each method's own uncertainty measure</b> adds a permutation p-value, a conformal interval, a placebo standard error or a credible interval, depending on the method. This can take several minutes.</li>"
+msgid "<li><b>Method-specific uncertainty</b> adds a permutation p-value, a conformal p-value, a placebo standard error or a credible interval, depending on the method. This can take several minutes.</li>"
 msgstr "<li><b>各手法に固有の不確実性の指標を加える</b>と、手法に応じて、順列p値、コンフォーマル区間、プラセボの標準誤差、信用区間のいずれかが加わります。数分かかることがあります。</li>"
 
 #: R code (notes)
@@ -2890,3 +2840,110 @@ msgstr "共変量のブロック全体の、処置前の結果変数のブロッ
 msgid "Weight on the pooled balance relative to separate balance. 0 fits each treated unit separately, 1 only balances the average."
 msgstr "プールしたバランスに、個別のバランスに対してかける重み。0なら各処置個体を別々に当てはめ、1なら平均だけをバランスさせます。"
 
+#: R code (new in review)
+msgid "Choose the ridge penalty by cross-validation"
+msgstr "交差検証でリッジのペナルティを選ぶ"
+
+#: R code (new in review)
+msgid "Ridge penalty"
+msgstr "リッジのペナルティ"
+
+#: R code (new in review)
+msgid "Choose nu automatically"
+msgstr "nuを自動で選ぶ"
+
+#: R code (new in review)
+msgid "Estimate all post-treatment periods"
+msgstr "処置後のすべての期間を推定する"
+
+#: R code (new in review)
+msgid "Post-treatment periods to estimate"
+msgstr "推定する処置後の期間"
+
+#: R code (new in review)
+msgid "Balance all pre-treatment periods"
+msgstr "処置前のすべての期間をバランスさせる"
+
+#: R code (new in review)
+msgid "Pre-treatment periods to balance"
+msgstr "バランスさせる処置前の期間"
+
+#: R code (new in review)
+msgid "Post-treatment periods"
+msgstr "処置後の期間"
+
+#: R code (new in review)
+msgid "Pre-treatment periods"
+msgstr "処置前の期間"
+
+#: R code (new in review)
+msgid "Inference could not be computed: "
+msgstr "推測を計算できませんでした："
+
+#: R code (new in review)
+msgid "Donors: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."
+msgstr "ドナー：%d個体、処置個体：%d、処置前の期間：%d、処置後の期間：%d。"
+
+#: R code (new in review)
+msgid "Donor pool: %d units; pre-treatment periods: %d; post-treatment periods: %d."
+msgstr "ドナープール：%d個体、処置前の期間：%d、処置後の期間：%d。"
+
+#: R code (new in review)
+msgid "Donors with nonzero weight: %d."
+msgstr "重みが0でないドナー：%d個体。"
+
+#: R code (new in review)
+msgid "Conformal inference could not be computed: "
+msgstr "コンフォーマル推測を計算できませんでした："
+
+#: R code (new in review)
+msgid "%d of %d placebo fits failed and were left out; the permutation p-values use the remaining %d donors."
+msgstr "%d個体（全%d個体中）のプラセボの当てはめが失敗したため除外しました。順列p値は残りの%d個体で計算しています。"
+
+#: R code (new in review)
+msgid "Placebo units kept by the pre-fit filter: %d."
+msgstr "事前適合フィルターで残ったプラセボ個体：%d。"
+
+#: R code (new in review)
+msgid "These methods could not be estimated and are left out: "
+msgstr "次の手法は推定できなかったため除外しました："
+
+#: R code (new in review)
+msgid "The standard error could not be computed: "
+msgstr "標準誤差を計算できませんでした："
+
+#: R code (new in review)
+msgid "Control units: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."
+msgstr "コントロール個体：%d、処置個体：%d、処置前の期間：%d、処置後の期間：%d。"
+
+#: R code (new in review)
+msgid " Try the wild bootstrap instead."
+msgstr " 代わりにワイルドブートストラップを試してください。"
+
+#: R code (new in review)
+msgid "Treated units: %d; never-treated donor units: %d."
+msgstr "処置個体：%d、処置を受けないドナー個体：%d。"
+
+#: R code (new in review)
+msgid "<ul><li><b>Ridge penalty</b>: chosen by cross-validation unless you untick that option.</li><li><b>Inference</b>: conformal (default), time jackknife+ or leave-one-unit-out jackknife.</li><li><b>Unit fixed effects</b> demeans each unit by its pre-treatment mean.</li></ul>"
+msgstr "<ul><li><b>リッジのペナルティ</b>：このオプションのチェックを外さない限り、交差検証で選びます。</li><li><b>推測</b>：コンフォーマル（既定）、時間ジャックナイフ+、または個体を1つずつ除くジャックナイフ法。</li><li><b>個体固定効果</b>は、各個体の処置前の平均を引きます。</li></ul>"
+
+#: R code (new in review)
+msgid "<ul><li><b>Pooling parameter nu</b>: chosen automatically unless you untick that option; 0 fits each unit separately and 1 only balances the pooled average.</li><li>With many treated units, prefer the wild bootstrap; the jackknife refits the model once per unit.</li></ul>"
+msgstr "<ul><li><b>プーリングのパラメータnu</b>：このオプションのチェックを外さない限り、自動で選びます。0なら各個体を別々に当てはめ、1ならプールした平均だけをバランスさせます。</li><li>処置個体が多いときは、ワイルドブートストラップを使ってください。ジャックナイフは個体ごとにモデルを当てはめ直します。</li></ul>"
+
+#: R code (new in review)
+msgid "<h2>Notes and limitations</h2><ul><li>This analysis uses the outcome only; it has no covariate option.</li><li>The sampler is a regression form of the horseshoe model of Kim et al. (2020), not a port of the authors' code.</li></ul>"
+msgstr "<h2>注意点と限界</h2><ul><li>この分析で使うのは結果変数のみで、共変量のオプションはありません。</li><li>サンプラーは、Kim et al. (2020) の馬蹄型（ホースシュー）モデルを回帰の形で実装したもので、著者のコードの移植ではありません。</li></ul>"
+
+#: R code (new in review)
+msgid "<li><strong>Ridge penalty</strong>: chosen by leave-out cross-validation over the pre-treatment periods unless <em>Choose the ridge penalty by cross-validation</em> is unticked, in which case the value you enter is used.</li>"
+msgstr "<li><strong>リッジのペナルティ</strong>：<em>交差検証でリッジのペナルティを選ぶ</em>のチェックを外さない限り、処置前の期間にわたる除外つきの交差検証で選びます。チェックを外した場合は、入力した値が使われます。</li>"
+
+#: R code (new in review)
+msgid "<li><strong>Pooling parameter nu</strong>: weight on the pooled balance relative to the separate balance. Chosen automatically from the separate fits unless <em>Choose nu automatically</em> is unticked; 0 fits each unit on its own; 1 balances only the average.</li>"
+msgstr "<li><strong>プーリングのパラメータnu</strong>：プールしたバランスに、個別のバランスに対してかける重み。<em>nuを自動で選ぶ</em>のチェックを外さない限り、個別の当てはめから自動で選びます。0なら各個体を単独で当てはめ、1なら平均だけをバランスさせます。</li>"
+
+#: R code (new in review)
+msgid "<li><strong>Post-treatment periods</strong> and <strong>Pre-treatment periods</strong>: how many periods after adoption to estimate and how many before to balance (all periods unless the corresponding option is unticked).</li></ul>"
+msgstr "<li><strong>処置後の期間</strong>と<strong>処置前の期間</strong>：導入後の何期間を推定し、導入前の何期間をバランスさせるか（対応するオプションのチェックを外さない限り、すべての期間）。</li></ul>"

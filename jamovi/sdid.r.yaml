@@ -17,11 +17,39 @@ items:
     - name: notes
       title: Method
       type: Html
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (outcome)
 
     - name: summary
       title: Estimate
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (outcome)
       refs:
           - arkhangelsky2021
@@ -33,11 +61,24 @@ items:
           - name: value
             title: Value
             type: number
-            format: dp:3
 
     - name: weights
       title: Unit weights (omega)
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (outcome)
       columns:
           - name: unit
@@ -46,11 +87,24 @@ items:
           - name: weight
             title: Weight
             type: number
-            format: dp:4
 
     - name: timeWeights
       title: Time weights (lambda)
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (outcome)
       columns:
           - name: time
@@ -59,11 +113,24 @@ items:
           - name: weight
             title: Weight
             type: number
-            format: dp:4
 
     - name: covCoef
       title: Covariate coefficients
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (predictors)
       columns:
           - name: covariate
@@ -72,11 +139,24 @@ items:
           - name: estimate
             title: Estimate
             type: number
-            format: dp:4
 
     - name: effectCurve
       title: Effect curve (post-treatment periods)
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (outcome)
       columns:
           - name: time
@@ -85,11 +165,24 @@ items:
           - name: effect
             title: Effect
             type: number
-            format: dp:3
 
     - name: pathTable
       title: Period-by-period path
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       visible: (showPath)
       columns:
           - name: time
@@ -98,19 +191,30 @@ items:
           - name: treated
             title: Treated (average)
             type: number
-            format: dp:3
           - name: synthetic
             title: Counterfactual
             type: number
-            format: dp:3
           - name: gap
             title: Gap
             type: number
-            format: dp:3
 
     - name: pathsPlot
       title: Treated vs counterfactual
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       width: 600
       height: 400
       renderFun: .plotPaths
@@ -119,6 +223,20 @@ items:
     - name: gapsPlot
       title: Gap between treated and counterfactual
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - estimator
+          - seMethod
+          - seReps
+          - seed
       width: 600
       height: 400
       renderFun: .plotGaps

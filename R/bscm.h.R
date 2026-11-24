@@ -16,7 +16,6 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             placeboPreRatio = 2,
             showPath = FALSE,
             bayesDraws = 1000,
-            conformal = FALSE,
             showGuide = FALSE,
             showHelp = FALSE, ...) {
 
@@ -77,10 +76,6 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 bayesDraws,
                 default=1000,
                 min=200)
-            private$..conformal <- jmvcore::OptionBool$new(
-                "conformal",
-                conformal,
-                default=FALSE)
             private$..showGuide <- jmvcore::OptionBool$new(
                 "showGuide",
                 showGuide,
@@ -100,7 +95,6 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..placeboPreRatio)
             self$.addOption(private$..showPath)
             self$.addOption(private$..bayesDraws)
-            self$.addOption(private$..conformal)
             self$.addOption(private$..showGuide)
             self$.addOption(private$..showHelp)
         }),
@@ -115,7 +109,6 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         placeboPreRatio = function() private$..placeboPreRatio$value,
         showPath = function() private$..showPath$value,
         bayesDraws = function() private$..bayesDraws$value,
-        conformal = function() private$..conformal$value,
         showGuide = function() private$..showGuide$value,
         showHelp = function() private$..showHelp$value),
     private = list(
@@ -129,7 +122,6 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..placeboPreRatio = NA,
         ..showPath = NA,
         ..bayesDraws = NA,
-        ..conformal = NA,
         ..showGuide = NA,
         ..showHelp = NA)
 )
@@ -169,11 +161,29 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="notes",
                 title="Method",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "bayesDraws"),
                 visible="(outcome)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Estimate and pre/post fit",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "bayesDraws"),
                 visible="(outcome)",
                 refs=list(
                     "kim2020"),
@@ -185,12 +195,20 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="Value", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="weights",
                 title="Donor weights",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "bayesDraws"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -200,12 +218,22 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="weight", 
                         `title`="Weight", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="inference",
                 title="Permutation inference",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "placebo",
+                    "placeboPreRatio",
+                    "bayesDraws"),
                 visible="(placebo)",
                 columns=list(
                     list(
@@ -213,14 +241,25 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Test", 
                         `type`="text"),
                     list(
-                        `name`="value", 
-                        `title`="Value", 
+                        `name`="p", 
+                        `title`="p", 
                         `type`="number", 
-                        `format`="dp:3"))))
+                        `format`="zto,pvalue"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="placeboTable",
                 title="Placebo units",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "placebo",
+                    "placeboPreRatio",
+                    "bayesDraws"),
                 visible="(placebo)",
                 columns=list(
                     list(
@@ -230,18 +269,15 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="ratio", 
                         `title`="Post/pre RMSPE", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="preRmspe", 
                         `title`="Pre RMSPE", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="att", 
                         `title`="ATT", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="included", 
                         `title`="In filtered test", 
@@ -250,6 +286,15 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="pathTable",
                 title="Period-by-period path",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "bayesDraws"),
                 visible="(showPath)",
                 columns=list(
                     list(
@@ -259,22 +304,28 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="treated", 
                         `title`="Treated", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="synthetic", 
                         `title`="Counterfactual", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="gap", 
                         `title`="Gap", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pathsPlot",
                 title="Treated vs counterfactual",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "bayesDraws"),
                 width=600,
                 height=400,
                 renderFun=".plotPaths",
@@ -283,6 +334,17 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="gapsPlot",
                 title="Gap and placebo gaps",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "placebo",
+                    "placeboPreRatio",
+                    "bayesDraws"),
                 width=600,
                 height=400,
                 renderFun=".plotGaps",
@@ -323,7 +385,6 @@ bscmBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param placeboPreRatio .
 #' @param showPath .
 #' @param bayesDraws .
-#' @param conformal .
 #' @param showGuide .
 #' @param showHelp .
 #' @return A results object containing:
@@ -359,7 +420,6 @@ bscm <- function(
     placeboPreRatio = 2,
     showPath = FALSE,
     bayesDraws = 1000,
-    conformal = FALSE,
     showGuide = FALSE,
     showHelp = FALSE) {
 
@@ -388,7 +448,6 @@ bscm <- function(
         placeboPreRatio = placeboPreRatio,
         showPath = showPath,
         bayesDraws = bayesDraws,
-        conformal = conformal,
         showGuide = showGuide,
         showHelp = showHelp)
 

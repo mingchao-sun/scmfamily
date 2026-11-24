@@ -17,11 +17,57 @@ items:
     - name: notes
       title: Method
       type: Html
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       visible: (outcome)
 
     - name: summary
       title: Average post-treatment effect and fit
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       visible: (outcome)
       refs:
           - benmichael2021
@@ -34,11 +80,33 @@ items:
           - name: value
             title: Value
             type: number
-            format: dp:3
 
     - name: weights
       title: Donor weights
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       visible: (outcome)
       columns:
           - name: unit
@@ -47,11 +115,33 @@ items:
           - name: weight
             title: Weight
             type: number
-            format: dp:4
 
     - name: balance
       title: Covariate balance (pre-treatment means)
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       visible: (predictors)
       columns:
           - name: predictor
@@ -60,15 +150,36 @@ items:
           - name: treated
             title: Treated
             type: number
-            format: dp:3
           - name: synthetic
             title: Weighted donors
             type: number
-            format: dp:3
 
     - name: effects
       title: Effect by post-treatment period
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       visible: (outcome)
       columns:
           - name: time
@@ -77,19 +188,15 @@ items:
           - name: estimate
             title: Estimate
             type: number
-            format: dp:3
           - name: se
             title: Std. error
             type: number
-            format: dp:3
           - name: lower
             title: Lower
             type: number
-            format: dp:3
           - name: upper
             title: Upper
             type: number
-            format: dp:3
           - name: p
             title: p
             type: number
@@ -98,6 +205,29 @@ items:
     - name: pathTable
       title: Period-by-period path
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       visible: (showPath)
       columns:
           - name: time
@@ -106,19 +236,39 @@ items:
           - name: treated
             title: Treated (average)
             type: number
-            format: dp:3
           - name: synthetic
             title: Counterfactual
             type: number
-            format: dp:3
           - name: gap
             title: Gap
             type: number
-            format: dp:3
 
     - name: pathsPlot
       title: Treated vs counterfactual
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       width: 600
       height: 400
       renderFun: .plotPaths
@@ -127,6 +277,29 @@ items:
     - name: gapsPlot
       title: Estimated effect over time
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - predictors
+          - treatedUnit
+          - extraTreated
+          - treatmentTime
+          - donorExclude
+          - progfunc
+          - scm
+          - fixedeff
+          - residualize
+          - lambdaAuto
+          - lambda
+          - min1se
+          - infType
+          - alpha
+          - conformalType
+          - nPerm
+          - gridSize
+          - seed
       width: 600
       height: 400
       renderFun: .plotGaps

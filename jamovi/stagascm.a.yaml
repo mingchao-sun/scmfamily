@@ -64,10 +64,17 @@ options:
       type: Bool
       default: false
 
-    - name: nuText
-      title: Pooling parameter nu (blank = automatic)
-      type: String
-      default: ""
+    - name: nuAuto
+      title: Choose nu automatically
+      type: Bool
+      default: true
+
+    - name: nu
+      title: Pooling parameter nu
+      type: Number
+      default: 0.5
+      min: 0
+      max: 1
       description: Weight on the pooled balance relative to separate balance. 0 fits each treated unit separately, 1 only balances the average.
 
     - name: lambda
@@ -76,15 +83,27 @@ options:
       default: 0
       min: 0
 
+    - name: nLeadsAll
+      title: Estimate all post-treatment periods
+      type: Bool
+      default: true
+
     - name: nLeads
-      title: Post-treatment periods to estimate (blank = all)
-      type: String
-      default: ""
+      title: Post-treatment periods to estimate
+      type: Integer
+      default: 10
+      min: 1
+
+    - name: nLagsAll
+      title: Balance all pre-treatment periods
+      type: Bool
+      default: true
 
     - name: nLags
-      title: Pre-treatment periods to balance (blank = all)
-      type: String
-      default: ""
+      title: Pre-treatment periods to balance
+      type: Integer
+      default: 10
+      min: 1
 
     - name: infType
       title: Inference

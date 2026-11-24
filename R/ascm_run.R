@@ -1,5 +1,30 @@
 # Analysis body for the "ascm" jamovi analysis. Uses the augsynth port in augsynth_engine.R.
 
+# Rows that depend only on the options are created in .init().
+ascm_init <- function(self) {
+    scm_tr_set(self)
+    opts <- self$options
+    tbl <- self$results$summary
+    add <- function(key, label) tbl$addRow(rowKey = key, values = list(metric = label))
+    inf <- fam_opt(opts, "infType", "conformal")
+    alpha <- fam_opt(opts, "alpha", 0.05)
+    lvl <- sprintf("%g%%", 100 * (1 - alpha))
+    nm_inf <- xl(c(conformal = "conformal", "jackknife+" = "time jackknife+", jackknife = "jackknife", none = "none")[[inf]])
+    add("att", xl("Average post-treatment effect (ATT)"))
+    if (inf == "jackknife") add("se", xl("Standard error (jackknife)"))
+    if (inf == "jackknife+") {
+        add("lo", sprintf(xl("%s interval, lower (%s)"), lvl, nm_inf))
+        add("hi", sprintf(xl("%s interval, upper (%s)"), lvl, nm_inf))
+    }
+    if (inf == "conformal") add("p", xl("p-value, average effect = 0 (conformal)"))
+    add("pre", xl("RMSPE, pre-treatment"))
+    add("post", xl("RMSPE, post-treatment"))
+    if (identical(opts$progfunc, "ridge")) add("lambda", xl("Ridge penalty (lambda)"))
+    add("l2", xl("Pre-treatment L2 imbalance"))
+    add("sl2", xl("L2 imbalance, scaled by uniform weights"))
+    invisible(NULL)
+}
+
 ascm_run <- function(self, ck = NULL) {
     scm_tr_set(self)
     opts <- self$options
@@ -35,10 +60,7 @@ ascm_run <- function(self, ck = NULL) {
     t_final <- t0 + tpost
 
     lam <- NULL
-    if (nzchar(trimws(opts$lambdaText))) {
-        lam <- suppressWarnings(as.numeric(trimws(opts$lambdaText)))
-        if (is.na(lam) || lam < 0) reject(xl("The ridge penalty must be a non-negative number, or blank for cross-validation."))
-    }
+    if (!isTRUE(opts$lambdaAuto)) lam <- opts$lambda
     progfunc <- opts$progfunc
     scm <- isTRUE(opts$scm)
     if (progfunc == "none" && !scm) reject(xl("Without ridge augmentation the synthetic control weights are required."))
@@ -95,38 +117,39 @@ ascm_run <- function(self, ck = NULL) {
             format(signif(fit$lambda, 6))) else ".",
         if (!scm) " Uniform weights replace the synthetic control weights." else "",
         if (isTRUE(opts$fixedeff)) " Unit fixed effects: outcomes are demeaned by their pre-treatment means." else "",
-        " Donors: ", sum(fit$data$trt == 0), "; treated units: ", sum(fit$data$trt == 1),
-        "; pre-treatment periods: ", t0, "; post-treatment periods: ", tpost, ".</p>",
+        "</p>",
         if (length(covars) > 0) paste0("<p>Covariates (", paste(covars, collapse = ", "),
             "): pre-treatment means, ",
-            if (isTRUE(opts$residualize) && progfunc == "ridge") "regressed out of the pre-treatment outcomes (residualized)."
+            if (isTRUE(opts$residualize) && progfunc == "ridge") "regressed out of the pre-treatment outcomes (residualised)."
             else "standardised to the scale of the outcomes and balanced together with them.", "</p>") else "",
-        if (nzchar(inf_err)) paste0("<p>Inference failed: ", inf_err, "</p>") else "",
-        "<p>Reference: Ben-Michael, Feller and Rothstein (2021), Journal of the American Statistical Association 116(536), 1789-1803. ",
-        "Estimation follows the R package augsynth.</p>")
+        "<p>Estimation follows the R package augsynth.</p>")
     notes$setContent(notes_txt)
+    if (nzchar(inf_err))
+        fam_warn(self, ".infFailed", paste0(xl("Inference could not be computed: "), inf_err))
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = xl("Average post-treatment effect (ATT)"), value = att_avg))
+    set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))
+    set("att", att_avg)
     if (inf != "none" && !nzchar(inf_err)) {
-        if (inf == "jackknife")
-            tbl$addRow(rowKey = "se", values = list(metric = xl("Standard error (jackknife)"), value = se_vec[t_final + 1]))
-        if (inf %in% c("conformal", "jackknife+") && is.finite(lb[t_final + 1]) && is.finite(ub[t_final + 1])) {
-            lvl <- sprintf("%g%%", 100 * (1 - alpha))
-            tbl$addRow(rowKey = "lo", values = list(metric = sprintf(xl("%s interval, lower (%s)"), lvl, nm_inf), value = lb[t_final + 1]))
-            tbl$addRow(rowKey = "hi", values = list(metric = sprintf(xl("%s interval, upper (%s)"), lvl, nm_inf), value = ub[t_final + 1]))
+        if (inf == "jackknife") set("se", se_vec[t_final + 1])
+        if (inf == "jackknife+" && is.finite(lb[t_final + 1]) && is.finite(ub[t_final + 1])) {
+            set("lo", lb[t_final + 1])
+            set("hi", ub[t_final + 1])
         }
-        if (inf == "conformal")
-            tbl$addRow(rowKey = "p", values = list(metric = xl("p-value, average effect = 0 (conformal)"), value = pv[t_final + 1]))
+        if (inf == "conformal") set("p", pv[t_final + 1])
     }
     pre_gap <- att[seq_len(t0)]
-    tbl$addRow(rowKey = "pre", values = list(metric = xl("RMSPE, pre-treatment"), value = sqrt(mean(pre_gap^2))))
-    tbl$addRow(rowKey = "post", values = list(metric = xl("RMSPE, post-treatment"), value = sqrt(mean(att[post_idx]^2))))
-    if (progfunc == "ridge")
-        tbl$addRow(rowKey = "lambda", values = list(metric = xl("Ridge penalty (lambda)"), value = fit$lambda))
-    tbl$addRow(rowKey = "l2", values = list(metric = xl("Pre-treatment L2 imbalance"), value = fit$l2_imbalance))
-    tbl$addRow(rowKey = "sl2", values = list(metric = xl("L2 imbalance, scaled by uniform weights"), value = fit$scaled_l2_imbalance))
+    set("pre", sqrt(mean(pre_gap^2)))
+    set("post", sqrt(mean(att[post_idx]^2)))
+    if (progfunc == "ridge") set("lambda", fit$lambda)
+    set("l2", fit$l2_imbalance)
+    set("sl2", fit$scaled_l2_imbalance)
+    tbl$setNote("sample", sprintf(xl("Donors: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."),
+                                  sum(fit$data$trt == 0), sum(fit$data$trt == 1), t0, tpost), init = FALSE)
 
+    self$results$weights$deleteRows()
+    self$results$balance$deleteRows()
+    self$results$effects$deleteRows()
     w <- fit$weights[, 1]
     for (u in names(sort(w, decreasing = TRUE))[sort(w, decreasing = TRUE) != 0 & abs(sort(w, decreasing = TRUE)) > 1e-8])
         self$results$weights$addRow(rowKey = u, values = list(unit = u, weight = w[[u]]))
@@ -148,6 +171,7 @@ ascm_run <- function(self, ck = NULL) {
     }
     if (isTRUE(opts$showPath)) {
         pt <- self$results$pathTable
+        pt$deleteRows()
         for (i in seq_along(times))
             pt$addRow(rowKey = as.character(times[i]),
                       values = list(time = as.character(times[i]), treated = y_tr[i],

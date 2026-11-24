@@ -1,3 +1,4 @@
+# PERSONAL DEVELOPMENT TOOL of the module author. It is not part of the module and is never to be run by users.
 # Local preview of the scmfamily ribbon icon. Run in an ADMINISTRATOR PowerShell:
 #   powershell -ExecutionPolicy Bypass -File dev\icon_preview.ps1            (apply)
 #   powershell -ExecutionPolicy Bypass -File dev\icon_preview.ps1 -Restore   (remove only this icon's rule)

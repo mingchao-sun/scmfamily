@@ -75,6 +75,6 @@ Copied from the author's standalone module *synthcontrol* (GPL-3), which is unch
 
 ## R packages the module depends on
 
-jmvcore, R6, ggplot2, quadprog (GPL >= 2), osqp (Apache 2.0), Matrix, glmnet (GPL-2 only, used by the
+jmvcore, R6, quadprog (GPL >= 2), osqp (Apache 2.0), Matrix, glmnet (GPL-2 only, used by the
 Elastic-Net analysis; this is why the module is licensed GPL (>= 2) and not GPL-3). *osqp* (Apache 2.0) is
 installed as a separate R package and called through its R interface, not copied into the module.

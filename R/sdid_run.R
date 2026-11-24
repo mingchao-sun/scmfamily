@@ -6,6 +6,21 @@ sdid_info <- list(
     did  = "Difference-in-differences estimate in the synthdid framework: uniform unit and time weights (the same specification as did_estimate in the synthdid package)."
 )
 
+sdid_init <- function(self) {
+    scm_tr_set(self)
+    tbl <- self$results$summary
+    add <- function(key, label) tbl$addRow(rowKey = key, values = list(metric = label))
+    method <- fam_opt(self$options, "seMethod", "placebo")
+    add("att", xl("Average treatment effect on the treated (ATT)"))
+    if (method != "none") {
+        add("se", sprintf(xl("Standard error (%s)"), method))
+        add("lo", xl("95% CI, lower (normal approximation)"))
+        add("hi", xl("95% CI, upper (normal approximation)"))
+        add("p", xl("Two-sided p-value"))
+    }
+    invisible(NULL)
+}
+
 sdid_run <- function(self, ck = NULL) {
     scm_tr_set(self)
     opts <- self$options
@@ -85,27 +100,31 @@ sdid_run <- function(self, ck = NULL) {
 
     notes_txt <- paste0(
         "<h3>Synthetic difference-in-differences</h3><p>", sdid_info[[estimator]],
-        " Control units: ", N0, "; treated units: ", N1, "; pre-treatment periods: ", T0,
-        "; post-treatment periods: ", T1, ".</p>",
+        "</p>",
         if (length(covars) > 0) paste0("<p>Covariates (", paste(covars, collapse = ", "),
             ") enter as time-varying regressors with common coefficients, estimated jointly with the weights. ",
             "They must not be affected by the treatment.</p>") else "",
-        if (nzchar(se_note)) paste0("<p>Standard error: ", se_note, "</p>") else "",
-        "<p>Reference: Arkhangelsky, Athey, Hirshberg, Imbens and Wager (2021), American Economic Review 111(12), 4088-4118. ",
-        "Estimation follows the R package synthdid.</p>")
+        "<p>Estimation follows the R package synthdid.</p>")
     notes$setContent(notes_txt)
+    if (nzchar(se_note))
+        fam_warn(self, ".seFailed", paste0(xl("The standard error could not be computed: "), se_note))
 
     tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = xl("Average treatment effect on the treated (ATT)"), value = tau))
-    if (method != "none") {
-        tbl$addRow(rowKey = "se", values = list(metric = sprintf(xl("Standard error (%s)"), method), value = se))
-        if (is.finite(se)) {
-            z <- stats::qnorm(0.975)
-            tbl$addRow(rowKey = "lo", values = list(metric = xl("95% CI, lower (normal approximation)"), value = tau - z * se))
-            tbl$addRow(rowKey = "hi", values = list(metric = xl("95% CI, upper (normal approximation)"), value = tau + z * se))
-            tbl$addRow(rowKey = "p", values = list(metric = xl("Two-sided p-value"), value = 2 * stats::pnorm(-abs(tau / se))))
-        }
+    set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))
+    set("att", tau)
+    if (method != "none" && is.finite(se)) {
+        z <- stats::qnorm(0.975)
+        set("se", se)
+        set("lo", tau - z * se)
+        set("hi", tau + z * se)
+        set("p", 2 * stats::pnorm(-abs(tau / se)))
     }
+    tbl$setNote("sample", sprintf(xl("Control units: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."),
+                                  N0, N1, T0, T1), init = FALSE)
+    self$results$weights$deleteRows()
+    self$results$timeWeights$deleteRows()
+    self$results$covCoef$deleteRows()
+    self$results$effectCurve$deleteRows()
 
     om <- stats::setNames(as.vector(w$omega), controls)
     for (u in names(sort(om, decreasing = TRUE))[sort(om, decreasing = TRUE) > 1e-8])
@@ -126,6 +145,7 @@ sdid_run <- function(self, ck = NULL) {
                                         values = list(time = as.character(tq[i]), effect = curve[i]))
     if (isTRUE(opts$showPath)) {
         pt <- self$results$pathTable
+        pt$deleteRows()
         for (i in seq_along(times))
             pt$addRow(rowKey = as.character(times[i]),
                       values = list(time = as.character(times[i]), treated = treated_avg[i],

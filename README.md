@@ -96,13 +96,13 @@ Papers and R packages behind each analysis appear in the References section of t
 
 * Several analyses can take a minute or more: SDID standard errors (especially with covariates),
   conformal inference, the jackknife in Staggered Augmented SC. They can be stopped from jamovi.
-* The Bayesian prior follows Kim et al. (2020) in spirit (horseshoe on unconstrained donor coefficients); check it
-  against the paper before relying on it.
+* The Bayesian analysis is a regression form of the horseshoe model of Kim et al. (2020) (horseshoe prior on
+  unconstrained donor coefficients), not a port of the authors' code.
 * Matrix Completion uses a penalty set by hand; the paper chooses it by cross-validation.
 * The Interactive Fixed Effects analysis is the control-only version; it does not choose the number of factors.
 
 ## Notes for developers
-- Engine tests (run from the module folder): `Rscript tests/smoke.R`, `tests/test_methods.R`, `tests/test_enet_bscm.R`, `tests/test_reference.R` (reference packages in the local R); required R packages: jmvcore, R6, ggplot2, quadprog, osqp, Matrix, glmnet.
+- Engine tests (run from the module folder): `Rscript tests/smoke.R`, `tests/test_methods.R`, `tests/test_enet_bscm.R`, `tests/test_reference.R` (reference packages in the local R); required R packages: jmvcore, R6, quadprog, osqp, Matrix, glmnet.
 - Layout: the ports of *synthdid*, *augsynth* and *multisynth* are in `R/sdid_engine.R`, `R/augsynth_engine.R`, `R/multisynth_engine.R`; `R/*.b.R` and `jamovi/*.yaml` are the jamovi front end.
 - Ribbon icon: `icon/`; jmvtools 28.17 cannot attach an icon to a module, so `dev/icon_preview.ps1` (if present) adds one CSS rule for the menu group to jamovi's client stylesheet (administrator PowerShell, restart jamovi afterwards).
 

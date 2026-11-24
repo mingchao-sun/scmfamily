@@ -84,14 +84,20 @@ options:
       default: false
 
     - name: residualize
-      title: Residualize covariates (instead of balancing them)
+      title: Residualise covariates (instead of balancing them)
       type: Bool
       default: false
 
-    - name: lambdaText
-      title: Ridge penalty (blank = cross-validation)
-      type: String
-      default: ""
+    - name: lambdaAuto
+      title: Choose the ridge penalty by cross-validation
+      type: Bool
+      default: true
+
+    - name: lambda
+      title: Ridge penalty
+      type: Number
+      default: 1
+      min: 0
 
     - name: min1se
       title: Largest lambda within one SE of the CV minimum

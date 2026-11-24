@@ -36,12 +36,10 @@ scmClass <- R6::R6Class(
 
         .fillMain = function(fit, opts, units, pre, post) {
             tbl <- self$results$summary
-            tbl$deleteRows()
-            tbl$addRow(rowKey = "pre",   values = list(metric = xl("RMSPE, pre-treatment"),  value = fit$rmspe_pre))
-            tbl$addRow(rowKey = "post",  values = list(metric = xl("RMSPE, post-treatment"), value = fit$rmspe_post))
-            tbl$addRow(rowKey = "ratio", values = list(metric = xl("Post / pre RMSPE ratio"), value = fit$ratio))
-            tbl$addRow(rowKey = "att",   values = list(metric = xl("Average post-treatment gap (ATT)"),
-                                                       value = scm_att(fit)))
+            tbl$setRow(rowKey = "pre",   values = list(value = fit$rmspe_pre))
+            tbl$setRow(rowKey = "post",  values = list(value = fit$rmspe_post))
+            tbl$setRow(rowKey = "ratio", values = list(value = fit$ratio))
+            tbl$setRow(rowKey = "att",   values = list(value = scm_att(fit)))
             tbl$setNote("sample", sprintf(
                 xl("Donor pool: %d units. Pre-treatment periods: %d. Post-treatment periods: %d."),
                 length(units) - 1L, length(pre), length(post)))
@@ -54,22 +52,27 @@ scmClass <- R6::R6Class(
 
             bal <- fit$balance
             bt <- self$results$balance
-            bt$deleteRows()
-            if (length(opts$predictors) == 0)
+            if (length(opts$predictors) == 0) {
+                # outcome-only specification: the rows are the pre-treatment periods, known only now
+                bt$deleteRows()
                 bal$predictor <- paste(opts$outcome, bal$predictor)
-            for (i in seq_len(nrow(bal)))
-                bt$addRow(rowKey = bal$predictor[i], values = list(
-                    predictor = bal$predictor[i], treated = bal$treated[i], synthetic = bal$synthetic[i]))
+                for (i in seq_len(nrow(bal)))
+                    bt$addRow(rowKey = bal$predictor[i], values = list(
+                        predictor = bal$predictor[i], treated = bal$treated[i], synthetic = bal$synthetic[i]))
+            } else {
+                for (i in seq_len(nrow(bal)))
+                    bt$setRow(rowKey = bal$predictor[i], values = list(
+                        predictor = bal$predictor[i], treated = bal$treated[i], synthetic = bal$synthetic[i]))
+            }
         },
 
         .fillPermutation = function(plc, method, k) {
             pt <- self$results$permTable
-            pt$deleteRows()
             p_all <- scm_pvalue(plc, method = method)
             p_fil <- scm_pvalue(plc, max_pre_ratio = k, method = method)
-            pt$addRow(rowKey = "all", values = list(sample = xl("All placebos"),
+            pt$setRow(rowKey = "all", values = list(sample = xl("All placebos"),
                 n = as.integer(p_all[["n_placebo"]]), p = p_all[["p"]]))
-            pt$addRow(rowKey = "filtered", values = list(
+            pt$setRow(rowKey = "filtered", values = list(
                 sample = sprintf(xl("Pre-fit RMSPE ≤ %s × treated"), scm_fmt(k)),
                 n = as.integer(p_fil[["n_placebo"]]), p = p_fil[["p"]]))
             pt$setNote("method", sprintf(xl("Statistic: %s. p is the share of placebos, counting the treated unit, with a statistic at least as large as the treated unit's."), meth_label(method)))
@@ -106,7 +109,9 @@ scmClass <- R6::R6Class(
             add_scen(self$results$intimeTable,   opts$intimeOffsets,   function(o) scm_lab_intime(t0 + o))
 
             if (!is.null(opts$treatedUnit) && !is.null(opts$unit) && !is.null(self$data)) {
-                units <- tryCatch(unique(as.character(self$data[[opts$unit]])), error = function(e) NULL)
+                # the data has no rows yet in .init(), but a factor still carries its levels
+                u0 <- tryCatch(self$data[[opts$unit]], error = function(e) NULL)
+                units <- if (is.factor(u0)) levels(u0) else tryCatch(unique(as.character(u0)), error = function(e) NULL)
                 if (!is.null(units)) {
                     donors <- private$.donors(units, opts)
                     sub <- private$.list(opts$looSubset)

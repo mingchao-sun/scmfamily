@@ -66,6 +66,7 @@ children:
             name: seReps
             label: Replications
             format: number
+            enable: (seMethod:placebo || seMethod:bootstrap)
           - type: TextBox
             name: seed
             label: Random seed

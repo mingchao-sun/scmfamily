@@ -18,7 +18,8 @@ ascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             scm = TRUE,
             fixedeff = FALSE,
             residualize = FALSE,
-            lambdaText = "",
+            lambdaAuto = TRUE,
+            lambda = 1,
             min1se = TRUE,
             infType = "conformal",
             alpha = 0.05,
@@ -97,10 +98,15 @@ ascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "residualize",
                 residualize,
                 default=FALSE)
-            private$..lambdaText <- jmvcore::OptionString$new(
-                "lambdaText",
-                lambdaText,
-                default="")
+            private$..lambdaAuto <- jmvcore::OptionBool$new(
+                "lambdaAuto",
+                lambdaAuto,
+                default=TRUE)
+            private$..lambda <- jmvcore::OptionNumber$new(
+                "lambda",
+                lambda,
+                default=1,
+                min=0)
             private$..min1se <- jmvcore::OptionBool$new(
                 "min1se",
                 min1se,
@@ -167,7 +173,8 @@ ascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..scm)
             self$.addOption(private$..fixedeff)
             self$.addOption(private$..residualize)
-            self$.addOption(private$..lambdaText)
+            self$.addOption(private$..lambdaAuto)
+            self$.addOption(private$..lambda)
             self$.addOption(private$..min1se)
             self$.addOption(private$..infType)
             self$.addOption(private$..alpha)
@@ -192,7 +199,8 @@ ascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         scm = function() private$..scm$value,
         fixedeff = function() private$..fixedeff$value,
         residualize = function() private$..residualize$value,
-        lambdaText = function() private$..lambdaText$value,
+        lambdaAuto = function() private$..lambdaAuto$value,
+        lambda = function() private$..lambda$value,
         min1se = function() private$..min1se$value,
         infType = function() private$..infType$value,
         alpha = function() private$..alpha$value,
@@ -216,7 +224,8 @@ ascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..scm = NA,
         ..fixedeff = NA,
         ..residualize = NA,
-        ..lambdaText = NA,
+        ..lambdaAuto = NA,
+        ..lambda = NA,
         ..min1se = NA,
         ..infType = NA,
         ..alpha = NA,
@@ -264,11 +273,57 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="notes",
                 title="Method",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 visible="(outcome)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Average post-treatment effect and fit",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 visible="(outcome)",
                 refs=list(
                     "benmichael2021",
@@ -282,12 +337,34 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="Value", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="weights",
                 title="Donor weights",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -297,12 +374,34 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="weight", 
                         `title`="Weight", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="balance",
                 title="Covariate balance (pre-treatment means)",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 visible="(predictors)",
                 columns=list(
                     list(
@@ -312,17 +411,38 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="treated", 
                         `title`="Treated", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="synthetic", 
                         `title`="Weighted donors", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="effects",
                 title="Effect by post-treatment period",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -332,23 +452,19 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="estimate", 
                         `title`="Estimate", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="se", 
                         `title`="Std. error", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="lower", 
                         `title`="Lower", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="upper", 
                         `title`="Upper", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="p", 
                         `title`="p", 
@@ -358,6 +474,29 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="pathTable",
                 title="Period-by-period path",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 visible="(showPath)",
                 columns=list(
                     list(
@@ -367,22 +506,42 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="treated", 
                         `title`="Treated (average)", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="synthetic", 
                         `title`="Counterfactual", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="gap", 
                         `title`="Gap", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pathsPlot",
                 title="Treated vs counterfactual",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotPaths",
@@ -391,6 +550,29 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="gapsPlot",
                 title="Estimated effect over time",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "progfunc",
+                    "scm",
+                    "fixedeff",
+                    "residualize",
+                    "lambdaAuto",
+                    "lambda",
+                    "min1se",
+                    "infType",
+                    "alpha",
+                    "conformalType",
+                    "nPerm",
+                    "gridSize",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotGaps",
@@ -435,7 +617,8 @@ ascmBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param scm .
 #' @param fixedeff .
 #' @param residualize .
-#' @param lambdaText .
+#' @param lambdaAuto .
+#' @param lambda .
 #' @param min1se .
 #' @param infType .
 #' @param alpha .
@@ -481,7 +664,8 @@ ascm <- function(
     scm = TRUE,
     fixedeff = FALSE,
     residualize = FALSE,
-    lambdaText = "",
+    lambdaAuto = TRUE,
+    lambda = 1,
     min1se = TRUE,
     infType = "conformal",
     alpha = 0.05,
@@ -522,7 +706,8 @@ ascm <- function(
         scm = scm,
         fixedeff = fixedeff,
         residualize = residualize,
-        lambdaText = lambdaText,
+        lambdaAuto = lambdaAuto,
+        lambda = lambda,
         min1se = min1se,
         infType = infType,
         alpha = alpha,

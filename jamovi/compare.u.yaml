@@ -41,7 +41,7 @@ children:
       label: Exclude donors
       format: string
     - type: CollapseBox
-      label: Methods to compare
+      label: Methods to Compare
       collapsed: true
       children:
           - type: CheckBox
@@ -63,7 +63,7 @@ children:
           - type: CheckBox
             name: cmpSdid
     - type: CollapseBox
-      label: Method settings
+      label: Method Settings
       collapsed: true
       children:
           - type: TextBox

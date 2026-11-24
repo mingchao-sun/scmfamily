@@ -97,6 +97,17 @@ compare_one <- function(key, ctx, opts, inference, ck) {
     out
 }
 
+# One row per ticked method is created in .init() so the table does not change shape when the results arrive.
+compare_init <- function(self) {
+    scm_tr_set(self)
+    opts <- self$options
+    tbl <- self$results$summary
+    for (k in names(compare_methods))
+        if (isTRUE(opts[[compare_methods[[k]]$opt]]))
+            tbl$addRow(rowKey = k, values = list(method = xl(compare_methods[[k]]$label)))
+    invisible(NULL)
+}
+
 compare_run <- function(self, ck = function() NULL) {
     scm_tr_set(self)
     opts <- self$options
@@ -118,7 +129,7 @@ compare_run <- function(self, ck = function() NULL) {
                 times = pan$times, t0 = opts$treatmentTime)
     keys <- names(compare_methods)[vapply(compare_methods, function(m) isTRUE(opts[[m$opt]]), NA)]
     if (length(keys) == 0) {
-        notes$setContent("<p>Tick at least one method under <i>Methods to compare</i>.</p>")
+        notes$setContent("<p>Tick at least one method under <i>Methods to Compare</i>.</p>")
         return(invisible(NULL))
     }
     o <- list(lambda = opts$lambda, nFactors = opts$nFactors, mcLambda = opts$mcLambda,
@@ -137,23 +148,27 @@ compare_run <- function(self, ck = function() NULL) {
     }
     if (length(res) == 0) jmvcore::reject(sprintf(xl("No method could be estimated. %s"), paste(failed, collapse = " ")))
 
+    if (length(failed) > 0)
+        fam_warn(self, ".cmpFailed", paste0(xl("These methods could not be estimated and are left out: "),
+                                           paste(failed, collapse = "; ")))
     notes$setContent(paste0(
         "<h3>Comparison of synthetic control estimators</h3><p>", length(res), " method(s) applied to the same panel, using ",
-        "pre-treatment outcomes only (no covariates). Donor pool: ", length(ctx$dn), " units. Pre-treatment periods: ",
-        length(ctx$pre), "; post-treatment periods: ", length(ctx$post), ". Each method uses the default settings of its own analysis ",
-        "except where set under <i>Method settings</i>. Report all results, not only the most favourable one.</p>",
-        if (length(failed) > 0) paste0("<p><b>Not estimated:</b> ", paste(failed, collapse = "; "), "</p>") else ""))
+        "pre-treatment outcomes only (no covariates). Each method uses the default settings of its own analysis ",
+        "except where set under <i>Method Settings</i>. Report all results, not only the most favourable one.</p>"))
 
     tbl <- self$results$summary
     for (k in names(res)) {
         r <- res[[k]]
-        tbl$addRow(rowKey = k, values = nonan(list(method = xl(compare_methods[[k]]$label), att = r$att,
+        tbl$setRow(rowKey = k, values = nonan(list(method = xl(compare_methods[[k]]$label), att = r$att,
             rmspePre = r$rmspe_pre, rmspePost = r$rmspe_post, ratio = r$ratio,
             nw = if (is.na(r$nw)) NA_integer_ else as.integer(r$nw),
             se = r$se, lower = r$lower, upper = r$upper, p = r$p, basis = r$basis)))
     }
+    tbl$setNote("sample", sprintf(xl("Donor pool: %d units; pre-treatment periods: %d; post-treatment periods: %d."),
+                                  length(ctx$dn), length(ctx$pre), length(ctx$post)), init = FALSE)
     if (isTRUE(opts$showPath)) {
         pt <- self$results$pathTable
+        pt$deleteRows()
         for (i in seq_along(ctx$times)) {
             vals <- list(time = as.character(ctx$times[i]), treated = ctx$Y[i, ctx$tr])
             for (k in names(res)) vals[[k]] <- res[[k]]$path[i]

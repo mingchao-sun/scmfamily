@@ -2,7 +2,7 @@
 # Best run in jamovi's own R with only jamovi/bundled libraries, as the installed module sees them:
 #   R_LIBS_USER=notthere R_LIBS="<modules>/scmfamily/R;<jamovi>/Resources/modules/jmv/R;<jamovi>/Resources/modules/base/R" \
 #     "<jamovi>/Frameworks/R/bin/Rscript.exe" tests/smoke.R
-suppressMessages({library(jmvcore); library(R6); library(ggplot2)})
+suppressMessages({library(jmvcore); library(R6)})
 src <- c("R/common.R", "R/guide.R", "R/method_notes.R", "R/scm_help_text.R", "R/scm_engine.R", "R/sdid_engine.R",
          "R/augsynth_engine.R", "R/multisynth_engine.R", "R/scm_plots.R", "R/ascm_run.R", "R/sdid_run.R", "R/stagascm_run.R",
          "R/compare_run.R")
@@ -31,4 +31,4 @@ for (k in c("scm", "pensc", "demsc", "ascm", "enet", "bscm", "ife", "mc", "sdid"
 run("stagascm (guide settings)", stagascm, mp, outcome = "lemp", unit = "county", time = "year", adoption = "first_treat", fixedeff = FALSE, timeCohort = TRUE)
 run("stagascm + notes", stagascm, mp, outcome = "lemp", unit = "county", time = "year", adoption = "first_treat", fixedeff = FALSE, timeCohort = TRUE, showGuide = TRUE, showHelp = TRUE)
 cat(if (bad == 0) "\nAll analyses ran.\n" else sprintf("\n%d analysis run(s) failed.\n", bad))
-if (bad > 0) quit(status = 1)
+if (bad > 0) stop(sprintf("%d analysis run(s) failed", bad))

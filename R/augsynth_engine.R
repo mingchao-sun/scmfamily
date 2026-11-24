@@ -30,7 +30,7 @@ asyn_make_V <- function(t0, V) {
 
 asyn_synth_qp <- function(X1, X0, V) {
     if (!requireNamespace("osqp", quietly = TRUE) || !requireNamespace("Matrix", quietly = TRUE))
-        stop("The R packages 'osqp' and 'Matrix' are required. Install them with install.packages(c('osqp', 'Matrix')).")
+        stop("The R packages 'osqp' and 'Matrix' are required.")
     n0 <- nrow(X0)
     t0 <- ncol(X0)
     Pmat <- Matrix::bdiag(Matrix::Matrix(0, n0, n0, sparse = TRUE), V)

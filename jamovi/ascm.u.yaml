@@ -62,12 +62,16 @@ children:
             name: fixedeff
           - type: CheckBox
             name: residualize
+          - type: CheckBox
+            name: lambdaAuto
           - type: TextBox
-            name: lambdaText
-            label: Ridge penalty (blank = cross-validation)
-            format: string
+            name: lambda
+            label: Ridge penalty
+            format: number
+            enable: (!lambdaAuto)
           - type: CheckBox
             name: min1se
+            enable: (lambdaAuto)
     - type: CollapseBox
       label: Inference
       collapsed: true
@@ -78,16 +82,20 @@ children:
             name: alpha
             label: Significance level
             format: number
+            enable: (!infType:none)
           - type: ComboBox
             name: conformalType
+            enable: (infType:conformal)
           - type: TextBox
             name: nPerm
             label: Random permutations
             format: number
+            enable: (infType:conformal)
           - type: TextBox
             name: gridSize
             label: Grid size
             format: number
+            enable: (infType:conformal)
           - type: TextBox
             name: seed
             label: Random seed

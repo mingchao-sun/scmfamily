@@ -17,11 +17,53 @@ items:
     - name: notes
       title: Method
       type: Html
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       visible: (outcome)
 
     - name: summary
       title: Overall estimate and balance
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       visible: (outcome)
       refs:
           - benmichael2022
@@ -34,11 +76,31 @@ items:
           - name: value
             title: Value
             type: number
-            format: dp:3
 
     - name: units
       title: Effect by treated unit (or adoption cohort)
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       visible: (outcome)
       columns:
           - name: unit
@@ -47,23 +109,40 @@ items:
           - name: att
             title: Average post-treatment effect
             type: number
-            format: dp:3
           - name: se
             title: Std. error
             type: number
-            format: dp:3
           - name: lower
             title: Lower
             type: number
-            format: dp:3
           - name: upper
             title: Upper
             type: number
-            format: dp:3
 
     - name: event
       title: Average effect by event time
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       visible: (outcome)
       columns:
           - name: k
@@ -72,23 +151,40 @@ items:
           - name: estimate
             title: Estimate
             type: number
-            format: dp:3
           - name: se
             title: Std. error
             type: number
-            format: dp:3
           - name: lower
             title: Lower
             type: number
-            format: dp:3
           - name: upper
             title: Upper
             type: number
-            format: dp:3
 
     - name: balance
       title: Covariate imbalance after weighting
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       visible: (predictors)
       columns:
           - name: covariate
@@ -97,11 +193,31 @@ items:
           - name: average
             title: Average over treated units
             type: number
-            format: dp:3
 
     - name: weights
       title: Donor weights
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       visible: (showWeights)
       columns:
           - name: treated
@@ -113,11 +229,31 @@ items:
           - name: weight
             title: Weight
             type: number
-            format: dp:4
 
     - name: eventPlot
       title: Event-study plot
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatInd
+          - adoption
+          - predictors
+          - fixedeff
+          - timeCohort
+          - nuAuto
+          - nu
+          - lambda
+          - nLeadsAll
+          - nLeads
+          - nLagsAll
+          - nLags
+          - infType
+          - nBoot
+          - alpha
+          - seed
       width: 600
       height: 400
       renderFun: .plotEvent

@@ -14,10 +14,13 @@ stagascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             predictors = NULL,
             fixedeff = TRUE,
             timeCohort = FALSE,
-            nuText = "",
+            nuAuto = TRUE,
+            nu = 0.5,
             lambda = 0,
-            nLeads = "",
-            nLags = "",
+            nLeadsAll = TRUE,
+            nLeads = 10,
+            nLagsAll = TRUE,
+            nLags = 10,
             infType = "bootstrap",
             nBoot = 1000,
             alpha = 0.05,
@@ -76,23 +79,39 @@ stagascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "timeCohort",
                 timeCohort,
                 default=FALSE)
-            private$..nuText <- jmvcore::OptionString$new(
-                "nuText",
-                nuText,
-                default="")
+            private$..nuAuto <- jmvcore::OptionBool$new(
+                "nuAuto",
+                nuAuto,
+                default=TRUE)
+            private$..nu <- jmvcore::OptionNumber$new(
+                "nu",
+                nu,
+                default=0.5,
+                min=0,
+                max=1)
             private$..lambda <- jmvcore::OptionNumber$new(
                 "lambda",
                 lambda,
                 default=0,
                 min=0)
-            private$..nLeads <- jmvcore::OptionString$new(
+            private$..nLeadsAll <- jmvcore::OptionBool$new(
+                "nLeadsAll",
+                nLeadsAll,
+                default=TRUE)
+            private$..nLeads <- jmvcore::OptionInteger$new(
                 "nLeads",
                 nLeads,
-                default="")
-            private$..nLags <- jmvcore::OptionString$new(
+                default=10,
+                min=1)
+            private$..nLagsAll <- jmvcore::OptionBool$new(
+                "nLagsAll",
+                nLagsAll,
+                default=TRUE)
+            private$..nLags <- jmvcore::OptionInteger$new(
                 "nLags",
                 nLags,
-                default="")
+                default=10,
+                min=1)
             private$..infType <- jmvcore::OptionList$new(
                 "infType",
                 infType,
@@ -138,9 +157,12 @@ stagascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..predictors)
             self$.addOption(private$..fixedeff)
             self$.addOption(private$..timeCohort)
-            self$.addOption(private$..nuText)
+            self$.addOption(private$..nuAuto)
+            self$.addOption(private$..nu)
             self$.addOption(private$..lambda)
+            self$.addOption(private$..nLeadsAll)
             self$.addOption(private$..nLeads)
+            self$.addOption(private$..nLagsAll)
             self$.addOption(private$..nLags)
             self$.addOption(private$..infType)
             self$.addOption(private$..nBoot)
@@ -159,9 +181,12 @@ stagascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         predictors = function() private$..predictors$value,
         fixedeff = function() private$..fixedeff$value,
         timeCohort = function() private$..timeCohort$value,
-        nuText = function() private$..nuText$value,
+        nuAuto = function() private$..nuAuto$value,
+        nu = function() private$..nu$value,
         lambda = function() private$..lambda$value,
+        nLeadsAll = function() private$..nLeadsAll$value,
         nLeads = function() private$..nLeads$value,
+        nLagsAll = function() private$..nLagsAll$value,
         nLags = function() private$..nLags$value,
         infType = function() private$..infType$value,
         nBoot = function() private$..nBoot$value,
@@ -179,9 +204,12 @@ stagascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..predictors = NA,
         ..fixedeff = NA,
         ..timeCohort = NA,
-        ..nuText = NA,
+        ..nuAuto = NA,
+        ..nu = NA,
         ..lambda = NA,
+        ..nLeadsAll = NA,
         ..nLeads = NA,
+        ..nLagsAll = NA,
         ..nLags = NA,
         ..infType = NA,
         ..nBoot = NA,
@@ -226,11 +254,53 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="notes",
                 title="Method",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 visible="(outcome)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Overall estimate and balance",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 visible="(outcome)",
                 refs=list(
                     "benmichael2022",
@@ -244,12 +314,32 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="Value", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="units",
                 title="Effect by treated unit (or adoption cohort)",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -259,27 +349,44 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="att", 
                         `title`="Average post-treatment effect", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="se", 
                         `title`="Std. error", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="lower", 
                         `title`="Lower", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="upper", 
                         `title`="Upper", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="event",
                 title="Average effect by event time",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -289,27 +396,44 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="estimate", 
                         `title`="Estimate", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="se", 
                         `title`="Std. error", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="lower", 
                         `title`="Lower", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="upper", 
                         `title`="Upper", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="balance",
                 title="Covariate imbalance after weighting",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 visible="(predictors)",
                 columns=list(
                     list(
@@ -319,12 +443,32 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="average", 
                         `title`="Average over treated units", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="weights",
                 title="Donor weights",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 visible="(showWeights)",
                 columns=list(
                     list(
@@ -338,12 +482,32 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="weight", 
                         `title`="Weight", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="eventPlot",
                 title="Event-study plot",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatInd",
+                    "adoption",
+                    "predictors",
+                    "fixedeff",
+                    "timeCohort",
+                    "nuAuto",
+                    "nu",
+                    "lambda",
+                    "nLeadsAll",
+                    "nLeads",
+                    "nLagsAll",
+                    "nLags",
+                    "infType",
+                    "nBoot",
+                    "alpha",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotEvent",
@@ -384,10 +548,13 @@ stagascmBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   pre-treatment outcomes.
 #' @param fixedeff .
 #' @param timeCohort .
-#' @param nuText Weight on the pooled balance relative to separate balance. 0
-#'   fits each treated unit separately, 1 only balances the average.
+#' @param nuAuto .
+#' @param nu Weight on the pooled balance relative to separate balance. 0 fits
+#'   each treated unit separately, 1 only balances the average.
 #' @param lambda .
+#' @param nLeadsAll .
 #' @param nLeads .
+#' @param nLagsAll .
 #' @param nLags .
 #' @param infType .
 #' @param nBoot .
@@ -426,10 +593,13 @@ stagascm <- function(
     predictors,
     fixedeff = TRUE,
     timeCohort = FALSE,
-    nuText = "",
+    nuAuto = TRUE,
+    nu = 0.5,
     lambda = 0,
-    nLeads = "",
-    nLags = "",
+    nLeadsAll = TRUE,
+    nLeads = 10,
+    nLagsAll = TRUE,
+    nLags = 10,
     infType = "bootstrap",
     nBoot = 1000,
     alpha = 0.05,
@@ -467,9 +637,12 @@ stagascm <- function(
         predictors = predictors,
         fixedeff = fixedeff,
         timeCohort = timeCohort,
-        nuText = nuText,
+        nuAuto = nuAuto,
+        nu = nu,
         lambda = lambda,
+        nLeadsAll = nLeadsAll,
         nLeads = nLeads,
+        nLagsAll = nLagsAll,
         nLags = nLags,
         infType = infType,
         nBoot = nBoot,

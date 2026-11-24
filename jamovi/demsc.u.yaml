@@ -56,10 +56,7 @@ children:
             name: placeboPreRatio
             label: Pre-fit filter (max RMSPE ratio)
             format: number
-    - type: CollapseBox
-      label: Conformal inference
-      collapsed: true
-      children:
+            enable: (placebo)
           - type: CheckBox
             name: conformal
     - type: CollapseBox

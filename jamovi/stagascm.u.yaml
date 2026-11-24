@@ -57,22 +57,31 @@ children:
             name: fixedeff
           - type: CheckBox
             name: timeCohort
+          - type: CheckBox
+            name: nuAuto
           - type: TextBox
-            name: nuText
-            label: Pooling parameter nu (blank = automatic)
-            format: string
+            name: nu
+            label: Pooling parameter nu
+            format: number
+            enable: (!nuAuto)
           - type: TextBox
             name: lambda
             label: Ridge penalty on weights
             format: number
+          - type: CheckBox
+            name: nLeadsAll
           - type: TextBox
             name: nLeads
-            label: Post-treatment periods (blank = all)
-            format: string
+            label: Post-treatment periods
+            format: number
+            enable: (!nLeadsAll)
+          - type: CheckBox
+            name: nLagsAll
           - type: TextBox
             name: nLags
-            label: Pre-treatment periods (blank = all)
-            format: string
+            label: Pre-treatment periods
+            format: number
+            enable: (!nLagsAll)
     - type: CollapseBox
       label: Inference
       collapsed: true
@@ -83,10 +92,12 @@ children:
             name: nBoot
             label: Bootstrap replications
             format: number
+            enable: (infType:bootstrap)
           - type: TextBox
             name: alpha
             label: Significance level
             format: number
+            enable: (!infType:none)
           - type: TextBox
             name: seed
             label: Random seed

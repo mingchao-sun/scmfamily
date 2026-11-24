@@ -9,11 +9,11 @@ maintainer: Mingchao Sun <mingchao.sun@hotmail.com>
 date: '2026-11-20'
 type: R
 description: >-
-  Ten synthetic control estimators for comparative case studies and panel data:
-  classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive
-  fixed effects, matrix completion, synthetic difference-in-differences and
-  staggered augmented synthetic control, with placebo, conformal, jackknife and
-  bootstrap inference.
+  Ten synthetic control estimators and a comparison analysis for comparative
+  case studies and panel data: classic, penalized, demeaned, augmented,
+  elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic
+  difference-in-differences and staggered augmented synthetic control, with
+  placebo, conformal, jackknife and bootstrap inference.
 datasets:
   - name: California Proposition 99
     path: prop99_long.csv

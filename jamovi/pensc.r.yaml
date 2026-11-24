@@ -17,11 +17,34 @@ items:
     - name: notes
       title: Method
       type: Html
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - lambda
+          - predictors
+          - covWeight
       visible: (outcome)
 
     - name: summary
       title: Estimate and pre/post fit
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - lambda
+          - conformal
+          - predictors
+          - covWeight
       visible: (outcome)
       refs:
           - abadie2021
@@ -34,11 +57,21 @@ items:
           - name: value
             title: Value
             type: number
-            format: dp:3
 
     - name: weights
       title: Donor weights
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - lambda
+          - predictors
+          - covWeight
       visible: (outcome)
       columns:
           - name: unit
@@ -47,11 +80,21 @@ items:
           - name: weight
             title: Weight
             type: number
-            format: dp:4
 
     - name: balance
       title: Covariate balance (pre-treatment means)
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - lambda
+          - predictors
+          - covWeight
       visible: (predictors)
       columns:
           - name: predictor
@@ -60,28 +103,52 @@ items:
           - name: treated
             title: Treated
             type: number
-            format: dp:3
           - name: synthetic
             title: Synthetic
             type: number
-            format: dp:3
 
     - name: inference
       title: Permutation inference
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - placebo
+          - placeboPreRatio
+          - lambda
+          - predictors
+          - covWeight
       visible: (placebo)
       columns:
           - name: metric
             title: Test
             type: text
-          - name: value
-            title: Value
+          - name: p
+            title: p
             type: number
-            format: dp:3
+            format: zto,pvalue
 
     - name: placeboTable
       title: Placebo units
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - placebo
+          - placeboPreRatio
+          - lambda
+          - predictors
+          - covWeight
       visible: (placebo)
       columns:
           - name: unit
@@ -90,15 +157,12 @@ items:
           - name: ratio
             title: Post/pre RMSPE
             type: number
-            format: dp:3
           - name: preRmspe
             title: Pre RMSPE
             type: number
-            format: dp:3
           - name: att
             title: ATT
             type: number
-            format: dp:3
           - name: included
             title: In filtered test
             type: text
@@ -106,6 +170,17 @@ items:
     - name: pathTable
       title: Period-by-period path
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - lambda
+          - predictors
+          - covWeight
       visible: (showPath)
       columns:
           - name: time
@@ -114,19 +189,27 @@ items:
           - name: treated
             title: Treated
             type: number
-            format: dp:3
           - name: synthetic
             title: Counterfactual
             type: number
-            format: dp:3
           - name: gap
             title: Gap
             type: number
-            format: dp:3
 
     - name: pathsPlot
       title: Treated vs counterfactual
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - lambda
+          - predictors
+          - covWeight
       width: 600
       height: 400
       renderFun: .plotPaths
@@ -135,6 +218,19 @@ items:
     - name: gapsPlot
       title: Gap and placebo gaps
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - placebo
+          - placeboPreRatio
+          - lambda
+          - predictors
+          - covWeight
       width: 600
       height: 400
       renderFun: .plotGaps

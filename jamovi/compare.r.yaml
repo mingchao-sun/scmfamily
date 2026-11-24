@@ -17,11 +17,59 @@ items:
     - name: notes
       title: Method
       type: Html
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - cmpScm
+          - cmpPen
+          - cmpDem
+          - cmpAscm
+          - cmpEnet
+          - cmpBscm
+          - cmpIfe
+          - cmpMc
+          - cmpSdid
+          - inference
+          - lambda
+          - nFactors
+          - mcLambda
+          - bayesDraws
+          - optStarts
+          - seed
       visible: (outcome)
 
     - name: summary
       title: Estimates by method
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - cmpScm
+          - cmpPen
+          - cmpDem
+          - cmpAscm
+          - cmpEnet
+          - cmpBscm
+          - cmpIfe
+          - cmpMc
+          - cmpSdid
+          - inference
+          - lambda
+          - nFactors
+          - mcLambda
+          - bayesDraws
+          - optStarts
+          - seed
       visible: (outcome)
       refs:
           - abadie2010
@@ -40,38 +88,31 @@ items:
           - name: att
             title: ATT
             type: number
-            format: dp:3
           - name: rmspePre
             title: Pre RMSPE
             type: number
-            format: dp:3
           - name: rmspePost
             title: Post RMSPE
             type: number
-            format: dp:3
           - name: ratio
             title: Post/pre ratio
             type: number
-            format: dp:3
           - name: nw
             title: Donors used
             type: integer
           - name: se
             title: SE
             type: number
-            format: dp:3
           - name: lower
             title: Lower 95%
             type: number
-            format: dp:3
           - name: upper
             title: Upper 95%
             type: number
-            format: dp:3
           - name: p
             title: p-value
             type: number
-            format: dp:3
+            format: zto,pvalue
           - name: basis
             title: Uncertainty based on
             type: text
@@ -79,6 +120,30 @@ items:
     - name: pathTable
       title: Period-by-period counterfactuals
       type: Table
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - cmpScm
+          - cmpPen
+          - cmpDem
+          - cmpAscm
+          - cmpEnet
+          - cmpBscm
+          - cmpIfe
+          - cmpMc
+          - cmpSdid
+          - inference
+          - lambda
+          - nFactors
+          - mcLambda
+          - bayesDraws
+          - optStarts
+          - seed
       visible: (showPath)
       columns:
           - name: time
@@ -87,56 +152,70 @@ items:
           - name: treated
             title: Treated
             type: number
-            format: dp:3
           - name: scm
             title: "Synthetic Control (classic)"
             type: number
-            format: dp:3
             visible: (cmpScm)
           - name: pen
             title: "Penalized"
             type: number
-            format: dp:3
             visible: (cmpPen)
           - name: dem
             title: "Demeaned"
             type: number
-            format: dp:3
             visible: (cmpDem)
           - name: ascm
             title: "Augmented (ridge)"
             type: number
-            format: dp:3
             visible: (cmpAscm)
           - name: enet
             title: "Elastic-Net"
             type: number
-            format: dp:3
             visible: (cmpEnet)
           - name: bscm
             title: "Bayesian"
             type: number
-            format: dp:3
             visible: (cmpBscm)
           - name: ife
             title: "Interactive Fixed Effects"
             type: number
-            format: dp:3
             visible: (cmpIfe)
           - name: mc
             title: "Matrix Completion"
             type: number
-            format: dp:3
             visible: (cmpMc)
           - name: sdid
             title: "SDID"
             type: number
-            format: dp:3
             visible: (cmpSdid)
 
     - name: pathsPlot
       title: Treated vs counterfactuals
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - cmpScm
+          - cmpPen
+          - cmpDem
+          - cmpAscm
+          - cmpEnet
+          - cmpBscm
+          - cmpIfe
+          - cmpMc
+          - cmpSdid
+          - inference
+          - lambda
+          - nFactors
+          - mcLambda
+          - bayesDraws
+          - optStarts
+          - seed
       width: 650
       height: 480
       renderFun: .plotPaths
@@ -145,6 +224,30 @@ items:
     - name: gapsPlot
       title: Gaps by method
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - cmpScm
+          - cmpPen
+          - cmpDem
+          - cmpAscm
+          - cmpEnet
+          - cmpBscm
+          - cmpIfe
+          - cmpMc
+          - cmpSdid
+          - inference
+          - lambda
+          - nFactors
+          - mcLambda
+          - bayesDraws
+          - optStarts
+          - seed
       width: 650
       height: 480
       renderFun: .plotGaps
@@ -153,6 +256,30 @@ items:
     - name: attPlot
       title: ATT by method
       type: Image
+      clearWith:
+          - data
+          - outcome
+          - unit
+          - time
+          - treatedUnit
+          - treatmentTime
+          - donorExclude
+          - cmpScm
+          - cmpPen
+          - cmpDem
+          - cmpAscm
+          - cmpEnet
+          - cmpBscm
+          - cmpIfe
+          - cmpMc
+          - cmpSdid
+          - inference
+          - lambda
+          - nFactors
+          - mcLambda
+          - bayesDraws
+          - optStarts
+          - seed
       width: 650
       height: 480
       renderFun: .plotAtt

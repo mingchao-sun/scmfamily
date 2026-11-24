@@ -16,7 +16,6 @@ mcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             placeboPreRatio = 2,
             showPath = FALSE,
             mcLambda = 0.1,
-            conformal = FALSE,
             showGuide = FALSE,
             showHelp = FALSE, ...) {
 
@@ -77,10 +76,6 @@ mcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 mcLambda,
                 default=0.1,
                 min=0)
-            private$..conformal <- jmvcore::OptionBool$new(
-                "conformal",
-                conformal,
-                default=FALSE)
             private$..showGuide <- jmvcore::OptionBool$new(
                 "showGuide",
                 showGuide,
@@ -100,7 +95,6 @@ mcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..placeboPreRatio)
             self$.addOption(private$..showPath)
             self$.addOption(private$..mcLambda)
-            self$.addOption(private$..conformal)
             self$.addOption(private$..showGuide)
             self$.addOption(private$..showHelp)
         }),
@@ -115,7 +109,6 @@ mcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         placeboPreRatio = function() private$..placeboPreRatio$value,
         showPath = function() private$..showPath$value,
         mcLambda = function() private$..mcLambda$value,
-        conformal = function() private$..conformal$value,
         showGuide = function() private$..showGuide$value,
         showHelp = function() private$..showHelp$value),
     private = list(
@@ -129,7 +122,6 @@ mcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..placeboPreRatio = NA,
         ..showPath = NA,
         ..mcLambda = NA,
-        ..conformal = NA,
         ..showGuide = NA,
         ..showHelp = NA)
 )
@@ -142,7 +134,6 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         summary = function() private$.items[["summary"]],
-        weights = function() private$.items[["weights"]],
         inference = function() private$.items[["inference"]],
         placeboTable = function() private$.items[["placeboTable"]],
         pathTable = function() private$.items[["pathTable"]],
@@ -169,11 +160,29 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="notes",
                 title="Method",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "mcLambda"),
                 visible="(outcome)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Estimate and pre/post fit",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "mcLambda"),
                 visible="(outcome)",
                 refs=list(
                     "athey2021"),
@@ -185,27 +194,22 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="Value", 
-                        `type`="number", 
-                        `format`="dp:3"))))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="weights",
-                title="Donor weights",
-                visible="(outcome)",
-                columns=list(
-                    list(
-                        `name`="unit", 
-                        `title`="Donor unit", 
-                        `type`="text"),
-                    list(
-                        `name`="weight", 
-                        `title`="Weight", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="inference",
                 title="Permutation inference",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "placebo",
+                    "placeboPreRatio",
+                    "mcLambda"),
                 visible="(placebo)",
                 columns=list(
                     list(
@@ -213,14 +217,25 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Test", 
                         `type`="text"),
                     list(
-                        `name`="value", 
-                        `title`="Value", 
+                        `name`="p", 
+                        `title`="p", 
                         `type`="number", 
-                        `format`="dp:3"))))
+                        `format`="zto,pvalue"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="placeboTable",
                 title="Placebo units",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "placebo",
+                    "placeboPreRatio",
+                    "mcLambda"),
                 visible="(placebo)",
                 columns=list(
                     list(
@@ -230,18 +245,15 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="ratio", 
                         `title`="Post/pre RMSPE", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="preRmspe", 
                         `title`="Pre RMSPE", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="att", 
                         `title`="ATT", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="included", 
                         `title`="In filtered test", 
@@ -250,6 +262,15 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="pathTable",
                 title="Period-by-period path",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "mcLambda"),
                 visible="(showPath)",
                 columns=list(
                     list(
@@ -259,22 +280,28 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="treated", 
                         `title`="Treated", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="synthetic", 
                         `title`="Counterfactual", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="gap", 
                         `title`="Gap", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pathsPlot",
                 title="Treated vs counterfactual",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "mcLambda"),
                 width=600,
                 height=400,
                 renderFun=".plotPaths",
@@ -283,6 +310,17 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="gapsPlot",
                 title="Gap and placebo gaps",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "treatedUnit",
+                    "treatmentTime",
+                    "donorExclude",
+                    "placebo",
+                    "placeboPreRatio",
+                    "mcLambda"),
                 width=600,
                 height=400,
                 renderFun=".plotGaps",
@@ -323,7 +361,6 @@ mcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param placeboPreRatio .
 #' @param showPath .
 #' @param mcLambda .
-#' @param conformal .
 #' @param showGuide .
 #' @param showHelp .
 #' @return A results object containing:
@@ -332,7 +369,6 @@ mcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$weights} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$inference} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$placeboTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pathTable} \tab \tab \tab \tab \tab a table \cr
@@ -359,7 +395,6 @@ mc <- function(
     placeboPreRatio = 2,
     showPath = FALSE,
     mcLambda = 0.1,
-    conformal = FALSE,
     showGuide = FALSE,
     showHelp = FALSE) {
 
@@ -388,7 +423,6 @@ mc <- function(
         placeboPreRatio = placeboPreRatio,
         showPath = showPath,
         mcLambda = mcLambda,
-        conformal = conformal,
         showGuide = showGuide,
         showHelp = showHelp)
 

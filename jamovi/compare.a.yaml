@@ -96,7 +96,7 @@ options:
       default: true
 
     - name: inference
-      title: Add each method's own uncertainty measure
+      title: Method-specific uncertainty
       type: Bool
       default: false
 

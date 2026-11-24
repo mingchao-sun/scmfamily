@@ -196,11 +196,39 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="notes",
                 title="Method",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(outcome)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Estimate",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(outcome)",
                 refs=list(
                     "arkhangelsky2021",
@@ -213,12 +241,25 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="Value", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="weights",
                 title="Unit weights (omega)",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -228,12 +269,25 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="weight", 
                         `title`="Weight", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="timeWeights",
                 title="Time weights (lambda)",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -243,12 +297,25 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="weight", 
                         `title`="Weight", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="covCoef",
                 title="Covariate coefficients",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(predictors)",
                 columns=list(
                     list(
@@ -258,12 +325,25 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="estimate", 
                         `title`="Estimate", 
-                        `type`="number", 
-                        `format`="dp:4"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="effectCurve",
                 title="Effect curve (post-treatment periods)",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -273,12 +353,25 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="effect", 
                         `title`="Effect", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="pathTable",
                 title="Period-by-period path",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 visible="(showPath)",
                 columns=list(
                     list(
@@ -288,22 +381,33 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="treated", 
                         `title`="Treated (average)", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="synthetic", 
                         `title`="Counterfactual", 
-                        `type`="number", 
-                        `format`="dp:3"),
+                        `type`="number"),
                     list(
                         `name`="gap", 
                         `title`="Gap", 
-                        `type`="number", 
-                        `format`="dp:3"))))
+                        `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pathsPlot",
                 title="Treated vs counterfactual",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotPaths",
@@ -312,6 +416,20 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="gapsPlot",
                 title="Gap between treated and counterfactual",
+                clearWith=list(
+                    "data",
+                    "outcome",
+                    "unit",
+                    "time",
+                    "predictors",
+                    "treatedUnit",
+                    "extraTreated",
+                    "treatmentTime",
+                    "donorExclude",
+                    "estimator",
+                    "seMethod",
+                    "seReps",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotGaps",

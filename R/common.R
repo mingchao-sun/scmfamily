@@ -25,7 +25,7 @@ fam_info <- list(
     bscm = list(
         title = "Bayesian synthetic control (horseshoe shrinkage)",
         cite  = "Kim, Lee and Gupta (2020), Journal of Marketing Research 57(5)",
-        note  = "Donor coefficients carry horseshoe shrinkage priors and are not constrained to the simplex; the intercept is free. The ATT is the posterior mean with a 95% credible interval that includes the sampling error of the post-treatment outcomes. The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. This regression form follows Kim et al. (2020) in spirit; check the exact prior specification against the paper before publication."),
+        note  = "Donor coefficients carry horseshoe shrinkage priors and are not constrained to the simplex; the intercept is free. The ATT is the posterior mean with a 95% credible interval that includes the sampling error of the post-treatment outcomes. The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler is a regression form of the horseshoe model of Kim et al. (2020), not a port of the authors' code."),
     mc = list(
         title = "Matrix completion (nuclear-norm regularised)",
         cite  = "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021), Journal of the American Statistical Association 116(536)",
@@ -35,7 +35,7 @@ fam_info <- list(
 # min 0.5 w'Qw + cvec'w  subject to  sum(w) = 1, w >= 0
 fam_qp_simplex <- function(Q, cvec) {
     if (!requireNamespace("quadprog", quietly = TRUE))
-        stop("The R package 'quadprog' is required. Install it with install.packages('quadprog').")
+        stop("The R package 'quadprog' is required.")
     cvec <- as.vector(cvec)
     n <- length(cvec)
     Q <- (Q + t(Q)) / 2
@@ -243,7 +243,7 @@ fam_enet_coef <- function(ef, lambda_paper) {
 }
 fam_enet <- function(Y, tr, dn, pre, post, alpha = 0.5, cv_alpha = FALSE, fixed = NULL) {
     if (!requireNamespace("glmnet", quietly = TRUE))
-        stop("The R package 'glmnet' is required. Install it with install.packages('glmnet').")
+        stop("The R package 'glmnet' is required.")
     if (!cv_alpha && (!is.finite(alpha) || alpha < 0 || alpha > 1))
         stop(xl("The mixing parameter alpha must lie in [0, 1]."))
     if (!is.null(fixed)) {                           # penalty given (conformal inference): no cross-validation
@@ -381,7 +381,175 @@ fam_opt <- function(opts, name, default) {
     if (is.null(v)) default else v
 }
 
-# Shared analysis body used by all four jamovi analyses.
+# Report a problem the user should see (something requested did not happen) as a warning notice
+# at the top of the results.
+fam_warn <- function(self, name, msg) {
+    tryCatch({
+        n <- jmvcore::Notice$new(self$options, name = name, type = jmvcore::NoticeType$WARNING, content = msg)
+        self$results$insert(1, n)
+    }, error = function(e) NULL)
+    invisible(NULL)
+}
+
+# Rows of the summary and inference tables that depend only on the options are created in
+# .init() so that the table skeleton does not change when the estimate arrives.
+fam_init <- function(self, method) {
+    scm_tr_set(self)
+    opts <- self$options
+    tbl <- self$results$summary
+    add <- function(key, label) tbl$addRow(rowKey = key, values = list(metric = xl(label)))
+    add("att", "Average treatment effect on the treated (ATT)")
+    add("pre", "RMSPE, pre-treatment")
+    add("post", "RMSPE, post-treatment")
+    add("ratio", "Post / pre RMSPE ratio")
+    if (method == "bscm") {
+        add("cri_lo", "ATT 95% credible interval, lower")
+        add("cri_hi", "ATT 95% credible interval, upper")
+    }
+    if (method == "enet") {
+        add("en_alpha", "Elastic-net mixing alpha (selected)")
+        add("en_lambda", "Elastic-net penalty lambda (selected, paper scale)")
+        add("en_int", "Intercept")
+    }
+    if (isTRUE(fam_opt(opts, "conformal", FALSE))) {
+        add("conf_p", "Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)")
+        add("conf_lo", "Conformal 95% interval, lower")
+        add("conf_hi", "Conformal 95% interval, upper")
+    }
+    if (isTRUE(opts$placebo)) {
+        inf <- self$results$inference
+        inf$addRow(rowKey = "p_ratio", values = list(metric = xl("Permutation p, RMSPE ratio (all donors)")))
+        inf$addRow(rowKey = "p_filt", values = list(metric = sprintf(xl("Permutation p, RMSPE ratio (pre-fit filter %.1f)"), opts$placeboPreRatio)))
+        inf$addRow(rowKey = "p_att", values = list(metric = xl("Permutation p, |ATT| (two-sided)")))
+    }
+    invisible(NULL)
+}
+
+fam_fill_summary <- function(self, method, fit, pan, covars, covw, cov, lam, nfc, enA, ndr, acv, ck) {
+    opts <- self$options
+    tbl <- self$results$summary
+    Y <- pan$Y; tr <- pan$treated; dn <- pan$donors; pre <- pan$pre; post <- pan$post
+    set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))
+    set("att", fit$att)
+    set("pre", fit$rmspe_pre)
+    set("post", fit$rmspe_post)
+    set("ratio", fit$ratio)
+    if (!is.null(fit$cri)) { set("cri_lo", fit$cri[1]); set("cri_hi", fit$cri[2]) }
+    if (method == "enet" && !is.null(fit$extra)) {
+        set("en_alpha", fit$extra$alpha)
+        set("en_lambda", fit$extra$lambda)
+        set("en_int", fit$extra$intercept)
+    }
+    note <- sprintf(xl("Donor pool: %d units; pre-treatment periods: %d; post-treatment periods: %d."),
+                    length(dn), length(pre), length(post))
+    if (method != "mc") {            # Matrix Completion has no weights table at all
+        wt <- self$results$weights
+        wt$deleteRows()
+        if (!is.null(fit$w)) {
+            note <- paste0(note, " ", sprintf(xl("Donors with nonzero weight: %d."), sum(abs(fit$w) > 1e-6)))
+            w <- sort(fit$w, decreasing = TRUE)
+            for (u in names(w))
+                wt$addRow(rowKey = u, values = list(unit = u, weight = as.numeric(w[[u]])))
+        } else {
+            # factor models have no donor weights: hide the empty table
+            wt$setVisible(FALSE)
+        }
+    }
+    tbl$setNote("sample", note, init = FALSE)
+
+    if (!is.null(cov) && method %in% c("penalized", "demeaned")) {
+        M <- matrix(apply(cov[pre, c(tr, dn), , drop = FALSE], c(2, 3), mean, na.rm = TRUE),
+                    length(dn) + 1, length(covars), dimnames = list(c(tr, dn), covars))
+        bt <- self$results$balance
+        bt$deleteRows()
+        for (k in covars)
+            bt$addRow(rowKey = k, values = list(predictor = k, treated = M[tr, k],
+                      synthetic = sum(fit$w[dn] * M[dn, k])))
+    }
+    if (!is.null(fit$beta)) {
+        ct <- self$results$covCoef
+        ct$deleteRows()
+        for (k in names(fit$beta))
+            ct$addRow(rowKey = k, values = list(covariate = k, estimate = fit$beta[[k]]))
+    }
+
+    if (isTRUE(fam_opt(opts, "conformal", FALSE))) {
+        pars <- list(lambda = lam, nfac = nfc, alpha = enA, ndraw = ndr, cov = cov, covw = covw, acv = acv,
+                     enfix = if (method == "enet" && !is.null(fit$extra)) list(alpha = fit$extra$alpha, lambda = fit$extra$lambda) else NULL)
+        err <- NULL
+        cf <- tryCatch(fam_conformal(method, Y, tr, dn, pre, post, fit$att, fit$gap, pars, ck = ck),
+                       error = function(e) { err <<- conditionMessage(e); NULL })
+        if (!is.null(cf)) {
+            set("conf_p", cf$p0)
+            set("conf_lo", cf$lower)
+            set("conf_hi", cf$upper)
+        } else {
+            fam_warn(self, ".confFailed", paste0(xl("Conformal inference could not be computed: "), err))
+        }
+    }
+    if (isTRUE(opts$showPath)) {
+        times <- pan$times
+        pt <- self$results$pathTable
+        pt$deleteRows()
+        for (i in seq_along(times))
+            pt$addRow(rowKey = as.character(times[i]),
+                      values = list(time = as.character(times[i]), treated = Y[i, tr],
+                                    synthetic = fit$path[i], gap = fit$gap[i]))
+    }
+    invisible(NULL)
+}
+
+fam_run_placebo <- function(self, method, fit, pan, lam, nfc, enA, ndr, mcl, cov, covw, acv, ck) {
+    opts <- self$options
+    Y <- pan$Y; tr <- pan$treated; dn <- pan$donors; pre <- pan$pre; post <- pan$post
+    plac <- list()
+    nfail <- 0L
+    for (j in dn) {
+        ck()
+        f <- tryCatch(fam_fit(method, Y, j, setdiff(dn, j), pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv),
+                      error = function(e) NULL)
+        if (!is.null(f)) { f$unit <- j; plac[[j]] <- f } else nfail <- nfail + 1L
+    }
+    if (length(plac) < 1) jmvcore::reject(xl("No placebo fits could be computed."))
+    if (nfail > 0)
+        fam_warn(self, ".placeboFailed", sprintf(
+            xl("%d of %d placebo fits failed and were left out; the permutation p-values use the remaining %d donors."),
+            nfail, length(dn), length(plac)))
+    all_ratio <- c(fit$ratio, vapply(plac, function(f) f$ratio, 0))
+    all_att <- c(fit$att, vapply(plac, function(f) f$att, 0))
+    all_pre <- c(fit$rmspe_pre, vapply(plac, function(f) f$rmspe_pre, 0))
+    incl <- all_pre <= opts$placeboPreRatio * fit$rmspe_pre
+    incl[1] <- TRUE
+
+    inf <- self$results$inference
+    setp <- function(key, v) inf$setRow(rowKey = key, values = list(p = v))
+    setp("p_ratio", mean(all_ratio >= fit$ratio))
+    setp("p_filt", mean(all_ratio[incl] >= fit$ratio))
+    setp("p_att", mean(abs(all_att) >= abs(fit$att)))
+    inf$setNote("kept", sprintf(xl("Placebo units kept by the pre-fit filter: %d."), sum(incl) - 1), init = FALSE)
+
+    pl <- self$results$placeboTable
+    pl$deleteRows()
+    pl$addRow(rowKey = "__treated__", values = list(unit = sprintf(xl("%s (treated)"), tr), ratio = fit$ratio,
+              preRmspe = fit$rmspe_pre, att = fit$att, included = xl("yes")))
+    for (f in plac)
+        pl$addRow(rowKey = f$unit, values = list(unit = f$unit, ratio = f$ratio, preRmspe = f$rmspe_pre,
+                  att = f$att, included = if (f$rmspe_pre <= opts$placeboPreRatio * fit$rmspe_pre) xl("yes") else xl("no")))
+    plac
+}
+
+fam_set_plot_state <- function(self, pan, fit, plac) {
+    Y <- pan$Y; tr <- pan$treated; times <- pan$times
+    t0 <- times[pan$post[1]]
+    label <- self$options$outcome
+    self$results$pathsPlot$setState(list(times = times, treated = Y[, tr], path = fit$path,
+                                         t0 = t0, label = label))
+    gaps <- if (is.null(plac)) list() else lapply(plac, function(f) f$gap)
+    self$results$gapsPlot$setState(list(times = times, gap = fit$gap, placebo = gaps,
+                                        t0 = t0, label = label))
+}
+
+# Shared analysis body used by the six analyses that run on the common engine.
 fam_run <- function(self, method, ck = function() NULL) {
     scm_tr_set(self)
     opts <- self$options
@@ -410,16 +578,12 @@ fam_run <- function(self, method, ck = function() NULL) {
     covw <- fam_opt(opts, "covWeight", 1)
     cov <- pan$cov
     Y <- pan$Y; tr <- pan$treated; dn <- pan$donors
-    pre <- pan$pre; post <- pan$post; times <- pan$times
-    t0 <- times[post[1]]
+    pre <- pan$pre; post <- pan$post
 
     fit <- tryCatch(fam_fit(method, Y, tr, dn, pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv),
                     error = function(e) jmvcore::reject(conditionMessage(e)))
 
-    notes_txt <- paste0(
-        "<h3>", info$title, "</h3><p>", info$note, "</p><p>Reference: ", info$cite,
-        ". Donor pool: ", length(dn), " units. Pre-treatment periods: ", length(pre),
-        "; post-treatment periods: ", length(post), ".</p>")
+    notes_txt <- paste0("<h3>", info$title, "</h3><p>", info$note, "</p>")
     if (!is.null(cov)) {
         notes_txt <- paste0(notes_txt, "<p>Covariates: ", paste(covars, collapse = ", "), ". ",
             if (method == "ife")
@@ -429,105 +593,11 @@ fam_run <- function(self, method, ck = function() NULL) {
     }
     notes$setContent(notes_txt)
 
-    tbl <- self$results$summary
-    tbl$addRow(rowKey = "att", values = list(metric = xl("Average treatment effect on the treated (ATT)"), value = fit$att))
-    tbl$addRow(rowKey = "pre", values = list(metric = xl("RMSPE, pre-treatment"), value = fit$rmspe_pre))
-    tbl$addRow(rowKey = "post", values = list(metric = xl("RMSPE, post-treatment"), value = fit$rmspe_post))
-    tbl$addRow(rowKey = "ratio", values = list(metric = xl("Post / pre RMSPE ratio"), value = fit$ratio))
-    if (!is.null(fit$cri)) {
-        tbl$addRow(rowKey = "cri_lo", values = list(metric = xl("ATT 95% credible interval, lower"), value = fit$cri[1]))
-        tbl$addRow(rowKey = "cri_hi", values = list(metric = xl("ATT 95% credible interval, upper"), value = fit$cri[2]))
-    }
-    if (method == "enet" && !is.null(fit$extra)) {
-        tbl$addRow(rowKey = "en_alpha", values = list(metric = xl("Elastic-net mixing alpha (selected)"), value = fit$extra$alpha))
-        tbl$addRow(rowKey = "en_lambda", values = list(metric = xl("Elastic-net penalty lambda (selected, paper scale)"), value = fit$extra$lambda))
-        tbl$addRow(rowKey = "en_int", values = list(metric = xl("Intercept"), value = fit$extra$intercept))
-    }
-    if (!is.null(fit$w)) {
-        tbl$addRow(rowKey = "nw", values = list(metric = xl("Donors with nonzero weight"), value = sum(abs(fit$w) > 1e-6)))
-        w <- sort(fit$w, decreasing = TRUE)
-        for (u in names(w))
-            self$results$weights$addRow(rowKey = u, values = list(unit = u, weight = as.numeric(w[[u]])))
-    } else {
-        # factor and low-rank models have no donor weights: hide the empty table
-        self$results$weights$setVisible(FALSE)
-    }
-
-    if (!is.null(cov) && method %in% c("penalized", "demeaned")) {
-        M <- matrix(apply(cov[pre, c(tr, dn), , drop = FALSE], c(2, 3), mean, na.rm = TRUE),
-                    length(dn) + 1, length(covars), dimnames = list(c(tr, dn), covars))
-        bt <- self$results$balance
-        for (k in covars)
-            bt$addRow(rowKey = k, values = list(predictor = k, treated = M[tr, k],
-                      synthetic = sum(fit$w[dn] * M[dn, k])))
-    }
-    if (!is.null(fit$beta)) {
-        ct <- self$results$covCoef
-        for (k in names(fit$beta))
-            ct$addRow(rowKey = k, values = list(covariate = k, estimate = fit$beta[[k]]))
-    }
-
-    if (isTRUE(fam_opt(opts, "conformal", FALSE))) {
-        if (method %in% c("penalized", "demeaned", "enet", "ife")) {
-            pars <- list(lambda = lam, nfac = nfc, alpha = enA, ndraw = ndr, cov = cov, covw = covw, acv = acv,
-                         enfix = if (method == "enet" && !is.null(fit$extra)) list(alpha = fit$extra$alpha, lambda = fit$extra$lambda) else NULL)
-            cf <- tryCatch(fam_conformal(method, Y, tr, dn, pre, post, fit$att, fit$gap, pars, ck = ck),
-                           error = function(e) NULL)
-            if (!is.null(cf)) {
-                tbl$addRow(rowKey = "conf_p", values = list(metric = xl("Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)"), value = cf$p0))
-                tbl$addRow(rowKey = "conf_lo", values = list(metric = xl("Conformal 95% interval, lower"), value = cf$lower))
-                tbl$addRow(rowKey = "conf_hi", values = list(metric = xl("Conformal 95% interval, upper"), value = cf$upper))
-            }
-        } else {
-            notes$setContent(paste0(notes_txt, "<p>Conformal inference is available for penalized, demeaned, elastic-net and interactive fixed-effects estimators only.</p>"))
-        }
-    }
-    if (isTRUE(opts$showPath)) {
-        pt <- self$results$pathTable
-        for (i in seq_along(times))
-            pt$addRow(rowKey = as.character(times[i]),
-                      values = list(time = as.character(times[i]), treated = Y[i, tr],
-                                    synthetic = fit$path[i], gap = fit$gap[i]))
-    }
-
+    fam_fill_summary(self, method, fit, pan, covars, covw, cov, lam, nfc, enA, ndr, acv, ck)
     plac <- NULL
-    if (isTRUE(opts$placebo)) {
-        plac <- list()
-        for (j in dn) {
-            ck()
-            f <- tryCatch(fam_fit(method, Y, j, setdiff(dn, j), pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv),
-                          error = function(e) NULL)
-            if (!is.null(f)) { f$unit <- j; plac[[j]] <- f }
-        }
-        if (length(plac) < 1) jmvcore::reject(xl("No placebo fits could be computed."))
-        all_ratio <- c(fit$ratio, vapply(plac, function(f) f$ratio, 0))
-        all_att <- c(fit$att, vapply(plac, function(f) f$att, 0))
-        all_pre <- c(fit$rmspe_pre, vapply(plac, function(f) f$rmspe_pre, 0))
-        incl <- all_pre <= opts$placeboPreRatio * fit$rmspe_pre
-        incl[1] <- TRUE
-        p_ratio <- mean(all_ratio >= fit$ratio)
-        p_filt <- mean(all_ratio[incl] >= fit$ratio)
-        p_att <- mean(abs(all_att) >= abs(fit$att))
-
-        inf <- self$results$inference
-        inf$addRow(rowKey = "p_ratio", values = list(metric = xl("Permutation p, RMSPE ratio (all donors)"), value = p_ratio))
-        inf$addRow(rowKey = "p_filt", values = list(metric = sprintf(xl("Permutation p, RMSPE ratio (pre-fit filter %.1f)"), opts$placeboPreRatio), value = p_filt))
-        inf$addRow(rowKey = "p_att", values = list(metric = xl("Permutation p, |ATT| (two-sided)"), value = p_att))
-        inf$addRow(rowKey = "n_kept", values = list(metric = xl("Placebo units kept by the pre-fit filter"), value = sum(incl) - 1))
-
-        pl <- self$results$placeboTable
-        pl$addRow(rowKey = "__treated__", values = list(unit = sprintf(xl("%s (treated)"), tr), ratio = fit$ratio,
-                  preRmspe = fit$rmspe_pre, att = fit$att, included = xl("yes")))
-        for (f in plac)
-            pl$addRow(rowKey = f$unit, values = list(unit = f$unit, ratio = f$ratio, preRmspe = f$rmspe_pre,
-                      att = f$att, included = if (f$rmspe_pre <= opts$placeboPreRatio * fit$rmspe_pre) xl("yes") else xl("no")))
-    }
-
-    self$results$pathsPlot$setState(list(times = times, treated = Y[, tr], path = fit$path,
-                                         t0 = t0, label = opts$outcome))
-    gaps <- if (is.null(plac)) list() else lapply(plac, function(f) f$gap)
-    self$results$gapsPlot$setState(list(times = times, gap = fit$gap, placebo = gaps,
-                                        t0 = t0, label = opts$outcome))
+    if (isTRUE(opts$placebo))
+        plac <- fam_run_placebo(self, method, fit, pan, lam, nfc, enA, ndr, mcl, cov, covw, acv, ck)
+    fam_set_plot_state(self, pan, fit, plac)
     invisible(NULL)
 }
 
