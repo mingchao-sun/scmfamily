@@ -115,6 +115,8 @@ analyses:
     menuSubtitle: Side-by-side results
     ns: scmfamily
     category: analyses
+menuIcons:
+  SCM: icons/scmfamily.svg
 usesNative: true
 minApp: 1.0.8
 
