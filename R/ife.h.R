@@ -151,7 +151,6 @@ ifeResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         summary = function() private$.items[["summary"]],
-        weights = function() private$.items[["weights"]],
         covCoef = function() private$.items[["covCoef"]],
         inference = function() private$.items[["inference"]],
         placeboTable = function() private$.items[["placeboTable"]],
@@ -217,30 +216,6 @@ ifeResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="value", 
                         `title`="Value", 
-                        `type`="number"))))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="weights",
-                title="Donor weights",
-                clearWith=list(
-                    "data",
-                    "outcome",
-                    "unit",
-                    "time",
-                    "treatedUnit",
-                    "treatmentTime",
-                    "donorExclude",
-                    "nFactors",
-                    "predictors"),
-                visible="(outcome)",
-                columns=list(
-                    list(
-                        `name`="unit", 
-                        `title`="Donor unit", 
-                        `type`="text"),
-                    list(
-                        `name`="weight", 
-                        `title`="Weight", 
                         `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -448,7 +423,6 @@ ifeBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$weights} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$covCoef} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$inference} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$placeboTable} \tab \tab \tab \tab \tab a table \cr

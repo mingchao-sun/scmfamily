@@ -9,12 +9,11 @@ ascm_init <- function(self) {
     inf <- fam_opt(opts, "infType", "conformal")
     alpha <- fam_opt(opts, "alpha", 0.05)
     lvl <- sprintf("%g%%", 100 * (1 - alpha))
-    nm_inf <- xl(c(conformal = "conformal", "jackknife+" = "time jackknife+", jackknife = "jackknife", none = "none")[[inf]])
     add("att", xl("Average post-treatment effect (ATT)"))
     if (inf == "jackknife") add("se", xl("Standard error (jackknife)"))
     if (inf == "jackknife+") {
-        add("lo", sprintf(xl("%s interval, lower (%s)"), lvl, nm_inf))
-        add("hi", sprintf(xl("%s interval, upper (%s)"), lvl, nm_inf))
+        add("lo", sprintf(xl("%s interval, lower (time jackknife+)"), lvl))
+        add("hi", sprintf(xl("%s interval, upper (time jackknife+)"), lvl))
     }
     if (inf == "conformal") add("p", xl("p-value, average effect = 0 (conformal)"))
     add("pre", xl("RMSPE, pre-treatment"))
@@ -33,7 +32,7 @@ ascm_run <- function(self, ck = NULL) {
     if (isTRUE(opts$showHelp)) self$results$helpText$setContent(fam_notes_html("ascm"))
     if (is.null(opts$outcome) || is.null(opts$unit) || is.null(opts$time) ||
         is.null(opts$treatedUnit) || !nzchar(opts$treatedUnit)) {
-        notes$setContent("<p>Select an outcome, a unit identifier, a time variable and a treated unit to begin.</p>")
+        notes$setContent(paste0("<p>", xl("Select an outcome, a unit identifier, a time variable and a treated unit to begin."), "</p>"))
         return(invisible(NULL))
     }
     reject <- function(msg) jmvcore::reject(msg)
@@ -106,26 +105,26 @@ ascm_run <- function(self, ck = NULL) {
             if (!is.null(res$p_val)) pv <- res$p_val
         }
     }
-    nm_inf <- xl(c(conformal = "conformal", "jackknife+" = "time jackknife+", jackknife = "jackknife", none = "none")[[inf]])
-
+    method_text <- if (progfunc != "ridge")
+        xl("Simplex synthetic control weights fitted by quadratic programming with osqp, with no outcome-model correction.")
+    else jmvcore::format(if (is.null(lam))
+        xl("Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes; the ridge penalty is chosen by leave-out cross-validation over pre-treatment periods (lambda = {}).")
+    else xl("Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes; the ridge penalty is fixed by the user (lambda = {})."),
+        format(signif(fit$lambda, 6)))
+    sentences <- c(method_text,
+        if (!scm) xl("Uniform weights replace the synthetic control weights."),
+        if (isTRUE(opts$fixedeff)) xl("Unit fixed effects: outcomes are demeaned by their pre-treatment means."))
+    cov_text <- if (length(covars) > 0) paste0("<p>", jmvcore::format(
+        if (isTRUE(opts$residualize) && progfunc == "ridge")
+            xl("Covariates ({}): pre-treatment means, regressed out of the pre-treatment outcomes (residualised).")
+        else xl("Covariates ({}): pre-treatment means, standardised to the scale of the outcomes and balanced together with them."),
+        paste(covars, collapse = ", ")), "</p>") else ""
     notes_txt <- paste0(
-        "<h3>Augmented synthetic control</h3><p>",
-        if (progfunc == "ridge") "Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes"
-        else "Simplex synthetic control weights fitted by quadratic programming with osqp, with no outcome-model correction",
-        if (progfunc == "ridge") sprintf("; the ridge penalty is %s (lambda = %s).",
-            if (is.null(lam)) "chosen by leave-out cross-validation over pre-treatment periods" else "fixed by the user",
-            format(signif(fit$lambda, 6))) else ".",
-        if (!scm) " Uniform weights replace the synthetic control weights." else "",
-        if (isTRUE(opts$fixedeff)) " Unit fixed effects: outcomes are demeaned by their pre-treatment means." else "",
-        "</p>",
-        if (length(covars) > 0) paste0("<p>Covariates (", paste(covars, collapse = ", "),
-            "): pre-treatment means, ",
-            if (isTRUE(opts$residualize) && progfunc == "ridge") "regressed out of the pre-treatment outcomes (residualised)."
-            else "standardised to the scale of the outcomes and balanced together with them.", "</p>") else "",
-        "<p>Estimation follows the R package augsynth.</p>")
+        "<h3>", xl("Augmented synthetic control"), "</h3><p>", paste(sentences, collapse = " "), "</p>",
+        cov_text, "<p>", xl("Estimation follows the R package augsynth."), "</p>")
     notes$setContent(notes_txt)
     if (nzchar(inf_err))
-        fam_warn(self, ".infFailed", paste0(xl("Inference could not be computed: "), inf_err))
+        fam_warn(self, ".infFailed", jmvcore::format(xl("Inference could not be computed: {}"), inf_err))
 
     tbl <- self$results$summary
     set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))

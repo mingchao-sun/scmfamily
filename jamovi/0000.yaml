@@ -1,7 +1,7 @@
 ---
 title: Synthetic Control Family
 name: scmfamily
-version: 1.0.0
+version: 1.0.1
 jms: '1.0'
 authors:
   - Mingchao Sun

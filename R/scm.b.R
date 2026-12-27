@@ -90,7 +90,8 @@ scmClass <- R6::R6Class(
 
             pt <- self$results$permTable
             pt$addRow(rowKey = "all", values = list(sample = xl("All placebos")))
-            pt$addRow(rowKey = "filtered", values = list(sample = xl("Pre-fit filtered")))
+            pt$addRow(rowKey = "filtered", values = list(
+                sample = sprintf(xl("Pre-fit RMSPE ≤ %s × treated"), scm_fmt(opts$placeboPreRatio))))
 
             for (p in opts$predictors)
                 self$results$balance$addRow(rowKey = p, values = list(predictor = p))
@@ -133,7 +134,7 @@ scmClass <- R6::R6Class(
             if (is.null(opts$outcome) || is.null(opts$unit) || is.null(opts$time) ||
                 is.null(opts$treatedUnit)) {
                 self$results$notes$setContent(
-                    "<p>Select an outcome, a unit identifier, a time variable and a treated unit to begin.</p>")
+                    paste0("<p>", xl("Select an outcome, a unit identifier, a time variable and a treated unit to begin."), "</p>"))
                 return()
             }
             self$results$notes$setContent("<p></p>")

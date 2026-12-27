@@ -13,7 +13,10 @@ sdid_init <- function(self) {
     method <- fam_opt(self$options, "seMethod", "placebo")
     add("att", xl("Average treatment effect on the treated (ATT)"))
     if (method != "none") {
-        add("se", sprintf(xl("Standard error (%s)"), method))
+        add("se", switch(method,
+            placebo = xl("Standard error (placebo)"),
+            bootstrap = xl("Standard error (bootstrap)"),
+            jackknife = xl("Standard error (jackknife)")))
         add("lo", xl("95% CI, lower (normal approximation)"))
         add("hi", xl("95% CI, upper (normal approximation)"))
         add("p", xl("Two-sided p-value"))
@@ -29,7 +32,7 @@ sdid_run <- function(self, ck = NULL) {
     if (isTRUE(opts$showHelp)) self$results$helpText$setContent(fam_notes_html("sdid"))
     if (is.null(opts$outcome) || is.null(opts$unit) || is.null(opts$time) ||
         is.null(opts$treatedUnit) || !nzchar(opts$treatedUnit)) {
-        notes$setContent("<p>Select an outcome, a unit identifier, a time variable and a treated unit to begin.</p>")
+        notes$setContent(paste0("<p>", xl("Select an outcome, a unit identifier, a time variable and a treated unit to begin."), "</p>"))
         return(invisible(NULL))
     }
     splitlist <- function(s) {
@@ -84,8 +87,10 @@ sdid_run <- function(self, ck = NULL) {
         se <- tryCatch(sdid_se(est, method, as.integer(fam_opt(opts, "seReps", 200)), checkpoint = ck),
                        error = function(e) { se_note <<- conditionMessage(e); NA_real_ })
         if (!is.finite(se) && !nzchar(se_note))
-            se_note <- paste0("The ", method, " standard error is not available for this design ",
-                              "(it needs more than one treated unit or more than one control with non-zero weight).")
+            se_note <- switch(method,
+                placebo = xl("The placebo standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."),
+                bootstrap = xl("The bootstrap standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."),
+                jackknife = xl("The jackknife standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."))
     }
 
     # ---- counterfactual path and effect curve -------------------------------------------
@@ -98,16 +103,16 @@ sdid_run <- function(self, ck = NULL) {
     path <- treated_avg - gap
     curve <- sdid_effect_curve(est)
 
+    cov_text <- if (length(covars) > 0) paste0("<p>",
+        jmvcore::format(xl("Covariates ({}) enter as time-varying regressors with common coefficients, estimated jointly with the weights."),
+                        paste(covars, collapse = ", ")),
+        " ", xl("They must not be affected by the treatment."), "</p>") else ""
     notes_txt <- paste0(
-        "<h3>Synthetic difference-in-differences</h3><p>", sdid_info[[estimator]],
-        "</p>",
-        if (length(covars) > 0) paste0("<p>Covariates (", paste(covars, collapse = ", "),
-            ") enter as time-varying regressors with common coefficients, estimated jointly with the weights. ",
-            "They must not be affected by the treatment.</p>") else "",
-        "<p>Estimation follows the R package synthdid.</p>")
+        "<h3>", xl("Synthetic difference-in-differences"), "</h3><p>", xl(sdid_info[[estimator]]), "</p>",
+        cov_text, "<p>", xl("Estimation follows the R package synthdid."), "</p>")
     notes$setContent(notes_txt)
     if (nzchar(se_note))
-        fam_warn(self, ".seFailed", paste0(xl("The standard error could not be computed: "), se_note))
+        fam_warn(self, ".seFailed", jmvcore::format(xl("The standard error could not be computed: {}"), se_note))
 
     tbl <- self$results$summary
     set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))

@@ -442,7 +442,7 @@ fam_fill_summary <- function(self, method, fit, pan, covars, covw, cov, lam, nfc
     }
     note <- sprintf(xl("Donor pool: %d units; pre-treatment periods: %d; post-treatment periods: %d."),
                     length(dn), length(pre), length(post))
-    if (method != "mc") {            # Matrix Completion has no weights table at all
+    if (!method %in% c("mc", "ife")) {     # factor and low-rank models have no weights table
         wt <- self$results$weights
         wt$deleteRows()
         if (!is.null(fit$w)) {
@@ -450,9 +450,6 @@ fam_fill_summary <- function(self, method, fit, pan, covars, covw, cov, lam, nfc
             w <- sort(fit$w, decreasing = TRUE)
             for (u in names(w))
                 wt$addRow(rowKey = u, values = list(unit = u, weight = as.numeric(w[[u]])))
-        } else {
-            # factor models have no donor weights: hide the empty table
-            wt$setVisible(FALSE)
         }
     }
     tbl$setNote("sample", note, init = FALSE)
@@ -484,7 +481,7 @@ fam_fill_summary <- function(self, method, fit, pan, covars, covw, cov, lam, nfc
             set("conf_lo", cf$lower)
             set("conf_hi", cf$upper)
         } else {
-            fam_warn(self, ".confFailed", paste0(xl("Conformal inference could not be computed: "), err))
+            fam_warn(self, ".confFailed", jmvcore::format(xl("Conformal inference could not be computed: {}"), err))
         }
     }
     if (isTRUE(opts$showPath)) {
@@ -559,7 +556,7 @@ fam_run <- function(self, method, ck = function() NULL) {
     if (isTRUE(opts$showHelp)) self$results$helpText$setContent(fam_notes_html(method))
     if (is.null(opts$outcome) || is.null(opts$unit) || is.null(opts$time) ||
         is.null(opts$treatedUnit) || !nzchar(opts$treatedUnit)) {
-        notes$setContent("<p>Select an outcome, a unit identifier, a time variable and a treated unit to begin.</p>")
+        notes$setContent(paste0("<p>", xl("Select an outcome, a unit identifier, a time variable and a treated unit to begin."), "</p>"))
         return(invisible(NULL))
     }
     excl <- trimws(strsplit(opts$donorExclude, ",", fixed = TRUE)[[1]])
@@ -583,13 +580,13 @@ fam_run <- function(self, method, ck = function() NULL) {
     fit <- tryCatch(fam_fit(method, Y, tr, dn, pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv),
                     error = function(e) jmvcore::reject(conditionMessage(e)))
 
-    notes_txt <- paste0("<h3>", info$title, "</h3><p>", info$note, "</p>")
+    notes_txt <- paste0("<h3>", xl(info$title), "</h3><p>", xl(info$note), "</p>")
     if (!is.null(cov)) {
-        notes_txt <- paste0(notes_txt, "<p>Covariates: ", paste(covars, collapse = ", "), ". ",
-            if (method == "ife")
-                "They enter as time-varying regressors with coefficients common to all units, estimated jointly with the factors. Covariates must not be affected by the treatment: post-treatment values that respond to it absorb part of the effect."
-            else sprintf("Their pre-treatment means are standardised across units and matched together with the pre-treatment outcomes (covariate block weight %s relative to the outcome block).", format(covw)),
-            "</p>")
+        detail <- if (method == "ife")
+            xl("They enter as time-varying regressors with coefficients common to all units, estimated jointly with the factors. Covariates must not be affected by the treatment: post-treatment values that respond to it absorb part of the effect.")
+        else jmvcore::format(xl("Their pre-treatment means are standardised across units and matched together with the pre-treatment outcomes (covariate block weight {} relative to the outcome block)."), format(covw))
+        notes_txt <- paste0(notes_txt, "<p>", jmvcore::format(xl("Covariates: {}."), paste(covars, collapse = ", ")),
+                            " ", detail, "</p>")
     }
     notes$setContent(notes_txt)
 

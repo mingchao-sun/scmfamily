@@ -62,16 +62,18 @@ children:
             name: fixedeff
           - type: CheckBox
             name: residualize
+            enable: (progfunc:ridge && !predictors:)
           - type: CheckBox
             name: lambdaAuto
+            enable: (progfunc:ridge)
           - type: TextBox
             name: lambda
             label: Ridge penalty
             format: number
-            enable: (!lambdaAuto)
+            enable: (progfunc:ridge && !lambdaAuto)
           - type: CheckBox
             name: min1se
-            enable: (lambdaAuto)
+            enable: (progfunc:ridge && lambdaAuto)
     - type: CollapseBox
       label: Inference
       collapsed: true

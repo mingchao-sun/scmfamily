@@ -116,7 +116,7 @@ compare_run <- function(self, ck = function() NULL) {
     if (isTRUE(opts$showHelp)) self$results$helpText$setContent(fam_notes_html("compare"))
     if (is.null(opts$outcome) || is.null(opts$unit) || is.null(opts$time) ||
         is.null(opts$treatedUnit) || !nzchar(opts$treatedUnit)) {
-        notes$setContent("<p>Select an outcome, a unit identifier, a time variable and a treated unit to begin.</p>")
+        notes$setContent(paste0("<p>", xl("Select an outcome, a unit identifier, a time variable and a treated unit to begin."), "</p>"))
         return(invisible(NULL))
     }
     excl <- trimws(strsplit(opts$donorExclude, ",", fixed = TRUE)[[1]])
@@ -129,7 +129,7 @@ compare_run <- function(self, ck = function() NULL) {
                 times = pan$times, t0 = opts$treatmentTime)
     keys <- names(compare_methods)[vapply(compare_methods, function(m) isTRUE(opts[[m$opt]]), NA)]
     if (length(keys) == 0) {
-        notes$setContent("<p>Tick at least one method under <i>Methods to Compare</i>.</p>")
+        notes$setContent(paste0("<p>", xl("Tick at least one method under <i>Methods to Compare</i>."), "</p>"))
         return(invisible(NULL))
     }
     o <- list(lambda = opts$lambda, nFactors = opts$nFactors, mcLambda = opts$mcLambda,
@@ -149,12 +149,13 @@ compare_run <- function(self, ck = function() NULL) {
     if (length(res) == 0) jmvcore::reject(sprintf(xl("No method could be estimated. %s"), paste(failed, collapse = " ")))
 
     if (length(failed) > 0)
-        fam_warn(self, ".cmpFailed", paste0(xl("These methods could not be estimated and are left out: "),
-                                           paste(failed, collapse = "; ")))
+        fam_warn(self, ".cmpFailed", jmvcore::format(
+            xl("These methods could not be estimated and are left out: {}"), paste(failed, collapse = "; ")))
     notes$setContent(paste0(
-        "<h3>Comparison of synthetic control estimators</h3><p>", length(res), " method(s) applied to the same panel, using ",
-        "pre-treatment outcomes only (no covariates). Each method uses the default settings of its own analysis ",
-        "except where set under <i>Method Settings</i>. Report all results, not only the most favourable one.</p>"))
+        "<h3>", xl("Comparison of synthetic control estimators"), "</h3><p>",
+        jmvcore::format(xl("{} method(s) applied to the same panel, using pre-treatment outcomes only (no covariates)."), length(res)), " ",
+        xl("Each method uses the default settings of its own analysis except where set under <i>Method Settings</i>."), " ",
+        xl("Report all results, not only the most favourable one."), "</p>"))
 
     tbl <- self$results$summary
     for (k in names(res)) {

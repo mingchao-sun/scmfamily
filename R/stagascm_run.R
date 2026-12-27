@@ -26,7 +26,7 @@ stagascm_init <- function(self) {
     levl <- sprintf("%g%%", 100 * (1 - alpha))
     add("att", xl("Average post-treatment effect (ATT)"))
     if (inf != "none") {
-        add("se", sprintf(xl("Standard error (%s)"), inf))
+        add("se", if (inf == "bootstrap") xl("Standard error (bootstrap)") else xl("Standard error (jackknife)"))
         add("lo", sprintf(xl("%s interval, lower"), levl))
         add("hi", sprintf(xl("%s interval, upper"), levl))
     }
@@ -47,7 +47,7 @@ stagascm_run <- function(self, ck = NULL) {
     reject <- function(msg) jmvcore::reject(msg)
     if (is.null(opts$outcome) || is.null(opts$unit) || is.null(opts$time) ||
         (is.null(opts$treatInd) && is.null(opts$adoption))) {
-        notes$setContent("<p>Select an outcome, unit, time, and either a treatment indicator or a first-treated-period variable to begin.</p>")
+        notes$setContent(paste0("<p>", xl("Select an outcome, unit, time, and either a treatment indicator or a first-treated-period variable to begin."), "</p>"))
         return(invisible(NULL))
     }
     data <- self$data
@@ -130,26 +130,34 @@ stagascm_run <- function(self, ck = NULL) {
     treated_names <- sm$groups[-1]
     ntr <- length(treated_names)
     levl <- sprintf("%g%%", 100 * (1 - alpha))
+    who_text <- if (tcoh) xl("Balancing weights for each treated adoption cohort are estimated jointly by quadratic programming (osqp).")
+                else xl("Balancing weights for each treated unit are estimated jointly by quadratic programming (osqp).")
+    mix_text <- jmvcore::format(
+        if (tcoh && is.null(nu)) xl("They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated cohort and of the pooled average.")
+        else if (tcoh) xl("They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated cohort and of the pooled average.")
+        else if (is.null(nu)) xl("They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated unit and of the pooled average.")
+        else xl("They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated unit and of the pooled average."),
+        format(signif(fit$nu, 4)))
+    resid_text <- if (fixedeff) xl("The imbalance is measured in the residuals after removing time effects (from never-treated units) and unit pre-treatment means.")
+                  else xl("The imbalance is measured in the residuals after removing time effects (from never-treated units).")
+    span_text <- jmvcore::format(xl("Effects are estimated up to {} periods after adoption, balancing up to {} pre-treatment periods."),
+                                 fit$n_leads, fit$n_lags)
+    cov_text <- if (length(covars) > 0) paste0("<p>", jmvcore::format(
+        xl("Covariates ({}): means over the periods before the earliest adoption, balanced together with the outcomes."),
+        paste(covars, collapse = ", ")), "</p>") else ""
+    inf_text <- if (inf == "bootstrap") paste0("<p>", jmvcore::format(
+            xl("Inference: wild bootstrap ({} replications); {} intervals use bootstrap percentiles."), opts$nBoot, levl), "</p>")
+        else if (inf == "jackknife") paste0("<p>", jmvcore::format(
+            xl("Inference: jackknife (leave one unit out); {} intervals use the normal approximation."), levl), "</p>")
+        else ""
     notes$setContent(paste0(
-        "<h3>Staggered-adoption augmented synthetic control (multisynth)</h3><p>",
-        "Balancing weights for each treated ", if (tcoh) "adoption cohort" else "unit",
-        " are estimated jointly by quadratic programming (osqp). They minimise a mix, set by the pooling parameter nu (",
-        format(signif(fit$nu, 4)), if (is.null(nu)) ", chosen automatically from the separate fits" else ", user-set",
-        "), of the imbalance of each treated ", if (tcoh) "cohort" else "unit",
-        " and of the pooled average, in the residuals after removing ",
-        if (fixedeff) "time effects (from never-treated units) and unit pre-treatment means"
-        else "time effects (from never-treated units)", ". Effects are estimated up to ",
-        fit$n_leads, " periods after adoption, balancing up to ", fit$n_lags, " pre-treatment periods. ",
-        "</p>",
-        if (length(covars) > 0) paste0("<p>Covariates (", paste(covars, collapse = ", "),
-            "): means over the periods before the earliest adoption, balanced together with the outcomes.</p>") else "",
-        if (inf == "bootstrap") paste0("<p>Inference: wild bootstrap (", opts$nBoot, " replications); ", levl, " intervals use bootstrap percentiles.</p>")
-        else if (inf == "jackknife") paste0("<p>Inference: jackknife (leave one unit out); ", levl, " intervals use the normal approximation.</p>")
-        else "",
-        "<p>Estimation follows the R package augsynth (multisynth).</p>"))
+        "<h3>", xl("Staggered-adoption augmented synthetic control (multisynth)"), "</h3><p>",
+        paste(c(who_text, mix_text, resid_text, span_text), collapse = " "), "</p>",
+        cov_text, inf_text, "<p>", xl("Estimation follows the R package augsynth (multisynth)."), "</p>"))
     if (nzchar(inf_err))
-        fam_warn(self, ".infFailed", paste0(xl("Inference could not be computed: "), inf_err,
-                                            if (inf == "jackknife") xl(" Try the wild bootstrap instead.") else ""))
+        fam_warn(self, ".infFailed", jmvcore::format(
+            if (inf == "jackknife") xl("Inference could not be computed: {}. Try the wild bootstrap instead.")
+            else xl("Inference could not be computed: {}"), inf_err))
 
     tbl <- self$results$summary
     set <- function(key, v) tbl$setRow(rowKey = key, values = list(value = v))

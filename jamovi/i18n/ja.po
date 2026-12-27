@@ -1429,10 +1429,6 @@ msgid "Intercept"
 msgstr "切片"
 
 #: R code
-msgid "Donors with nonzero weight"
-msgstr "重みが0でないドナーの数"
-
-#: R code
 msgid "Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)"
 msgstr "コンフォーマルp値、ATT = 0（Chernozhukov et al., 2021）"
 
@@ -1451,10 +1447,6 @@ msgstr "順列p値、RMSPE比（全ドナー）"
 #: R code
 msgid "Permutation p, |ATT| (two-sided)"
 msgstr "順列p値、|ATT|（両側）"
-
-#: R code
-msgid "Placebo units kept by the pre-fit filter"
-msgstr "当てはまりの絞り込みで残ったプラセボ個体の数"
 
 #: R code
 msgid "No placebo fits could be computed."
@@ -1495,10 +1487,6 @@ msgstr "処置後の平均の差（ATT）"
 #: R code
 msgid "All placebos"
 msgstr "すべてのプラセボ"
-
-#: R code
-msgid "Pre-fit filtered"
-msgstr "当てはまりで絞り込み後"
 
 #: R code
 msgid "Treatment year"
@@ -1589,20 +1577,8 @@ msgid "L2 imbalance, scaled by uniform weights"
 msgstr "L2不均衡（一様な重みで基準化）"
 
 #: R code
-msgid "%s interval, lower (%s)"
-msgstr "%s区間の下限（%s）"
-
-#: R code
-msgid "%s interval, upper (%s)"
-msgstr "%s区間の上限（%s）"
-
-#: R code
 msgid "conformal"
 msgstr "コンフォーマル"
-
-#: R code
-msgid "time jackknife+"
-msgstr "時間ジャックナイフ+"
 
 #: R code
 msgid "jackknife"
@@ -1637,14 +1613,6 @@ msgid "95% interval (if available)"
 msgstr "95%区間（ある場合）"
 
 #: R code
-msgid "Treated units"
-msgstr "処置個体の数"
-
-#: R code
-msgid "Never-treated donor units"
-msgstr "処置を受けないドナー個体の数"
-
-#: R code
 msgid "Pooling parameter nu"
 msgstr "プーリングのパラメータnu"
 
@@ -1667,10 +1635,6 @@ msgstr "個別のL2（一様な重みで基準化）"
 #: R code
 msgid "Effect on %s"
 msgstr "%sへの効果"
-
-#: R code
-msgid "Standard error (%s)"
-msgstr "標準誤差（%s）"
 
 #: R code
 msgid "%s interval, lower"
@@ -1879,10 +1843,6 @@ msgstr "<li><strong>事後分布の抽出数（バーンイン後）</strong>：
 #: R code (notes)
 msgid "<p>The horseshoe prior (half-Cauchy global and local scales, Jeffreys prior on the error variance) is placed on the coefficients of the donors and the outcome standardised to unit SD, and the coefficients are transformed back to the donors' own scale. The ATT is the posterior mean of the average post-treatment gap, reported with a 95% credible interval; the interval reflects both the uncertainty of the coefficients and the sampling error of the post-treatment outcomes (error variance divided by the number of post-treatment periods). The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler was checked against an independent implementation of the same Gibbs scheme.</p>"
 msgstr "<p>ホースシュー事前分布（半コーシーの大域スケールと局所スケール、誤差分散にはジェフリーズの事前分布）は、ドナーの係数と、標準偏差1に標準化した結果変数に置かれ、係数はその後、ドナー自身のスケールに戻されます。ATTは、処置後の平均の差の事後平均で、95%信用区間とともに報告されます。この区間は、係数の不確実性と、処置後の結果変数の標本誤差（誤差分散を処置後の期間の数で割ったもの）の両方を反映します。重みの表には事後平均の係数が表示され、非負であることも合計が1であることも必要ありません。サンプラーは、同じギブス法を独立に実装したものと照らして確認しました。</p>"
-
-#: R code (notes)
-msgid "The option appears on every screen but is computed only for the penalized, demeaned, elastic-net and interactive fixed-effects estimators; for this analysis, ticking it only adds a note."
-msgstr "このオプションはすべての画面に表示されますが、計算されるのはペナルティ付き、平均除去、エラスティックネット、交差固定効果の推定量だけです。この分析では、チェックを入れても注記が加わるだけです。"
 
 #: R code (notes)
 msgid "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021). The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects, estimated by nuclear-norm regularisation (soft-impute)."
@@ -2529,10 +2489,6 @@ msgid "<li>Results depend on the pre-treatment fit. Check the paths plot and the
 msgstr "<li>結果は処置前の当てはまりに依存します。処置後の差を解釈する前に、経路のプロットと処置前のRMSPEを確認してください。</li>"
 
 #: R code (guide)
-msgid "Ten synthetic control estimators for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference."
-msgstr "比較事例研究とパネルデータのための、10種類の合成コントロール法の推定量：古典的、ペナルティ付き、平均除去、拡張、エラスティックネット、ベイズ、交差固定効果、行列補完法、合成差の差法、処置時点が異なる場合の拡張合成コントロール法。プラセボ、コンフォーマル、ジャックナイフ、ブートストラップによる推測を備えています。"
-
-#: R code (guide)
 msgid "<p><i>Open the sample data from File &gt; Open &gt; Data Library &gt; Synthetic Control Family; the library lists each data set by the bold name below.</i></p>"
 msgstr "<p><i>サンプルデータは、ファイル ＞ 開く ＞ データライブラリ ＞ Synthetic Control Family から開きます。ライブラリでは、各データセットが下の太字の名前で並んでいます。</i></p>"
 
@@ -2543,10 +2499,6 @@ msgstr "項目"
 #: R code (guide)
 msgid "Set to"
 msgstr "設定値"
-
-#: R code (guide)
-msgid "Dataset"
-msgstr "データセット"
 
 #: R code (errors)
 msgid "Unknown unit(s) in 'Exclude donors': %s"
@@ -2603,22 +2555,6 @@ msgstr "共変量は、すべての個体について、すべての期間で観
 #: R code (errors)
 msgid "These units are treated in the first period and have no pre-treatment data: %s. If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption."
 msgstr "次の個体は最初の期間に処置を受けていて、処置前のデータがありません：%s。処置の指標が最初の期間からすでに1になっている場合は、導入時に0から1に変わる指標を使ってください。"
-
-#: R code (errors)
-msgid "%s must be a number >= %s, or blank."
-msgstr "%sは、%s以上の数値で指定するか、空欄にしてください。"
-
-#: R code (errors)
-msgid "%s must be a number, or blank."
-msgstr "%sは、数値で指定するか、空欄にしてください。"
-
-#: R code (errors)
-msgid "The pooling parameter nu"
-msgstr "プーリングのパラメータnu"
-
-#: R code (errors)
-msgid "The number of post-treatment periods"
-msgstr "処置後の期間の数"
 
 #: R code (errors)
 msgid "Unknown unit(s) in the leave-one-out subset: %s"
@@ -2733,10 +2669,6 @@ msgid "A treated unit cannot also be excluded from the donor pool."
 msgstr "処置個体を、ドナープールから同時に除外することはできません。"
 
 #: R code (errors)
-msgid "The ridge penalty must be a non-negative number, or blank for cross-validation."
-msgstr "リッジのペナルティは0以上の数値にするか、交差検証にするには空欄にしてください。"
-
-#: R code (errors)
 msgid "Without ridge augmentation the synthetic control weights are required."
 msgstr "リッジによる拡張を使わない場合は、合成コントロールの重みが必要です。"
 
@@ -2751,10 +2683,6 @@ msgstr "処置を受けた個体が見つかりません（標本内に導入時
 #: R code (errors)
 msgid "Every adoption time must be one of the observed time periods."
 msgstr "導入時点は、すべて観測された時点のどれかでなければなりません。"
-
-#: R code (errors)
-msgid "The pooling parameter nu must lie between 0 and 1."
-msgstr "プーリングのパラメータnuは、0から1の間でなければなりません。"
 
 #: R code (errors)
 msgid "The treated unit cannot be in the leave-one-out subset."
@@ -2877,10 +2805,6 @@ msgid "Pre-treatment periods"
 msgstr "処置前の期間"
 
 #: R code (new in review)
-msgid "Inference could not be computed: "
-msgstr "推測を計算できませんでした："
-
-#: R code (new in review)
 msgid "Donors: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."
 msgstr "ドナー：%d個体、処置個体：%d、処置前の期間：%d、処置後の期間：%d。"
 
@@ -2893,10 +2817,6 @@ msgid "Donors with nonzero weight: %d."
 msgstr "重みが0でないドナー：%d個体。"
 
 #: R code (new in review)
-msgid "Conformal inference could not be computed: "
-msgstr "コンフォーマル推測を計算できませんでした："
-
-#: R code (new in review)
 msgid "%d of %d placebo fits failed and were left out; the permutation p-values use the remaining %d donors."
 msgstr "%d個体（全%d個体中）のプラセボの当てはめが失敗したため除外しました。順列p値は残りの%d個体で計算しています。"
 
@@ -2905,20 +2825,8 @@ msgid "Placebo units kept by the pre-fit filter: %d."
 msgstr "事前適合フィルターで残ったプラセボ個体：%d。"
 
 #: R code (new in review)
-msgid "These methods could not be estimated and are left out: "
-msgstr "次の手法は推定できなかったため除外しました："
-
-#: R code (new in review)
-msgid "The standard error could not be computed: "
-msgstr "標準誤差を計算できませんでした："
-
-#: R code (new in review)
 msgid "Control units: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."
 msgstr "コントロール個体：%d、処置個体：%d、処置前の期間：%d、処置後の期間：%d。"
-
-#: R code (new in review)
-msgid " Try the wild bootstrap instead."
-msgstr " 代わりにワイルドブートストラップを試してください。"
 
 #: R code (new in review)
 msgid "Treated units: %d; never-treated donor units: %d."
@@ -2947,3 +2855,259 @@ msgstr "<li><strong>プーリングのパラメータnu</strong>：プールし�
 #: R code (new in review)
 msgid "<li><strong>Post-treatment periods</strong> and <strong>Pre-treatment periods</strong>: how many periods after adoption to estimate and how many before to balance (all periods unless the corresponding option is unticked).</li></ul>"
 msgstr "<li><strong>処置後の期間</strong>と<strong>処置前の期間</strong>：導入後の何期間を推定し、導入前の何期間をバランスさせるか（対応するオプションのチェックを外さない限り、すべての期間）。</li></ul>"
+
+#: R code (1.0.1)
+msgid "%s interval, lower (time jackknife+)"
+msgstr "%s区間、下限（時間ジャックナイフ+）"
+
+#: R code (1.0.1)
+msgid "%s interval, upper (time jackknife+)"
+msgstr "%s区間、上限（時間ジャックナイフ+）"
+
+#: R code (1.0.1)
+msgid "Select an outcome, a unit identifier, a time variable and a treated unit to begin."
+msgstr "開始するには、結果変数、個体の識別変数、時間変数、処置個体を選んでください。"
+
+#: R code (1.0.1)
+msgid "Simplex synthetic control weights fitted by quadratic programming with osqp, with no outcome-model correction."
+msgstr "シンプレックス制約つきの合成コントロールの重みをosqpの二次計画法で当てはめています。結果モデルによる補正は行いません。"
+
+#: R code (1.0.1)
+msgid "Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes; the ridge penalty is chosen by leave-out cross-validation over pre-treatment periods (lambda = {})."
+msgstr "シンプレックス制約つきの合成コントロールの重み（osqpの二次計画法で当てはめ）を、処置後の結果を処置前の結果に回帰するリッジ回帰でバイアス補正します。リッジのペナルティは、処置前の期間にわたる除外つきの交差検証で選びました（lambda = {}）。"
+
+#: R code (1.0.1)
+msgid "Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes; the ridge penalty is fixed by the user (lambda = {})."
+msgstr "シンプレックス制約つきの合成コントロールの重み（osqpの二次計画法で当てはめ）を、処置後の結果を処置前の結果に回帰するリッジ回帰でバイアス補正します。リッジのペナルティは利用者が指定した値です（lambda = {}）。"
+
+#: R code (1.0.1)
+msgid "Uniform weights replace the synthetic control weights."
+msgstr "合成コントロールの重みの代わりに、均一な重みを使います。"
+
+#: R code (1.0.1)
+msgid "Unit fixed effects: outcomes are demeaned by their pre-treatment means."
+msgstr "個体固定効果：結果から各個体の処置前の平均を引いています。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}): pre-treatment means, regressed out of the pre-treatment outcomes (residualised)."
+msgstr "共変量（{}）：処置前の平均を使い、処置前の結果から回帰で取り除いています（残差化）。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}): pre-treatment means, standardised to the scale of the outcomes and balanced together with them."
+msgstr "共変量（{}）：処置前の平均を使い、結果の尺度に標準化して、結果と一緒にバランスさせています。"
+
+#: R code (1.0.1)
+msgid "Augmented synthetic control"
+msgstr "拡張合成コントロール法"
+
+#: R code (1.0.1)
+msgid "Estimation follows the R package augsynth."
+msgstr "推定はRパッケージaugsynthに準じています。"
+
+#: R code (1.0.1)
+msgid "Inference could not be computed: {}"
+msgstr "推測を計算できませんでした：{}"
+
+#: R code (1.0.1)
+msgid "Conformal inference could not be computed: {}"
+msgstr "コンフォーマル推測を計算できませんでした：{}"
+
+#: R code (1.0.1)
+msgid "They enter as time-varying regressors with coefficients common to all units, estimated jointly with the factors. Covariates must not be affected by the treatment: post-treatment values that respond to it absorb part of the effect."
+msgstr "共変量は、全個体に共通の係数をもつ時間変動の説明変数として、因子と同時に推定します。共変量は処置の影響を受けないものにしてください。処置に反応する処置後の値は、効果の一部を吸収します。"
+
+#: R code (1.0.1)
+msgid "Their pre-treatment means are standardised across units and matched together with the pre-treatment outcomes (covariate block weight {} relative to the outcome block)."
+msgstr "共変量の処置前の平均は、個体間で標準化し、処置前の結果と一緒にマッチングします（結果ブロックに対する共変量ブロックの重み {}）。"
+
+#: R code (1.0.1)
+msgid "Covariates: {}."
+msgstr "共変量：{}。"
+
+#: R code (1.0.1)
+msgid "Penalized synthetic control"
+msgstr "ペナルティ付き合成コントロール法"
+
+#: R code (1.0.1)
+msgid "Donor weights minimise the squared pre-treatment predictor gap plus a penalty on the distance between the treated unit and each donor. Predictors are the pre-treatment outcomes, standardised by their cross-unit SD; lambda is in those units."
+msgstr "ドナーの重みは、処置前の予測変数の二乗誤差に、処置個体と各ドナーの距離へのペナルティを加えたものを最小にします。予測変数は処置前の結果で、個体間の標準偏差で標準化しています。lambdaはこの単位です。"
+
+#: R code (1.0.1)
+msgid "Demeaned synthetic control"
+msgstr "平均除去合成コントロール法"
+
+#: R code (1.0.1)
+msgid "Each unit's pre-treatment mean is removed before the simplex weights are fitted, so donors can match trends when levels differ. The counterfactual adds back the treated unit's pre-treatment mean."
+msgstr "各個体の処置前の平均を引いてからシンプレックス重みを当てはめるので、水準が違っても推移が合うドナーを使えます。反事実には処置個体の処置前の平均を足し戻します。"
+
+#: R code (1.0.1)
+msgid "Interactive fixed effects (generalized synthetic control)"
+msgstr "交差固定効果（一般化合成コントロール法）"
+
+#: R code (1.0.1)
+msgid "Two-way fixed effects and r latent factors are estimated from the donor pool only; the treated unit's factor loadings come from a pre-treatment regression. The number of factors is user-set; compare several values as a robustness check. This is a control-only estimator, not the full gsynth routine with cross-validated r."
+msgstr "二元固定効果とr個の潜在因子はドナープールだけから推定し、処置個体の因子負荷量は処置前の回帰から求めます。因子の数は利用者が指定します。頑健性の確認として、いくつかの値を比べてください。これは対照個体だけを使う推定量で、交差検証でrを選ぶgsynthの完全な手順ではありません。"
+
+#: R code (1.0.1)
+msgid "Elastic-net synthetic control"
+msgstr "エラスティックネット合成コントロール法"
+
+#: R code (1.0.1)
+msgid "Weights are unrestricted (they may be negative and need not sum to one) and an intercept is included. The penalty mixes ridge and lasso through alpha. As in the paper, lambda (and alpha, if chosen by cross-validation) minimises the squared prediction error in the post-treatment periods when each donor in turn plays the treated unit."
+msgstr "重みには制約がなく（負にもなり、和が1である必要もありません）、切片を含みます。ペナルティはalphaでリッジとラッソを混合します。論文と同じく、lambda（交差検証で選ぶ場合はalphaも）は、各ドナーを順に処置個体とみなしたときの処置後の予測二乗誤差を最小にします。"
+
+#: R code (1.0.1)
+msgid "Bayesian synthetic control (horseshoe shrinkage)"
+msgstr "ベイズ合成コントロール法（馬蹄型縮小）"
+
+#: R code (1.0.1)
+msgid "Donor coefficients carry horseshoe shrinkage priors and are not constrained to the simplex; the intercept is free. The ATT is the posterior mean with a 95% credible interval that includes the sampling error of the post-treatment outcomes. The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler is a regression form of the horseshoe model of Kim et al. (2020), not a port of the authors' code."
+msgstr "ドナーの係数には馬蹄型（ホースシュー）の縮小事前分布を置き、シンプレックス制約はありません。切片は自由です。ATTは事後平均で、95%信用区間には処置後の結果の標本誤差が含まれます。重みの表は係数の事後平均で、非負である必要も、和が1である必要もありません。サンプラーは、Kim et al. (2020) の馬蹄型モデルを回帰の形で実装したもので、著者のコードの移植ではありません。"
+
+#: R code (1.0.1)
+msgid "Matrix completion (nuclear-norm regularised)"
+msgstr "行列補完法（核ノルム正則化）"
+
+#: R code (1.0.1)
+msgid "The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects. Unit and time effects are estimated jointly with the low-rank matrix by coordinate descent, as in the authors' MCPanel package. The nuclear-norm penalty is relative to the smallest penalty that sets the low-rank part to zero; check a few values. Weights are not reported because the estimator is not a weighted average of donors."
+msgstr "処置個体の処置後の結果を欠測とみなし、低ランク行列と個体・時間の固定効果から補完します。個体と時間の効果は、著者のMCPanelパッケージと同じく、座標降下法で低ランク行列と同時に推定します。核ノルムのペナルティは、低ランク部分がゼロになる最小のペナルティに対する相対値です。いくつかの値を確かめてください。この推定量はドナーの加重平均ではないため、重みは表示しません。"
+
+#: R code (1.0.1)
+msgid "Tick at least one method under <i>Methods to Compare</i>."
+msgstr "<i>比較する手法</i>で、少なくとも1つの手法にチェックを入れてください。"
+
+#: R code (1.0.1)
+msgid "These methods could not be estimated and are left out: {}"
+msgstr "次の手法は推定できなかったため除外しました：{}"
+
+#: R code (1.0.1)
+msgid "Comparison of synthetic control estimators"
+msgstr "合成コントロール推定量の比較"
+
+#: R code (1.0.1)
+msgid "{} method(s) applied to the same panel, using pre-treatment outcomes only (no covariates)."
+msgstr "同じパネルに{}個の手法を適用しました。処置前の結果だけを使っています（共変量なし）。"
+
+#: R code (1.0.1)
+msgid "Each method uses the default settings of its own analysis except where set under <i>Method Settings</i>."
+msgstr "各手法は、<i>手法の設定</i>で指定した項目を除き、それぞれの分析の既定の設定を使います。"
+
+#: R code (1.0.1)
+msgid "Report all results, not only the most favourable one."
+msgstr "都合のよい結果だけでなく、すべての結果を報告してください。"
+
+#: R code (1.0.1)
+msgid "Standard error (placebo)"
+msgstr "標準誤差（プラセボ）"
+
+#: R code (1.0.1)
+msgid "Standard error (bootstrap)"
+msgstr "標準誤差（ブートストラップ）"
+
+#: R code (1.0.1)
+msgid "The placebo standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."
+msgstr "この設計ではプラセボ標準誤差は利用できません（処置個体が2つ以上、または重みが0でない対照個体が2つ以上必要です）。"
+
+#: R code (1.0.1)
+msgid "The bootstrap standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."
+msgstr "この設計ではブートストラップ標準誤差は利用できません（処置個体が2つ以上、または重みが0でない対照個体が2つ以上必要です）。"
+
+#: R code (1.0.1)
+msgid "The jackknife standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."
+msgstr "この設計ではジャックナイフ標準誤差は利用できません（処置個体が2つ以上、または重みが0でない対照個体が2つ以上必要です）。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}) enter as time-varying regressors with common coefficients, estimated jointly with the weights."
+msgstr "共変量（{}）は、共通の係数をもつ時間変動の説明変数として、重みと同時に推定します。"
+
+#: R code (1.0.1)
+msgid "They must not be affected by the treatment."
+msgstr "共変量は処置の影響を受けないものにしてください。"
+
+#: R code (1.0.1)
+msgid "Estimation follows the R package synthdid."
+msgstr "推定はRパッケージsynthdidに準じています。"
+
+#: R code (1.0.1)
+msgid "The standard error could not be computed: {}"
+msgstr "標準誤差を計算できませんでした：{}"
+
+#: R code (1.0.1)
+msgid "Synthetic difference-in-differences (Algorithm 1 of Arkhangelsky et al., 2021): unit weights (omega) and time weights (lambda) are estimated by Frank-Wolfe with sparsification, and the effect is the weighted difference-in-differences."
+msgstr "合成差の差法（Arkhangelsky et al., 2021 のアルゴリズム1）：個体の重み（omega）と時間の重み（lambda）を、疎化を伴うFrank-Wolfe法で推定し、効果は重み付きの差の差です。"
+
+#: R code (1.0.1)
+msgid "Synthetic control estimate in the synthdid framework: unit weights with an infinitesimal ridge penalty and no intercept, no time weights (the same specification as sc_estimate in the synthdid package)."
+msgstr "synthdidの枠組みでの合成コントロール推定：ごく小さいリッジペナルティをもつ個体の重みを使い、切片も時間の重みもありません（synthdidパッケージのsc_estimateと同じ定式化）。"
+
+#: R code (1.0.1)
+msgid "Difference-in-differences estimate in the synthdid framework: uniform unit and time weights (the same specification as did_estimate in the synthdid package)."
+msgstr "synthdidの枠組みでの差の差推定：個体と時間の重みは均一です（synthdidパッケージのdid_estimateと同じ定式化）。"
+
+#: R code (1.0.1)
+msgid "Select an outcome, unit, time, and either a treatment indicator or a first-treated-period variable to begin."
+msgstr "開始するには、結果変数、個体、時間と、処置指標または最初の処置時点の変数を選んでください。"
+
+#: R code (1.0.1)
+msgid "Balancing weights for each treated adoption cohort are estimated jointly by quadratic programming (osqp)."
+msgstr "処置を受けた導入コホートごとのバランス重みを、二次計画法（osqp）で同時に推定します。"
+
+#: R code (1.0.1)
+msgid "Balancing weights for each treated unit are estimated jointly by quadratic programming (osqp)."
+msgstr "処置個体ごとのバランス重みを、二次計画法（osqp）で同時に推定します。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated cohort and of the pooled average."
+msgstr "この重みは、各処置コホートの不均衡とプールした平均の不均衡を混合したものを最小にします。混合はプーリングのパラメータnu（{}、個別の当てはめから自動で選択）で決まります。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated cohort and of the pooled average."
+msgstr "この重みは、各処置コホートの不均衡とプールした平均の不均衡を混合したものを最小にします。混合はプーリングのパラメータnu（{}、利用者が指定）で決まります。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated unit and of the pooled average."
+msgstr "この重みは、各処置個体の不均衡とプールした平均の不均衡を混合したものを最小にします。混合はプーリングのパラメータnu（{}、個別の当てはめから自動で選択）で決まります。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated unit and of the pooled average."
+msgstr "この重みは、各処置個体の不均衡とプールした平均の不均衡を混合したものを最小にします。混合はプーリングのパラメータnu（{}、利用者が指定）で決まります。"
+
+#: R code (1.0.1)
+msgid "The imbalance is measured in the residuals after removing time effects (from never-treated units) and unit pre-treatment means."
+msgstr "不均衡は、時間効果（処置を受けない個体から推定）と各個体の処置前の平均を取り除いた残差で測ります。"
+
+#: R code (1.0.1)
+msgid "The imbalance is measured in the residuals after removing time effects (from never-treated units)."
+msgstr "不均衡は、時間効果（処置を受けない個体から推定）を取り除いた残差で測ります。"
+
+#: R code (1.0.1)
+msgid "Effects are estimated up to {} periods after adoption, balancing up to {} pre-treatment periods."
+msgstr "効果は導入後最大{}期間まで推定し、処置前は最大{}期間をバランスさせます。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}): means over the periods before the earliest adoption, balanced together with the outcomes."
+msgstr "共変量（{}）：最も早い導入より前の期間の平均を使い、結果と一緒にバランスさせています。"
+
+#: R code (1.0.1)
+msgid "Inference: wild bootstrap ({} replications); {} intervals use bootstrap percentiles."
+msgstr "推測：ワイルドブートストラップ（反復{}回）。{}区間はブートストラップの分位点を使います。"
+
+#: R code (1.0.1)
+msgid "Inference: jackknife (leave one unit out); {} intervals use the normal approximation."
+msgstr "推測：ジャックナイフ法（個体を1つずつ除く）。{}区間は正規近似を使います。"
+
+#: R code (1.0.1)
+msgid "Staggered-adoption augmented synthetic control (multisynth)"
+msgstr "処置時点が異なる場合の拡張合成コントロール法（multisynth）"
+
+#: R code (1.0.1)
+msgid "Estimation follows the R package augsynth (multisynth)."
+msgstr "推定はRパッケージaugsynth（multisynth）に準じています。"
+
+#: R code (1.0.1)
+msgid "Inference could not be computed: {}. Try the wild bootstrap instead."
+msgstr "推測を計算できませんでした：{}。代わりにワイルドブートストラップを試してください。"
+
+#: R code (1.0.1)
+msgid "Ten synthetic control estimators and a comparison analysis for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference."
+msgstr "比較事例研究とパネルデータのための、10種類の合成コントロール法の推定量と比較分析：古典的、ペナルティ付き、平均除去、拡張、エラスティックネット、ベイズ、交差固定効果、行列補完法、合成差の差法、処置時点が異なる場合の拡張合成コントロール法。プラセボ、コンフォーマル、ジャックナイフ、ブートストラップによる推測を備えています。"

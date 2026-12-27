@@ -1429,10 +1429,6 @@ msgid "Intercept"
 msgstr "截距"
 
 #: R code
-msgid "Donors with nonzero weight"
-msgstr "权重非零的潜在控制个体数"
-
-#: R code
 msgid "Conformal p-value, ATT = 0 (Chernozhukov et al., 2021)"
 msgstr "共形 p 值，ATT = 0（Chernozhukov et al., 2021）"
 
@@ -1451,10 +1447,6 @@ msgstr "排列 p 值，RMSPE 比值（全部潜在控制个体）"
 #: R code
 msgid "Permutation p, |ATT| (two-sided)"
 msgstr "排列 p 值，|ATT|（双侧）"
-
-#: R code
-msgid "Placebo units kept by the pre-fit filter"
-msgstr "通过处理前拟合筛选而保留的安慰剂个体数"
 
 #: R code
 msgid "No placebo fits could be computed."
@@ -1495,10 +1487,6 @@ msgstr "处理后平均差距（ATT）"
 #: R code
 msgid "All placebos"
 msgstr "全部安慰剂"
-
-#: R code
-msgid "Pre-fit filtered"
-msgstr "拟合筛选后"
 
 #: R code
 msgid "Treatment year"
@@ -1589,20 +1577,8 @@ msgid "L2 imbalance, scaled by uniform weights"
 msgstr "L2 失衡（以均匀权重标准化）"
 
 #: R code
-msgid "%s interval, lower (%s)"
-msgstr "%s 区间下限（%s）"
-
-#: R code
-msgid "%s interval, upper (%s)"
-msgstr "%s 区间上限（%s）"
-
-#: R code
 msgid "conformal"
 msgstr "共形"
-
-#: R code
-msgid "time jackknife+"
-msgstr "时间刀切法+"
 
 #: R code
 msgid "jackknife"
@@ -1637,14 +1613,6 @@ msgid "95% interval (if available)"
 msgstr "95% 区间（如有）"
 
 #: R code
-msgid "Treated units"
-msgstr "处理个体数"
-
-#: R code
-msgid "Never-treated donor units"
-msgstr "从未处理的潜在控制个体数"
-
-#: R code
 msgid "Pooling parameter nu"
 msgstr "合并参数 nu"
 
@@ -1667,10 +1635,6 @@ msgstr "个体 L2（以均匀权重标准化）"
 #: R code
 msgid "Effect on %s"
 msgstr "对 %s 的效应"
-
-#: R code
-msgid "Standard error (%s)"
-msgstr "标准误（%s）"
 
 #: R code
 msgid "%s interval, lower"
@@ -1879,10 +1843,6 @@ msgstr "<li><strong>后验抽样次数（预烧期之后）</strong>：保留的
 #: R code (notes)
 msgid "<p>The horseshoe prior (half-Cauchy global and local scales, Jeffreys prior on the error variance) is placed on the coefficients of the donors and the outcome standardised to unit SD, and the coefficients are transformed back to the donors' own scale. The ATT is the posterior mean of the average post-treatment gap, reported with a 95% credible interval; the interval reflects both the uncertainty of the coefficients and the sampling error of the post-treatment outcomes (error variance divided by the number of post-treatment periods). The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler was checked against an independent implementation of the same Gibbs scheme.</p>"
 msgstr "<p>马蹄先验（半柯西分布的全局与局部尺度，误差方差取 Jeffreys 先验）施加在潜在控制个体的系数上，结果变量先标准化为标准差 1，随后再把系数换回潜在控制个体自身的尺度。ATT 是处理后平均差距的后验均值，并给出 95% 可信区间；该区间同时反映系数的不确定性和处理后结果变量的抽样误差（误差方差除以处理后时期数）。权重表显示后验均值系数，它们不必非负，也不必和为 1。抽样器已与同一吉布斯方案的独立实现做过核对。</p>"
-
-#: R code (notes)
-msgid "The option appears on every screen but is computed only for the penalized, demeaned, elastic-net and interactive fixed-effects estimators; for this analysis, ticking it only adds a note."
-msgstr "该选项出现在每个分析界面里，但只对惩罚、去均值、弹性网和交互固定效应这几种估计量进行计算；对本分析来说，勾选它只会多出一条说明。"
 
 #: R code (notes)
 msgid "Athey, Bayati, Doudchenko, Imbens and Khosravi (2021). The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects, estimated by nuclear-norm regularisation (soft-impute)."
@@ -2529,10 +2489,6 @@ msgid "<li>Results depend on the pre-treatment fit. Check the paths plot and the
 msgstr "<li>结果取决于处理前的拟合。解释处理后差距之前，请先检查路径图和处理前 RMSPE。</li>"
 
 #: R code (guide)
-msgid "Ten synthetic control estimators for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference."
-msgstr "用于比较案例研究和面板数据的十种合成控制估计量：经典、惩罚、去均值、增广、弹性网、贝叶斯、交互固定效应、矩阵完成法、合成双重差分法，以及交叠处理的增广合成控制法；推断方法包括安慰剂、共形、刀切法和自助法。"
-
-#: R code (guide)
 msgid "<p><i>Open the sample data from File &gt; Open &gt; Data Library &gt; Synthetic Control Family; the library lists each data set by the bold name below.</i></p>"
 msgstr "<p><i>示例数据请从 文件 &gt; 打开 &gt; 数据库 &gt; Synthetic Control Family 中打开；库中各数据集以下面的粗体名称列出。</i></p>"
 
@@ -2543,10 +2499,6 @@ msgstr "字段"
 #: R code (guide)
 msgid "Set to"
 msgstr "设置为"
-
-#: R code (guide)
-msgid "Dataset"
-msgstr "数据集"
 
 #: R code (errors)
 msgid "Unknown unit(s) in 'Exclude donors': %s"
@@ -2603,22 +2555,6 @@ msgstr "协变量必须在每个个体的每个时期都被观测到。存在缺
 #: R code (errors)
 msgid "These units are treated in the first period and have no pre-treatment data: %s. If the treatment indicator is already 1 in the first periods, use an indicator that switches from 0 to 1 at adoption."
 msgstr "下列个体在第一个时期就已被处理，没有处理前的数据：%s。如果处理指示变量在最初几个时期就已经是 1，请改用在采纳时由 0 变为 1 的指示变量。"
-
-#: R code (errors)
-msgid "%s must be a number >= %s, or blank."
-msgstr "%s必须是不小于 %s 的数字，或者留空。"
-
-#: R code (errors)
-msgid "%s must be a number, or blank."
-msgstr "%s必须是数字，或者留空。"
-
-#: R code (errors)
-msgid "The pooling parameter nu"
-msgstr "合并参数 nu"
-
-#: R code (errors)
-msgid "The number of post-treatment periods"
-msgstr "处理后时期数"
 
 #: R code (errors)
 msgid "Unknown unit(s) in the leave-one-out subset: %s"
@@ -2733,10 +2669,6 @@ msgid "A treated unit cannot also be excluded from the donor pool."
 msgstr "处理个体不能同时被排除出潜在控制组。"
 
 #: R code (errors)
-msgid "The ridge penalty must be a non-negative number, or blank for cross-validation."
-msgstr "岭惩罚必须是非负数；留空则使用交叉验证。"
-
-#: R code (errors)
 msgid "Without ridge augmentation the synthetic control weights are required."
 msgstr "不使用岭增广时，必须使用合成控制权重。"
 
@@ -2751,10 +2683,6 @@ msgstr "找不到处理个体（样本内没有采纳时点）。"
 #: R code (errors)
 msgid "Every adoption time must be one of the observed time periods."
 msgstr "每个采纳时点都必须是观测到的时期之一。"
-
-#: R code (errors)
-msgid "The pooling parameter nu must lie between 0 and 1."
-msgstr "合并参数 nu 必须在 0 到 1 之间。"
 
 #: R code (errors)
 msgid "The treated unit cannot be in the leave-one-out subset."
@@ -2877,10 +2805,6 @@ msgid "Pre-treatment periods"
 msgstr "处理前时期"
 
 #: R code (new in review)
-msgid "Inference could not be computed: "
-msgstr "无法计算推断："
-
-#: R code (new in review)
 msgid "Donors: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."
 msgstr "潜在控制个体：%d 个；处理个体：%d 个；处理前时期：%d 个；处理后时期：%d 个。"
 
@@ -2893,10 +2817,6 @@ msgid "Donors with nonzero weight: %d."
 msgstr "权重不为零的潜在控制个体：%d 个。"
 
 #: R code (new in review)
-msgid "Conformal inference could not be computed: "
-msgstr "无法计算共形推断："
-
-#: R code (new in review)
 msgid "%d of %d placebo fits failed and were left out; the permutation p-values use the remaining %d donors."
 msgstr "%d 个（共 %d 个）安慰剂拟合失败并已剔除；排列 p 值基于其余 %d 个潜在控制个体计算。"
 
@@ -2905,20 +2825,8 @@ msgid "Placebo units kept by the pre-fit filter: %d."
 msgstr "通过预拟合过滤保留的安慰剂个体：%d 个。"
 
 #: R code (new in review)
-msgid "These methods could not be estimated and are left out: "
-msgstr "以下方法无法估计，已被剔除："
-
-#: R code (new in review)
-msgid "The standard error could not be computed: "
-msgstr "无法计算标准误："
-
-#: R code (new in review)
 msgid "Control units: %d; treated units: %d; pre-treatment periods: %d; post-treatment periods: %d."
 msgstr "控制个体：%d 个；处理个体：%d 个；处理前时期：%d 个；处理后时期：%d 个。"
-
-#: R code (new in review)
-msgid " Try the wild bootstrap instead."
-msgstr " 请改用野自助法。"
 
 #: R code (new in review)
 msgid "Treated units: %d; never-treated donor units: %d."
@@ -2947,3 +2855,259 @@ msgstr "<li><strong>合并参数 nu</strong>：合并后平衡相对于各自平
 #: R code (new in review)
 msgid "<li><strong>Post-treatment periods</strong> and <strong>Pre-treatment periods</strong>: how many periods after adoption to estimate and how many before to balance (all periods unless the corresponding option is unticked).</li></ul>"
 msgstr "<li><strong>处理后时期</strong>和<strong>处理前时期</strong>：采纳后要估计多少个时期、采纳前要平衡多少个时期（除非取消勾选对应选项，否则为全部时期）。</li></ul>"
+
+#: R code (1.0.1)
+msgid "%s interval, lower (time jackknife+)"
+msgstr "%s 区间下限（时间刀切法+）"
+
+#: R code (1.0.1)
+msgid "%s interval, upper (time jackknife+)"
+msgstr "%s 区间上限（时间刀切法+）"
+
+#: R code (1.0.1)
+msgid "Select an outcome, a unit identifier, a time variable and a treated unit to begin."
+msgstr "请选择结果变量、个体标识变量、时间变量和处理个体后开始分析。"
+
+#: R code (1.0.1)
+msgid "Simplex synthetic control weights fitted by quadratic programming with osqp, with no outcome-model correction."
+msgstr "单纯形约束的合成控制权重用 osqp 二次规划拟合，不做结果模型修正。"
+
+#: R code (1.0.1)
+msgid "Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes; the ridge penalty is chosen by leave-out cross-validation over pre-treatment periods (lambda = {})."
+msgstr "单纯形约束的合成控制权重（用 osqp 二次规划拟合）通过处理后结果对处理前结果的岭回归进行偏差修正；岭惩罚由处理前时期上的留出交叉验证选择（lambda = {}）。"
+
+#: R code (1.0.1)
+msgid "Simplex synthetic control weights (fitted by quadratic programming with osqp) are bias-corrected by a ridge regression of post-treatment outcomes on pre-treatment outcomes; the ridge penalty is fixed by the user (lambda = {})."
+msgstr "单纯形约束的合成控制权重（用 osqp 二次规划拟合）通过处理后结果对处理前结果的岭回归进行偏差修正；岭惩罚由用户指定（lambda = {}）。"
+
+#: R code (1.0.1)
+msgid "Uniform weights replace the synthetic control weights."
+msgstr "用均匀权重代替合成控制权重。"
+
+#: R code (1.0.1)
+msgid "Unit fixed effects: outcomes are demeaned by their pre-treatment means."
+msgstr "个体固定效应：结果减去各个体处理前的均值。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}): pre-treatment means, regressed out of the pre-treatment outcomes (residualised)."
+msgstr "协变量（{}）：取处理前均值，并从处理前结果中回归剔除（残差化）。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}): pre-treatment means, standardised to the scale of the outcomes and balanced together with them."
+msgstr "协变量（{}）：取处理前均值，标准化到结果变量的尺度，与结果一起做平衡。"
+
+#: R code (1.0.1)
+msgid "Augmented synthetic control"
+msgstr "增广合成控制法"
+
+#: R code (1.0.1)
+msgid "Estimation follows the R package augsynth."
+msgstr "估计方法与 R 包 augsynth 一致。"
+
+#: R code (1.0.1)
+msgid "Inference could not be computed: {}"
+msgstr "无法计算推断：{}"
+
+#: R code (1.0.1)
+msgid "Conformal inference could not be computed: {}"
+msgstr "无法计算共形推断：{}"
+
+#: R code (1.0.1)
+msgid "They enter as time-varying regressors with coefficients common to all units, estimated jointly with the factors. Covariates must not be affected by the treatment: post-treatment values that respond to it absorb part of the effect."
+msgstr "协变量作为随时间变化的回归变量进入模型，系数对所有个体相同，并与因子联合估计。协变量不能受处理影响：处理后对处理作出反应的取值会吸收一部分效应。"
+
+#: R code (1.0.1)
+msgid "Their pre-treatment means are standardised across units and matched together with the pre-treatment outcomes (covariate block weight {} relative to the outcome block)."
+msgstr "协变量的处理前均值在个体间标准化后，与处理前结果一起匹配（协变量块相对于结果块的权重为 {}）。"
+
+#: R code (1.0.1)
+msgid "Covariates: {}."
+msgstr "协变量：{}。"
+
+#: R code (1.0.1)
+msgid "Penalized synthetic control"
+msgstr "惩罚合成控制法"
+
+#: R code (1.0.1)
+msgid "Donor weights minimise the squared pre-treatment predictor gap plus a penalty on the distance between the treated unit and each donor. Predictors are the pre-treatment outcomes, standardised by their cross-unit SD; lambda is in those units."
+msgstr "潜在控制个体的权重使处理前预测变量的平方差距加上“处理个体与各潜在控制个体之间距离”的惩罚最小。预测变量为处理前结果，按个体间标准差标准化；lambda 以该单位表示。"
+
+#: R code (1.0.1)
+msgid "Demeaned synthetic control"
+msgstr "去均值合成控制法"
+
+#: R code (1.0.1)
+msgid "Each unit's pre-treatment mean is removed before the simplex weights are fitted, so donors can match trends when levels differ. The counterfactual adds back the treated unit's pre-treatment mean."
+msgstr "在拟合单纯形权重之前先减去各个体处理前的均值，因此潜在控制个体可以在水平不同时匹配趋势。反事实结果再加回处理个体的处理前均值。"
+
+#: R code (1.0.1)
+msgid "Interactive fixed effects (generalized synthetic control)"
+msgstr "交互固定效应（广义合成控制法）"
+
+#: R code (1.0.1)
+msgid "Two-way fixed effects and r latent factors are estimated from the donor pool only; the treated unit's factor loadings come from a pre-treatment regression. The number of factors is user-set; compare several values as a robustness check. This is a control-only estimator, not the full gsynth routine with cross-validated r."
+msgstr "双向固定效应和 r 个潜在因子仅用潜在控制组估计；处理个体的因子载荷由处理前回归得到。因子个数由用户设定；请比较几个取值作为稳健性检验。这是仅用控制个体的估计量，不是带交叉验证选择 r 的完整 gsynth 流程。"
+
+#: R code (1.0.1)
+msgid "Elastic-net synthetic control"
+msgstr "弹性网合成控制法"
+
+#: R code (1.0.1)
+msgid "Weights are unrestricted (they may be negative and need not sum to one) and an intercept is included. The penalty mixes ridge and lasso through alpha. As in the paper, lambda (and alpha, if chosen by cross-validation) minimises the squared prediction error in the post-treatment periods when each donor in turn plays the treated unit."
+msgstr "权重不受限制（可以为负，且和不必为 1），并包含截距。惩罚项按 alpha 混合岭与套索。与论文一致，lambda（以及由交叉验证选择时的 alpha）使各潜在控制个体依次充当处理个体时处理后时期的预测平方误差最小。"
+
+#: R code (1.0.1)
+msgid "Bayesian synthetic control (horseshoe shrinkage)"
+msgstr "贝叶斯合成控制法（马蹄收缩）"
+
+#: R code (1.0.1)
+msgid "Donor coefficients carry horseshoe shrinkage priors and are not constrained to the simplex; the intercept is free. The ATT is the posterior mean with a 95% credible interval that includes the sampling error of the post-treatment outcomes. The weights table shows posterior-mean coefficients, which need not be non-negative or sum to one. The sampler is a regression form of the horseshoe model of Kim et al. (2020), not a port of the authors' code."
+msgstr "潜在控制个体的系数采用马蹄（horseshoe）收缩先验，不受单纯形约束；截距自由。ATT 为后验均值，其 95% 可信区间包含处理后结果的抽样误差。权重表给出系数的后验均值，不必非负，和也不必为 1。采样器是 Kim et al. (2020) 马蹄模型的回归形式，不是作者代码的移植。"
+
+#: R code (1.0.1)
+msgid "Matrix completion (nuclear-norm regularised)"
+msgstr "矩阵完成法（核范数正则化）"
+
+#: R code (1.0.1)
+msgid "The treated unit's post-treatment outcomes are treated as missing and imputed from a low-rank matrix plus unit and time fixed effects. Unit and time effects are estimated jointly with the low-rank matrix by coordinate descent, as in the authors' MCPanel package. The nuclear-norm penalty is relative to the smallest penalty that sets the low-rank part to zero; check a few values. Weights are not reported because the estimator is not a weighted average of donors."
+msgstr "将处理个体处理后的结果视为缺失，用低秩矩阵加个体和时间固定效应进行插补。与作者的 MCPanel 包一致，个体和时间效应用坐标下降法与低秩矩阵联合估计。核范数惩罚是相对于“使低秩部分为零的最小惩罚”的比例；请尝试几个取值。由于该估计量不是潜在控制个体的加权平均，因此不报告权重。"
+
+#: R code (1.0.1)
+msgid "Tick at least one method under <i>Methods to Compare</i>."
+msgstr "请在<i>要比较的方法</i>中至少勾选一种方法。"
+
+#: R code (1.0.1)
+msgid "These methods could not be estimated and are left out: {}"
+msgstr "以下方法无法估计，已被剔除：{}"
+
+#: R code (1.0.1)
+msgid "Comparison of synthetic control estimators"
+msgstr "合成控制估计量的比较"
+
+#: R code (1.0.1)
+msgid "{} method(s) applied to the same panel, using pre-treatment outcomes only (no covariates)."
+msgstr "对同一面板应用了 {} 种方法，仅使用处理前结果（不含协变量）。"
+
+#: R code (1.0.1)
+msgid "Each method uses the default settings of its own analysis except where set under <i>Method Settings</i>."
+msgstr "除<i>方法设置</i>中指定的项目外，各方法使用其单独分析的默认设置。"
+
+#: R code (1.0.1)
+msgid "Report all results, not only the most favourable one."
+msgstr "请报告全部结果，而不只是最有利的结果。"
+
+#: R code (1.0.1)
+msgid "Standard error (placebo)"
+msgstr "标准误（安慰剂）"
+
+#: R code (1.0.1)
+msgid "Standard error (bootstrap)"
+msgstr "标准误（自助法）"
+
+#: R code (1.0.1)
+msgid "The placebo standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."
+msgstr "该设计无法计算安慰剂标准误（需要多于一个处理个体，或多于一个权重非零的控制个体）。"
+
+#: R code (1.0.1)
+msgid "The bootstrap standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."
+msgstr "该设计无法计算自助法标准误（需要多于一个处理个体，或多于一个权重非零的控制个体）。"
+
+#: R code (1.0.1)
+msgid "The jackknife standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."
+msgstr "该设计无法计算刀切法标准误（需要多于一个处理个体，或多于一个权重非零的控制个体）。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}) enter as time-varying regressors with common coefficients, estimated jointly with the weights."
+msgstr "协变量（{}）作为系数相同的随时间变化回归变量进入模型，并与权重联合估计。"
+
+#: R code (1.0.1)
+msgid "They must not be affected by the treatment."
+msgstr "协变量不能受处理影响。"
+
+#: R code (1.0.1)
+msgid "Estimation follows the R package synthdid."
+msgstr "估计方法与 R 包 synthdid 一致。"
+
+#: R code (1.0.1)
+msgid "The standard error could not be computed: {}"
+msgstr "无法计算标准误：{}"
+
+#: R code (1.0.1)
+msgid "Synthetic difference-in-differences (Algorithm 1 of Arkhangelsky et al., 2021): unit weights (omega) and time weights (lambda) are estimated by Frank-Wolfe with sparsification, and the effect is the weighted difference-in-differences."
+msgstr "合成双重差分法（Arkhangelsky et al., 2021 的算法 1）：个体权重（omega）和时间权重（lambda）用带稀疏化的 Frank-Wolfe 算法估计，效应为加权双重差分。"
+
+#: R code (1.0.1)
+msgid "Synthetic control estimate in the synthdid framework: unit weights with an infinitesimal ridge penalty and no intercept, no time weights (the same specification as sc_estimate in the synthdid package)."
+msgstr "synthdid 框架下的合成控制估计：个体权重带极小的岭惩罚，无截距、无时间权重（与 synthdid 包中 sc_estimate 的设定相同）。"
+
+#: R code (1.0.1)
+msgid "Difference-in-differences estimate in the synthdid framework: uniform unit and time weights (the same specification as did_estimate in the synthdid package)."
+msgstr "synthdid 框架下的双重差分估计：个体权重和时间权重均匀（与 synthdid 包中 did_estimate 的设定相同）。"
+
+#: R code (1.0.1)
+msgid "Select an outcome, unit, time, and either a treatment indicator or a first-treated-period variable to begin."
+msgstr "请选择结果变量、个体、时间，以及处理指示变量或首次处理时期变量后开始分析。"
+
+#: R code (1.0.1)
+msgid "Balancing weights for each treated adoption cohort are estimated jointly by quadratic programming (osqp)."
+msgstr "各处理采纳队列的平衡权重通过二次规划（osqp）联合估计。"
+
+#: R code (1.0.1)
+msgid "Balancing weights for each treated unit are estimated jointly by quadratic programming (osqp)."
+msgstr "各处理个体的平衡权重通过二次规划（osqp）联合估计。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated cohort and of the pooled average."
+msgstr "权重最小化各处理队列的不平衡与合并平均不平衡的组合，组合比例由合并参数 nu（{}，根据各自单独拟合自动选择）决定。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated cohort and of the pooled average."
+msgstr "权重最小化各处理队列的不平衡与合并平均不平衡的组合，组合比例由合并参数 nu（{}，用户设定）决定。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated unit and of the pooled average."
+msgstr "权重最小化各处理个体的不平衡与合并平均不平衡的组合，组合比例由合并参数 nu（{}，根据各自单独拟合自动选择）决定。"
+
+#: R code (1.0.1)
+msgid "They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated unit and of the pooled average."
+msgstr "权重最小化各处理个体的不平衡与合并平均不平衡的组合，组合比例由合并参数 nu（{}，用户设定）决定。"
+
+#: R code (1.0.1)
+msgid "The imbalance is measured in the residuals after removing time effects (from never-treated units) and unit pre-treatment means."
+msgstr "不平衡度在剔除时间效应（由从未处理个体估计）和个体处理前均值后的残差上度量。"
+
+#: R code (1.0.1)
+msgid "The imbalance is measured in the residuals after removing time effects (from never-treated units)."
+msgstr "不平衡度在剔除时间效应（由从未处理个体估计）后的残差上度量。"
+
+#: R code (1.0.1)
+msgid "Effects are estimated up to {} periods after adoption, balancing up to {} pre-treatment periods."
+msgstr "效应最多估计到采纳后 {} 个时期，最多平衡 {} 个处理前时期。"
+
+#: R code (1.0.1)
+msgid "Covariates ({}): means over the periods before the earliest adoption, balanced together with the outcomes."
+msgstr "协变量（{}）：取最早采纳之前各时期的均值，与结果一起做平衡。"
+
+#: R code (1.0.1)
+msgid "Inference: wild bootstrap ({} replications); {} intervals use bootstrap percentiles."
+msgstr "推断：野自助法（重复 {} 次）；{} 区间使用自助分位数。"
+
+#: R code (1.0.1)
+msgid "Inference: jackknife (leave one unit out); {} intervals use the normal approximation."
+msgstr "推断：刀切法（逐个剔除个体）；{} 区间使用正态近似。"
+
+#: R code (1.0.1)
+msgid "Staggered-adoption augmented synthetic control (multisynth)"
+msgstr "交叠采纳的增广合成控制法（multisynth）"
+
+#: R code (1.0.1)
+msgid "Estimation follows the R package augsynth (multisynth)."
+msgstr "估计方法与 R 包 augsynth（multisynth）一致。"
+
+#: R code (1.0.1)
+msgid "Inference could not be computed: {}. Try the wild bootstrap instead."
+msgstr "无法计算推断：{}。请改用野自助法。"
+
+#: R code (1.0.1)
+msgid "Ten synthetic control estimators and a comparison analysis for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference."
+msgstr "用于比较案例研究和面板数据的十种合成控制估计量和一个比较分析：经典、惩罚、去均值、增广、弹性网、贝叶斯、交互固定效应、矩阵完成法、合成双重差分法，以及交叠处理的增广合成控制法；推断方法包括安慰剂、共形、刀切法和自助法。"

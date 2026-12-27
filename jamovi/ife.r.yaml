@@ -55,28 +55,6 @@ items:
             title: Value
             type: number
 
-    - name: weights
-      title: Donor weights
-      type: Table
-      clearWith:
-          - data
-          - outcome
-          - unit
-          - time
-          - treatedUnit
-          - treatmentTime
-          - donorExclude
-          - nFactors
-          - predictors
-      visible: (outcome)
-      columns:
-          - name: unit
-            title: Donor unit
-            type: text
-          - name: weight
-            title: Weight
-            type: number
-
     - name: covCoef
       title: Covariate coefficients
       type: Table

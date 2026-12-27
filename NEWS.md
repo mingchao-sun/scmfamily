@@ -1,3 +1,13 @@
+# scmfamily 1.0.1 (2026-12-28)
+
+Follow-up to the jamovi library review of 1.0.0. No option is renamed and no estimate changes.
+
+- Interactive Fixed Effects no longer declares a Donor weights table that is always empty.
+- Augmented Synthetic Control and Compare Estimators grey out settings that do not apply.
+- The Method text, start-up prompts and failure messages are translated into Japanese and Simplified Chinese.
+- The pre-fit filtered row of the classic placebo test has its final label from the start.
+- `testthat` is listed under Suggests; unused translation entries are removed.
+
 # scmfamily 1.0.0 (2026-11-14)
 
 First release. Eleven analyses in the menu group SCM:

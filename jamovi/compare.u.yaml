@@ -69,21 +69,27 @@ children:
           - type: TextBox
             name: lambda
             format: number
+            enable: (cmpPen)
           - type: TextBox
             name: nFactors
             format: number
+            enable: (cmpIfe)
           - type: TextBox
             name: mcLambda
             format: number
+            enable: (cmpMc)
           - type: TextBox
             name: bayesDraws
             format: number
+            enable: (cmpBscm)
           - type: TextBox
             name: optStarts
             format: number
+            enable: (cmpScm)
           - type: TextBox
             name: seed
             format: number
+            enable: (cmpScm || cmpAscm || cmpSdid)
     - type: CollapseBox
       label: Inference
       collapsed: true

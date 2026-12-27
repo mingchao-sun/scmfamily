@@ -1,7 +1,7 @@
 Package: scmfamily
 Type: Package
 Title: Synthetic Control Family for jamovi
-Version: 1.0.0
+Version: 1.0.1
 Author: Mingchao Sun
 Maintainer: Mingchao Sun <mingchao.sun@hotmail.com>
 URL: https://github.com/mingchao-sun/scmfamily
@@ -25,3 +25,5 @@ Imports:
     osqp,
     Matrix,
     glmnet
+Suggests:
+    testthat
