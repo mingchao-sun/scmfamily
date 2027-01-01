@@ -75,7 +75,7 @@ Not compared with a reference package: the covariate versions of Penalized, Deme
 simulated data only), and the conformal inference, which follows Chernozhukov, Wuthrich and Zhu (2021) but
 has no reference run.
 
-Stata users can recompute the point estimates with the do-files in [`stata/`](stata/README.md), which also lists where the two programs differ and why.
+Stata users can recompute the point estimates with the do-files in [jamovi-stata-replication](https://github.com/mingchao-sun/jamovi-stata-replication/tree/main/scmfamily), which also lists where the two programs differ and why.
 
 ## Install
 - **jamovi library**: in jamovi open the modules button (top right), *jamovi library*, find *Synthetic Control Family* and install (once the module is listed).
