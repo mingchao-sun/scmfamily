@@ -380,12 +380,6 @@
             "Replications (placebo and bootstrap)": [
                 "反復回数（プラセボとブートストラップ）"
             ],
-            "Treatment indicator (1 = treated)": [
-                "処置の指標（1 = 処置あり）"
-            ],
-            "First treated period (optional)": [
-                "最初の処置時点（任意）"
-            ],
             "Ridge penalty on weights": [
                 "重みへのリッジのペナルティ"
             ],
@@ -394,9 +388,6 @@
             ],
             "Treatment indicator (1 = treated, 0 = not)": [
                 "処置の指標（1 = 処置あり、0 = 処置なし）"
-            ],
-            "First treated period (optional, blank for never-treated)": [
-                "最初の処置時点（任意、処置を受けない個体は空欄）"
             ],
             "Unit fixed effects": [
                 "個体固定効果"
@@ -550,9 +541,6 @@
             ],
             "Covariate coefficients": [
                 "共変量の係数"
-            ],
-            "Notes": [
-                "注記"
             ],
             "Pre- and post-treatment fit": [
                 "処置前後の当てはまり"
@@ -908,9 +896,6 @@
             "<h2>Conformal inference</h2>": [
                 "<h2>コンフォーマル推測</h2>"
             ],
-            "<p>Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values. ": [
-                "<p>Chernozhukov, Wuthrich and Zhu (2021)。効果をある帰無値に固定し、すべての期間で反事実を推定し直して、処置後の残差の大きさを、残差系列を巡回的にずらしたものと比較します。報告されるp値は平均効果がゼロであるという仮説の検定で、95%区間は、効果の値の格子上でこの検定を反転して求めます。 "
-            ],
             "<h2>Results and output options</h2><ul>": [
                 "<h2>結果と出力オプション</h2><ul>"
             ],
@@ -1204,9 +1189,6 @@
             ],
             "<li>The first treated period must be one of the observed time values, and there must be at least two pre-treatment periods and two never-treated donor units.</li>": [
                 "<li>最初の処置時点は観測された時点の値のどれかでなければなりません。また、処置前の期間が2つ以上、一度も処置を受けないドナー個体が2つ以上必要です。</li>"
-            ],
-            ": data and setup</h3><p>": [
-                "：データと設定</h3><p>"
             ],
             "Classic synthetic control (Abadie, Diamond and Hainmueller, 2010) for one treated unit and a pool of untreated donors.": [
                 "1つの処置個体と、処置を受けないドナーのプールに対する、古典的な合成コントロール法（Abadie, Diamond and Hainmueller, 2010）。"
@@ -1951,6 +1933,87 @@
             ],
             "Ten synthetic control estimators and a comparison analysis for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference.": [
                 "比較事例研究とパネルデータのための、10種類の合成コントロール法の推定量と比較分析：古典的、ペナルティ付き、平均除去、拡張、エラスティックネット、ベイズ、交差固定効果、行列補完法、合成差の差法、処置時点が異なる場合の拡張合成コントロール法。プラセボ、コンフォーマル、ジャックナイフ、ブートストラップによる推測を備えています。"
+            ],
+            "In these periods a conformal limit lies on the edge of the search grid, so the true limit is further out or does not exist: {}. With {} pre-treatment periods the smallest attainable p-value is about {}.": [
+                "次の期間では、コンフォーマル区間の限界が探索グリッドの端にあります。真の限界はさらに外側にあるか、存在しません：{}。処置前の期間が{}個の場合、到達できる最小のp値は約{}です。"
+            ],
+            "No conformal interval is reported: with {} periods the smallest attainable p-value is {}, so no effect value can be rejected at the 5% level.": [
+                "コンフォーマル区間は表示しません。期間が{}個では到達できる最小のp値が{}となり、5%水準ではどの効果の値も棄却できません。"
+            ],
+            "The conformal 95% interval is left blank: the test rejects no effect value within the search range, so it cannot bound the effect.": [
+                "コンフォーマル95%区間は空欄にしています。探索範囲内のどの効果の値も検定で棄却されないため、効果の範囲を定められません。"
+            ],
+            "The conformal 95% interval has no lower limit within the search range; that cell is left blank.": [
+                "コンフォーマル95%区間の下限は探索範囲内にないため、そのセルは空欄にしています。"
+            ],
+            "The conformal 95% interval has no upper limit within the search range; that cell is left blank.": [
+                "コンフォーマル95%区間の上限は探索範囲内にないため、そのセルは空欄にしています。"
+            ],
+            "The uncertainty measure could not be computed for these methods; their estimates are shown without it: {}": [
+                "次の手法は不確実性の指標を計算できませんでした。推定値は指標なしで表示しています：{}"
+            ],
+            "Some placebo fits failed and were left out of the permutation p-values (failed / donors): {}": [
+                "一部のプラセボの当てはめが失敗したため、順列p値から除外しました（失敗数／ドナー数）：{}"
+            ],
+            "unit": [
+                "個体"
+            ],
+            "year": [
+                "年"
+            ],
+            "outcome": [
+                "結果"
+            ],
+            "covariate": [
+                "共変量"
+            ],
+            "{title}: data and setup": [
+                "{title}：データと設定"
+            ],
+            "Minimum wage and teen employment (staggered)": [
+                "最低賃金と10代の雇用（処置時点が異なる場合）"
+            ],
+            "Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values.": [
+                "Chernozhukov, Wuthrich and Zhu (2021)。効果を帰無値に固定し、全期間で反事実を推定し直して、処置後の残差の大きさを残差系列の巡回的な並べ替えと比較します。表示するp値は平均効果がゼロという仮説の検定で、95%区間は効果の値のグリッド上で検定を反転して求めます。"
+            ],
+            "The smallest attainable p-value is 1 divided by the number of periods, so with 20 periods or fewer no 95% interval can be reported. A limit that the search cannot bound is left blank.": [
+                "到達できる最小のp値は1÷期間数なので、期間が20以下の場合は95%区間を表示できません。探索で定められない限界は空欄になります。"
+            ],
+            "<li><strong>Smallest p-value</strong>: in the period-by-period conformal test it is about 1 divided by the number of pre-treatment periods plus one, so with few pre-treatment periods a limit can lie on the edge of the search grid; a table note then says so.</li>": [
+                "<li><strong>最小のp値</strong>：期間ごとのコンフォーマル検定では、およそ1÷（処置前の期間数＋1）です。処置前の期間が少ないと限界が探索グリッドの端になることがあり、その場合は表の注に示します。</li>"
+            ],
+            "The counterfactual of the treated unit is a weighted average of the donor units, with non-negative weights that sum to one, chosen to match the treated unit before the treatment.": [
+                "処置個体の反事実は、ドナー個体の加重平均です。重みは非負で和が1となり、処置前の処置個体に合うように選びます。"
+            ],
+            "The placebo standard error needs more control units than treated units.": [
+                "プラセボ標準誤差には、処置個体より多い対照個体が必要です。"
+            ],
+            "Both a treatment indicator and a first treated period are set. The treatment indicator is used.": [
+                "処置指標と最初の処置時点の両方が指定されています。処置指標を使います。"
+            ],
+            "Treatment indicator (use this or the box below)": [
+                "処置指標（これか下の欄のどちらか）"
+            ],
+            "First treated period (use this or the box above)": [
+                "最初の処置時点（これか上の欄のどちらか）"
+            ],
+            "First treated period (blank for never-treated)": [
+                "最初の処置時点（処置を受けない個体は空欄）"
+            ],
+            "The pooling parameter nu is not identified here, because the separate fits already match the pre-treatment outcomes exactly.": [
+                "個別の当てはめが処置前の結果にすでに完全に一致するため、プーリングパラメータ nu はここでは識別されません。"
+            ],
+            "Every treated cohort can be matched exactly before treatment. The pooling parameter nu then has no effect on the fit, many sets of donor weights fit equally well, and the estimate depends on which of them is chosen. Read the results with caution.": [
+                "すべての処置コホートは処置前を完全に一致させることができます。そのためプーリングパラメータ nu は当てはまりに影響せず、同じように良く当てはまるドナー重みが多数存在し、推定値はどれが選ばれるかに依存します。結果は慎重に解釈してください。"
+            ],
+            "Every treated unit can be matched exactly before treatment. The pooling parameter nu then has no effect on the fit, many sets of donor weights fit equally well, and the estimate depends on which of them is chosen. Read the results with caution.": [
+                "すべての処置個体は処置前を完全に一致させることができます。そのためプーリングパラメータ nu は当てはまりに影響せず、同じように良く当てはまるドナー重みが多数存在し、推定値はどれが選ばれるかに依存します。結果は慎重に解釈してください。"
+            ],
+            "The weights could not be solved to full accuracy. Treat the estimates as approximate.": [
+                "重みを十分な精度で求解できませんでした。推定値は近似値として扱ってください。"
+            ],
+            "nu is left blank: it is not identified when the pre-treatment fit is exact.": [
+                "nu は空欄にしています。処置前の当てはまりが完全な場合は識別されません。"
             ]
         }
     }

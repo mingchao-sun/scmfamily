@@ -16,10 +16,8 @@ fam_guide_layout <- function(extra = NULL) {
         xl("<h4>Data layout</h4>"),
         xl("<p>One row per unit and period (long format). Illustrative example:</p>"),
         "<table style='border-collapse:collapse;margin:4px 0 8px 0'>",
-        xl("<tr><th style='padding:2px 14px 2px 0;text-align:left;border-bottom:1px solid #999'>unit</th>"),
-        xl("<th style='padding:2px 14px 2px 0;text-align:left;border-bottom:1px solid #999'>year</th>"),
-        xl("<th style='padding:2px 14px 2px 0;text-align:left;border-bottom:1px solid #999'>outcome</th>"),
-        xl("<th style='padding:2px 0;text-align:left;border-bottom:1px solid #999'>covariate</th></tr>"),
+        paste0("<tr>", paste0("<th style='padding:2px 14px 2px 0;text-align:left;border-bottom:1px solid #999'>",
+                              c(xl("unit"), xl("year"), xl("outcome"), xl("covariate")), "</th>", collapse = ""), "</tr>"),
         "<tr><td>A</td><td>1988</td><td>90.1</td><td>5.2</td></tr>",
         "<tr><td>A</td><td>1989</td><td>88.7</td><td>5.3</td></tr>",
         "<tr><td>B</td><td>1988</td><td>101.4</td><td>6.0</td></tr>",
@@ -51,7 +49,7 @@ fam_guide_sample <- list(
 
 fam_guide_raw <- function(key) {
     S <- fam_guide_sample
-    head <- function(title, intro) paste0("<h3>", title, xl(": data and setup</h3><p>"), intro, "</p>")
+    head <- function(title, intro) paste0("<h3>", jmvcore::format(xl("{title}: data and setup"), title = title), "</h3><p>", intro, "</p>")
     sec <- function(title, body) paste0("<h4>", title, "</h4>", body)
     out <- switch(key,
 
@@ -139,10 +137,10 @@ fam_guide_raw <- function(key) {
     stagascm = paste0(
         head(xl("Staggered Augmented Synthetic Control"), xl("Ben-Michael, Feller and Rothstein (2022): several units adopt the treatment at different times. This analysis follows the <i>multisynth</i> function of the R package <i>augsynth</i>.")),
         sec(xl("Sample data"), paste0(
-            fam_guide_table(list("Dataset" = xl("<b>Minimum wage and teen employment (staggered)</b>"), "Outcome" = xl("lemp"), "Unit" = xl("county"), "Time" = "year",
+            fam_guide_table(list("Dataset" = paste0("<b>", xl("Minimum wage and teen employment (staggered)"), "</b>"), "Outcome" = "lemp", "Unit" = "county", "Time" = "year",
                                  "First treated period" = xl("first_treat (blank for never-treated counties)"),
                                  "Treatment indicator" = xl("leave empty (or use <i>treated</i> instead of first_treat)"),
-                                 "Covariates (optional)" = xl("lpop"),
+                                 "Covariates (optional)" = "lpop",
                                  "Unit fixed effects" = xl("<b>off</b> (2004 counties have a single pre-treatment year)"),
                                  "Aggregate units by adoption time" = xl("<b>on</b> (otherwise 191 treated counties each get their own weights)"),
                                  "Inference" = xl("wild bootstrap"))))),

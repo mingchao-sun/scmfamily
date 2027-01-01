@@ -59,6 +59,10 @@ children:
             name: bayesDraws
             label: Posterior draws (after burn-in)
             format: number
+          - type: TextBox
+            name: seed
+            label: Random seed
+            format: number
     - type: CollapseBox
       label: Output
       collapsed: true

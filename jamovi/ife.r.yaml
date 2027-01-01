@@ -27,7 +27,6 @@ items:
           - donorExclude
           - nFactors
           - predictors
-      visible: (outcome)
 
     - name: summary
       title: Estimate and pre/post fit

@@ -209,8 +209,7 @@ sdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "estimator",
                     "seMethod",
                     "seReps",
-                    "seed"),
-                visible="(outcome)"))
+                    "seed")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

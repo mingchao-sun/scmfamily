@@ -47,7 +47,8 @@ stagascmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 unit,
                 permitted=list(
                     "factor",
-                    "id"))
+                    "id",
+                    "numeric"))
             private$..time <- jmvcore::OptionVariable$new(
                 "time",
                 time,
@@ -274,8 +275,7 @@ stagascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "infType",
                     "nBoot",
                     "alpha",
-                    "seed"),
-                visible="(outcome)"))
+                    "seed")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

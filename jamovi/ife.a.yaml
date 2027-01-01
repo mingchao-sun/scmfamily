@@ -68,7 +68,7 @@ options:
 
     - name: nFactors
       title: Number of factors (r)
-      type: Number
+      type: Integer
       default: 1
       min: 1
     - name: conformal

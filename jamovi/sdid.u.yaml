@@ -71,6 +71,7 @@ children:
             name: seed
             label: Random seed
             format: number
+            enable: (seMethod:placebo || seMethod:bootstrap)
     - type: CollapseBox
       label: Output
       collapsed: true

@@ -137,7 +137,7 @@ scmClass <- R6::R6Class(
                     paste0("<p>", xl("Select an outcome, a unit identifier, a time variable and a treated unit to begin."), "</p>"))
                 return()
             }
-            self$results$notes$setContent("<p></p>")
+            self$results$notes$setContent(paste0("<p>", xl("The counterfactual of the treated unit is a weighted average of the donor units, with non-negative weights that sum to one, chosen to match the treated unit before the treatment."), "</p>"))
 
             nst <- as.integer(opts$optStarts)
             sd  <- as.integer(opts$seed)
@@ -198,6 +198,12 @@ scmClass <- R6::R6Class(
                         Y, treat = opts$treatedUnit, pre = pre, post = post, X = X,
                         fit_true = fit, checkpoint = ck, starts = nst, seed = sd)))
                     self$results$placeboState$setState(plc)
+                }
+                if (isTRUE(plc$nfail > 0)) {
+                    n_ok <- length(plc$placebo_ratios)
+                    fam_warn(self, ".placeboFailed", sprintf(
+                        xl("%d of %d placebo fits failed and were left out; the permutation p-values use the remaining %d donors."),
+                        plc$nfail, n_ok + plc$nfail, n_ok))
                 }
                 private$.fillPermutation(plc, opts$pValueMethod, k)
             }

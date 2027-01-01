@@ -60,6 +60,25 @@ if (have("augsynth") && have("dplyr") && file.exists("data/mpdta_minwage.csv")) 
     ours <- ms_predict(fm, att = TRUE)
     ra_all <- ra[ra$Level == "Average", ]                        # event times -4..1, then the overall average
     chk("multisynth: average effect by event time + overall", ours[seq_len(nrow(ra_all)), 1], ra_all$Estimate, 1e-4)
+    # all counties one by one, no unit fixed effects: some are matched exactly (a 0/0 in the individual imbalance)
+    mu <- read.csv("data/mpdta_minwage.csv"); mu$county <- as.character(mu$county)
+    mu$trt <- as.integer(!is.na(mu$first_treat) & mu$year >= mu$first_treat)
+    # augsynth 0.2 can itself stop here: a county matched exactly makes its individual imbalance 0/0
+    ru <- NULL
+    msg <- capture.output(ru <- tryCatch(suppressWarnings(multisynth(lemp ~ trt, county, year, mu[, c("county", "year", "lemp", "trt")], fixedeff = FALSE)), error = function(e) NULL))
+    Yu <- tapply(mu$lemp, list(mu$year, mu$county), sum)
+    au <- tapply(mu$first_treat, mu$county, function(z) z[1])
+    fu <- suppressWarnings(ms_fit(Yu, as.numeric(rownames(Yu)), au, fixedeff = FALSE))
+    su <- ms_summary(fu, inf_type = "none")
+    if (is.null(ru)) {
+        cat("augsynth stopped on the county-by-county case: the module only has to finish\n")
+        chk("multisynth, county by county: module gives a finite ATT", as.numeric(!is.finite(su$att[is.na(su$event), "Average"])), 0, 0.5)
+    } else {
+        rs <- summary(ru, inf_type = "none")$att
+        chk("multisynth, county by county: nu", su$nu, ru$nu, 1e-4)
+        chk("multisynth, county by county: overall ATT", su$att[is.na(su$event), "Average"],
+            rs$Estimate[is.na(rs$Time) & rs$Level == "Average"], 1e-4)
+    }
 }
 
 # ---- Synth: classic SCM with the outcome in every pre-period as predictor -------------------------

@@ -70,7 +70,8 @@ options:
       title: Nuclear-norm penalty (relative)
       type: Number
       default: 0.1
-      min: 0
+      min: 0.0001
+      max: 1
     - name: showGuide
       title: Data and setup guide
       type: Bool

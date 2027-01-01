@@ -90,6 +90,7 @@ ascm_run <- function(self, ck = NULL) {
     set.seed(as.integer(fam_opt(opts, "seed", 1)))
     se_vec <- lb <- ub <- pv <- rep(NA_real_, t_final + 1)
     inf_err <- ""
+    edge <- logical(0)
     if (inf != "none") {
         res <- tryCatch(switch(inf,
             conformal = asyn_conformal_inf(fit, alpha = alpha, type = opts$conformalType,
@@ -103,6 +104,7 @@ ascm_run <- function(self, ck = NULL) {
             if (!is.null(res$lb)) lb <- res$lb
             if (!is.null(res$ub)) ub <- res$ub
             if (!is.null(res$p_val)) pv <- res$p_val
+            if (!is.null(res$edge)) edge <- res$edge
         }
     }
     method_text <- if (progfunc != "ridge")
@@ -168,6 +170,10 @@ ascm_run <- function(self, ck = NULL) {
         self$results$effects$addRow(rowKey = as.character(tq[j]), values = list(
             time = as.character(tq[j]), estimate = att[i], se = se_vec[i], lower = lb[i], upper = ub[i], p = pv[i]) |> nonan())
     }
+    if (any(edge))
+        self$results$effects$setNote("edge", jmvcore::format(
+            xl("In these periods a conformal limit lies on the edge of the search grid, so the true limit is further out or does not exist: {}. With {} pre-treatment periods the smallest attainable p-value is about {}."),
+            paste(times[pan$post][edge], collapse = ", "), t0, format(round(1 / (t0 + 1), 3))), init = FALSE)
     if (isTRUE(opts$showPath)) {
         pt <- self$results$pathTable
         pt$deleteRows()

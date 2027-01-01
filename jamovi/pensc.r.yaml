@@ -28,7 +28,6 @@ items:
           - lambda
           - predictors
           - covWeight
-      visible: (outcome)
 
     - name: summary
       title: Estimate and pre/post fit

@@ -1,3 +1,21 @@
+# scmfamily 1.0.2 (2027-01-01)
+
+Follow-up to the jamovi library review of 1.0.1.
+
+- **Conformal intervals.** A limit is no longer reported when it is only the end of the search grid. The search is widened first; a limit that still cannot be bounded is left blank with a table note, and panels with 20 periods or fewer get no interval. Intervals that lay inside the grid are unchanged. On the California example the Demeaned, Elastic-Net and Interactive Fixed Effects intervals of 1.0.1 were grid ends and are now blank. Augmented Synthetic Control keeps the numbers of *augsynth* and notes the periods whose limits lie on the edge of the grid.
+- A failed placebo or uncertainty step no longer removes an estimate: Compare keeps the method and warns, and the classic placebo test leaves out the failing donor and warns.
+- Staggered: a warning when both treatment variables are set.
+- Staggered: numeric unit codes (such as `county` in the minimum-wage example) and ID variables can now be used as Unit.
+- Staggered: fixed a solver error when a treated unit was matched exactly before treatment (for example the minimum-wage counties one by one).
+- Staggered: when every treated unit or cohort is matched exactly, the estimate depends on which of many equally good weights is chosen. A warning says so, and an automatically chosen nu is left blank.
+- Staggered: weights not solved within the solver's iteration limit are solved again with a higher one (Prop 99 with two treated states: ATT -3.847 becomes -3.856); a warning appears if that still fails.
+- The start-up prompt shows as soon as an analysis is opened; the classic analysis has a Method text instead of an empty Notes heading.
+- Settings that have no effect are greyed out.
+- The remaining guide strings are translated.
+- Bayesian Synthetic Control has a Random seed option (default 1, so results are unchanged).
+- Number of factors and posterior draws are whole numbers; the Matrix Completion penalty is limited to 0.0001-1.
+- Removed the old icon copy and the stylesheet script.
+
 # scmfamily 1.0.1 (2026-12-28)
 
 Follow-up to the jamovi library review of 1.0.0. No option is renamed and no estimate changes.

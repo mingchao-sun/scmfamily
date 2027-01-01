@@ -179,4 +179,16 @@ r <- compare_one("sdid", ctx, co, FALSE, function() NULL)
 Ys <- t(pan$Y[, c(pan$donors, pan$treated)])
 stopifnot(abs(r$att - as.numeric(sdid_estimate(Ys, length(pan$donors), length(pan$pre)))) < 1e-12)
 
+# Conformal limits: never the end of the search grid, and no interval when nothing can be rejected.
+cfit <- fam_fit("penalized", pan$Y, pan$treated, pan$donors, pan$pre, pan$post, 0.01)
+cpar <- list(lambda = 0.01)
+cf <- fam_conformal("penalized", pan$Y, pan$treated, pan$donors, pan$pre, pan$post, cfit$att, cfit$gap, cpar)
+stopifnot(is.na(cf$lower) || cf$pv[1] < 0.05, is.na(cf$upper) || cf$pv[length(cf$pv)] < 0.05)
+keep_t <- c(utils::tail(pan$pre, 10), pan$post[1:5])
+short <- pan$Y[keep_t, ]
+sfit <- fam_fit("penalized", short, pan$treated, pan$donors, 1:10, 11:15, 0.01)
+cs <- fam_conformal("penalized", short, pan$treated, pan$donors, 1:10, 11:15, sfit$att, sfit$gap, cpar)
+stopifnot(cs$status == "short", is.na(cs$lower), is.na(cs$upper), cs$p0 >= 1 / 15)
+cat("conformal limits ok\n")
+
 cat("All scmfamily engine checks passed.\n")

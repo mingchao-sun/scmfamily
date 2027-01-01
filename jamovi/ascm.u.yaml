@@ -92,7 +92,7 @@ children:
             name: nPerm
             label: Random permutations
             format: number
-            enable: (infType:conformal)
+            enable: (infType:conformal && conformalType:iid)
           - type: TextBox
             name: gridSize
             label: Grid size
@@ -102,6 +102,7 @@ children:
             name: seed
             label: Random seed
             format: number
+            enable: (infType:conformal && conformalType:iid)
     - type: CollapseBox
       label: Output
       collapsed: true

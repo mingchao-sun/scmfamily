@@ -25,8 +25,10 @@ fam_notes_placebo <- function() paste0(
     xl("<p>The smallest attainable p-value is 1 divided by the number of units, so power is low with few donors. The placebo table lists every unit's ratio, pre-treatment RMSPE and ATT.</p>"))
 
 fam_notes_conformal <- function(avail = "") paste0(
-    xl("<h2>Conformal inference</h2>"),
-    xl("<p>Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values. "), avail, "</p>")
+    xl("<h2>Conformal inference</h2>"), "<p>",
+    xl("Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values."), " ",
+    xl("The smallest attainable p-value is 1 divided by the number of periods, so with 20 periods or fewer no 95% interval can be reported. A limit that the search cannot bound is left blank."), " ",
+    avail, "</p>")
 
 fam_notes_output <- function() paste0(
     xl("<h2>Results and output options</h2><ul>"),
@@ -124,6 +126,7 @@ xl("<p>The objective is the paper's: the sum of squared pre-treatment gaps plus 
         xl("<h2>Inference</h2><ul>"),
         xl("<li><strong>Inference</strong>: <em>Conformal</em> (default) gives period-by-period intervals and p-values; <em>Time jackknife+</em> gives prediction intervals by leaving out pre-treatment periods; <em>Jackknife</em> leaves out one donor at a time to get a standard error; <em>None</em> skips inference.</li>"),
         xl("<li><strong>Significance level</strong>: 0.05 gives 95% intervals.</li>"),
+        xl("<li><strong>Smallest p-value</strong>: in the period-by-period conformal test it is about 1 divided by the number of pre-treatment periods plus one, so with few pre-treatment periods a limit can lie on the edge of the search grid; a table note then says so.</li>"),
         xl("<li><strong>Conformal permutations</strong>: <em>iid</em> permutes residuals at random, <em>Moving block</em> rotates them cyclically.</li>"),
         xl("<li><strong>Random permutations</strong> and <strong>Grid size</strong>: number of random permutations (iid) and the number of effect values tried when inverting the test.</li>"),
         xl("<li><strong>Random seed</strong>: makes the random permutations reproducible.</li></ul>"),

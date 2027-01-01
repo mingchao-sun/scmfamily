@@ -41,7 +41,6 @@ items:
           - bayesDraws
           - optStarts
           - seed
-      visible: (outcome)
 
     - name: summary
       title: Estimates by method

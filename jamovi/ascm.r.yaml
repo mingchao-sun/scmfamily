@@ -40,7 +40,6 @@ items:
           - nPerm
           - gridSize
           - seed
-      visible: (outcome)
 
     - name: summary
       title: Average post-treatment effect and fit

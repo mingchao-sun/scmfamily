@@ -303,7 +303,7 @@ scmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="notes",
-                title="Notes",
+                title="Method",
                 visible=TRUE))
             self$add(jmvcore::Table$new(
                 options=options,

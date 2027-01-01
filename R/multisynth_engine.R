@@ -10,6 +10,11 @@
 # effects only, balanced auxiliary covariates, time cohorts, jackknife and wild-bootstrap
 # inference. Not ported: matching on covariates (exact / knn), multiple outcomes, and the
 # time-regression outcome model (time_w), none of which the default `multisynth()` call uses.
+# Departures from the package, only where its own answer is unreliable or it stops: a unit with
+# zero imbalance in every period counts as zero (not 0/0) in the individual imbalance; a programme that
+# OSQP has not solved at its 4000-iteration limit is solved again with a higher limit, and when the
+# separate fits are exact (nu is then not identified) a pooled step that fails or does not converge
+# falls back to their weights, which have zero imbalance and are therefore optimal for every nu.
 # Reference: Ben-Michael, Feller and Rothstein (2022), JRSS-B 84(2), 351-381.
 
 # ---- data (format.R) -------------------------------------------------------------------------
@@ -208,6 +213,10 @@ ms_qp <- function(X, trt, mask, Z = NULL, n_leads = NULL, n_lags = NULL,
 
     settings <- do.call(osqp::osqpSettings, c(list(verbose = verbose, eps_rel = eps_rel, eps_abs = eps_abs)))
     out <- osqp::solve_osqp(Pmat, qvec, Amat, lvec, uvec, pars = settings)
+    if (!identical(out$info$status, "solved")) {
+        again <- do.call(osqp::osqpSettings, list(verbose = verbose, eps_rel = eps_rel, eps_abs = eps_abs, max_iter = 100000L))
+        out <- osqp::solve_osqp(Pmat, qvec, Amat, lvec, uvec, pars = again)
+    }
 
     total_ctrls <- n0 * J
     weights <- matrix(out$x[1:total_ctrls], nrow = n0)
@@ -226,7 +235,7 @@ ms_qp <- function(X, trt, mask, Z = NULL, n_leads = NULL, n_lags = NULL,
     global_l2 <- c(sqrt(t(avg_imbal[(d - n_lags + 1):d]) %*% Vsq %*% avg_imbal[(d - n_lags + 1):d])) / sqrt(d)
     avg_l2 <- mean(apply(imbalance, 2, function(x) c(sqrt(t(x[(d - n_lags + 1):d]) %*% Vsq %*% x[(d - n_lags + 1):d]))))
     ind_l2 <- sqrt(mean(apply(imbalance, 2, function(x)
-        c(x[(d - n_lags + 1):d] %*% Vsq %*% x[(d - n_lags + 1):d]) / sum(x[(d - n_lags + 1):d] != 0))))
+        c(x[(d - n_lags + 1):d] %*% Vsq %*% x[(d - n_lags + 1):d]) / max(1, sum(x[(d - n_lags + 1):d] != 0)))))
     weights <- vapply(1:J, function(j) {
         weightj <- numeric(n)
         weightj[donors[[j]]] <- out$x[(nj0cumsum[j] + 1):nj0cumsum[j + 1]]
@@ -238,7 +247,8 @@ ms_qp <- function(X, trt, mask, Z = NULL, n_leads = NULL, n_lags = NULL,
     weights <- sweep(weights, 2, ifelse(col_sums > 0, col_sums, 1), "/")
 
     output <- list(weights = weights, imbalance = cbind(avg_imbal, imbalance),
-                   global_l2 = global_l2, ind_l2 = ind_l2, avg_l2 = avg_l2, V = V)
+                   global_l2 = global_l2, ind_l2 = ind_l2, avg_l2 = avg_l2, V = V,
+                   solved = identical(out$info$status, "solved"))
     if (!is.null(Z)) {
         z_t <- sapply(1:J, function(j) colMeans(Z[which_t[[j]], , drop = FALSE]))
         imbal_z <- z_t - t(Z) %*% weights
@@ -358,16 +368,24 @@ ms_fit_formatted <- function(wide, n_leads, n_lags, nu, lambda, V, force, scm, t
                          n_leads = n_leads, n_lags = n_lags, relative = relative, nu = 0, lambda = lambda,
                          V = V, time_cohort = time_cohort, donors = donors,
                          eps_rel = eps_rel, eps_abs = eps_abs, verbose = verbose)
+        # every unit (cohort) matched exactly: nu is then a ratio of two solver errors
+        spread <- stats::sd(unlist(bal_mat), na.rm = TRUE)
+        exact <- !is.finite(sep_fit$ind_l2) || sep_fit$ind_l2 <= 1e-4 * spread
         if (is.null(nu)) {
             glbl <- sep_fit$global_l2 * sqrt(nrow(sep_fit$imbalance))
             ind <- sep_fit$avg_l2
             nu <- glbl / ind
+            if (!is.finite(nu)) nu <- 0
         }
-        msynth <- ms_qp(X = bal_mat, trt = wide$trt, mask = wide$mask, Z = Zw,
+        msynth <- tryCatch(ms_qp(X = bal_mat, trt = wide$trt, mask = wide$mask, Z = Zw,
                         n_leads = n_leads, n_lags = n_lags, relative = relative, nu = nu, lambda = lambda,
                         V = V, time_cohort = time_cohort, donors = donors,
                         norm_pool = sep_fit$global_l2^2, norm_sep = sep_fit$ind_l2^2,
-                        eps_rel = eps_rel, eps_abs = eps_abs, verbose = verbose)
+                        eps_rel = eps_rel, eps_abs = eps_abs, verbose = verbose),
+                           error = function(e) if (exact) sep_fit else stop(e))
+        if (exact && !msynth$solved && sep_fit$solved) msynth <- sep_fit
+        msynth$exact <- exact
+        msynth$solved <- sep_fit$solved && msynth$solved
     } else {
         donors <- NULL
         msynth <- list(weights = matrix(0, nrow = nrow(wide$X), ncol = J), imbalance = NA,

@@ -380,12 +380,6 @@
             "Replications (placebo and bootstrap)": [
                 "重复次数（安慰剂与自助法）"
             ],
-            "Treatment indicator (1 = treated)": [
-                "处理指示变量（1 = 处理）"
-            ],
-            "First treated period (optional)": [
-                "首次处理时期（可选）"
-            ],
             "Ridge penalty on weights": [
                 "权重的岭惩罚"
             ],
@@ -394,9 +388,6 @@
             ],
             "Treatment indicator (1 = treated, 0 = not)": [
                 "处理指示变量（1 = 处理，0 = 未处理）"
-            ],
-            "First treated period (optional, blank for never-treated)": [
-                "首次处理时期（可选，从未处理留空）"
             ],
             "Unit fixed effects": [
                 "个体固定效应"
@@ -550,9 +541,6 @@
             ],
             "Covariate coefficients": [
                 "协变量系数"
-            ],
-            "Notes": [
-                "说明"
             ],
             "Pre- and post-treatment fit": [
                 "处理前后的拟合"
@@ -908,9 +896,6 @@
             "<h2>Conformal inference</h2>": [
                 "<h2>共形推断</h2>"
             ],
-            "<p>Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values. ": [
-                "<p>Chernozhukov, Wuthrich and Zhu (2021)。把效应固定在某个原假设值上，用全部时期重新估计反事实，再把处理后残差的大小与残差序列的循环轮换比较。报告的 p 值检验的是平均效应为零，95% 区间则是在一组效应取值的网格上反转该检验得到的。 "
-            ],
             "<h2>Results and output options</h2><ul>": [
                 "<h2>结果与输出选项</h2><ul>"
             ],
@@ -1204,9 +1189,6 @@
             ],
             "<li>The first treated period must be one of the observed time values, and there must be at least two pre-treatment periods and two never-treated donor units.</li>": [
                 "<li>首次处理时期必须是观测到的时期值之一，并且至少要有两个处理前时期和两个从未处理的潜在控制个体。</li>"
-            ],
-            ": data and setup</h3><p>": [
-                "：数据与设置</h3><p>"
             ],
             "Classic synthetic control (Abadie, Diamond and Hainmueller, 2010) for one treated unit and a pool of untreated donors.": [
                 "针对一个处理个体和一组未处理潜在控制个体的经典合成控制法（Abadie, Diamond and Hainmueller, 2010）。"
@@ -1951,6 +1933,87 @@
             ],
             "Ten synthetic control estimators and a comparison analysis for comparative case studies and panel data: classic, penalized, demeaned, augmented, elastic-net, Bayesian, interactive fixed effects, matrix completion, synthetic difference-in-differences and staggered augmented synthetic control, with placebo, conformal, jackknife and bootstrap inference.": [
                 "用于比较案例研究和面板数据的十种合成控制估计量和一个比较分析：经典、惩罚、去均值、增广、弹性网、贝叶斯、交互固定效应、矩阵完成法、合成双重差分法，以及交叠处理的增广合成控制法；推断方法包括安慰剂、共形、刀切法和自助法。"
+            ],
+            "In these periods a conformal limit lies on the edge of the search grid, so the true limit is further out or does not exist: {}. With {} pre-treatment periods the smallest attainable p-value is about {}.": [
+                "以下时期的共形区间界限落在搜索网格的边缘，真实界限在更外侧或不存在：{}。处理前时期为 {} 个时，可达到的最小 p 值约为 {}。"
+            ],
+            "No conformal interval is reported: with {} periods the smallest attainable p-value is {}, so no effect value can be rejected at the 5% level.": [
+                "不报告共形区间：时期数为 {} 时可达到的最小 p 值为 {}，因此在 5% 水平上无法拒绝任何效应值。"
+            ],
+            "The conformal 95% interval is left blank: the test rejects no effect value within the search range, so it cannot bound the effect.": [
+                "共形 95% 区间留空：在搜索范围内检验没有拒绝任何效应值，因此无法界定效应的范围。"
+            ],
+            "The conformal 95% interval has no lower limit within the search range; that cell is left blank.": [
+                "共形 95% 区间在搜索范围内没有下限，该单元格留空。"
+            ],
+            "The conformal 95% interval has no upper limit within the search range; that cell is left blank.": [
+                "共形 95% 区间在搜索范围内没有上限，该单元格留空。"
+            ],
+            "The uncertainty measure could not be computed for these methods; their estimates are shown without it: {}": [
+                "以下方法无法计算不确定性度量，仅显示其估计值：{}"
+            ],
+            "Some placebo fits failed and were left out of the permutation p-values (failed / donors): {}": [
+                "部分安慰剂拟合失败，已从置换 p 值中剔除（失败数／潜在控制个体数）：{}"
+            ],
+            "unit": [
+                "个体"
+            ],
+            "year": [
+                "年份"
+            ],
+            "outcome": [
+                "结果"
+            ],
+            "covariate": [
+                "协变量"
+            ],
+            "{title}: data and setup": [
+                "{title}：数据与设置"
+            ],
+            "Minimum wage and teen employment (staggered)": [
+                "最低工资与青少年就业（交叠处理）"
+            ],
+            "Chernozhukov, Wuthrich and Zhu (2021). The effect is fixed at a null value, the counterfactual is re-estimated on all periods, and the size of the post-treatment residuals is compared with cyclic rotations of the residual series. The reported p-value tests an average effect of zero, and the 95% interval is obtained by inverting the test over a grid of effect values.": [
+                "Chernozhukov, Wuthrich and Zhu (2021)。将效应固定在原假设值上，用全部时期重新估计反事实，并把处理后残差的大小与残差序列的循环置换进行比较。报告的 p 值检验平均效应为零，95% 区间通过在一组效应值网格上反演该检验得到。"
+            ],
+            "The smallest attainable p-value is 1 divided by the number of periods, so with 20 periods or fewer no 95% interval can be reported. A limit that the search cannot bound is left blank.": [
+                "可达到的最小 p 值为 1 除以时期数，因此时期数不超过 20 时无法报告 95% 区间。搜索无法界定的界限留空。"
+            ],
+            "<li><strong>Smallest p-value</strong>: in the period-by-period conformal test it is about 1 divided by the number of pre-treatment periods plus one, so with few pre-treatment periods a limit can lie on the edge of the search grid; a table note then says so.</li>": [
+                "<li><strong>最小 p 值</strong>：逐期共形检验中约为 1 除以（处理前时期数加一），因此处理前时期较少时界限可能落在搜索网格边缘，表注会注明。</li>"
+            ],
+            "The counterfactual of the treated unit is a weighted average of the donor units, with non-negative weights that sum to one, chosen to match the treated unit before the treatment.": [
+                "处理个体的反事实是潜在控制个体的加权平均，权重非负且和为 1，按处理前与处理个体的匹配来选择。"
+            ],
+            "The placebo standard error needs more control units than treated units.": [
+                "安慰剂标准误要求控制个体数多于处理个体数。"
+            ],
+            "Both a treatment indicator and a first treated period are set. The treatment indicator is used.": [
+                "同时设置了处理指示变量和首次处理时期，使用处理指示变量。"
+            ],
+            "Treatment indicator (use this or the box below)": [
+                "处理指示变量（与下框二选一）"
+            ],
+            "First treated period (use this or the box above)": [
+                "首次处理时期（与上框二选一）"
+            ],
+            "First treated period (blank for never-treated)": [
+                "首次处理时期（从未处理者留空）"
+            ],
+            "The pooling parameter nu is not identified here, because the separate fits already match the pre-treatment outcomes exactly.": [
+                "各单独拟合已经与处理前结果完全一致，因此合并参数 nu 在此无法识别。"
+            ],
+            "Every treated cohort can be matched exactly before treatment. The pooling parameter nu then has no effect on the fit, many sets of donor weights fit equally well, and the estimate depends on which of them is chosen. Read the results with caution.": [
+                "每个处理组群在处理前都可以完全匹配。因此合并参数 nu 对拟合没有影响，许多组控制组权重拟合得同样好，估计值取决于选中哪一组。请谨慎解读结果。"
+            ],
+            "Every treated unit can be matched exactly before treatment. The pooling parameter nu then has no effect on the fit, many sets of donor weights fit equally well, and the estimate depends on which of them is chosen. Read the results with caution.": [
+                "每个处理个体在处理前都可以完全匹配。因此合并参数 nu 对拟合没有影响，许多组控制个体权重拟合得同样好，估计值取决于选中哪一组。请谨慎解读结果。"
+            ],
+            "The weights could not be solved to full accuracy. Treat the estimates as approximate.": [
+                "权重未能求解到足够精度，请将估计值视为近似值。"
+            ],
+            "nu is left blank: it is not identified when the pre-treatment fit is exact.": [
+                "nu 留空：当处理前拟合完全一致时，该参数无法识别。"
             ]
         }
     }

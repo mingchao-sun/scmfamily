@@ -15,6 +15,9 @@ compare_methods <- list(
     sdid = list(opt = "cmpSdid", label = "SDID",                       col = "#666666")
 )
 
+compare_cancelled <- function(e)
+    inherits(e, "jmvcoreCancel") || grepl("interrupt|cancel", conditionMessage(e), ignore.case = TRUE)
+
 # One estimator. Returns path (counterfactual, one value per period), gap, ATT, fit summary and,
 # when requested, the method's own uncertainty measure.
 compare_one <- function(key, ctx, opts, inference, ck) {
@@ -29,37 +32,46 @@ compare_one <- function(key, ctx, opts, inference, ck) {
         out$rmspe_post <<- sqrt(mean(gap[post]^2))
         out$ratio <<- out$rmspe_post / out$rmspe_pre
     }
+    # an error in the uncertainty step leaves those cells blank but keeps the estimate
+    try_inf <- function(expr) tryCatch(expr, error = function(e) {
+        if (compare_cancelled(e)) stop(e)
+        out$infErr <<- conditionMessage(e)
+    })
     if (key == "scm") {
         fit <- scm_fit(Y, treat = tr, pre = pre, post = post, X = NULL,
                        starts = opts$optStarts, seed = opts$seed)
         summarise(as.vector(fit$synth)); out$nw <- length(fit$weights)
-        if (inference) {
+        if (inference) try_inf({
             pl <- scm_placebo(Y, treat = tr, pre = pre, post = post, X = NULL, fit_true = fit,
                               checkpoint = ck, starts = opts$optStarts, seed = opts$seed)
             out$p <- pl$p_value
+            out$nfail <- pl$nfail; out$ntot <- length(dn)
             out$basis <- xl("permutation, post/pre RMSPE ratio (all donors)")
-        }
+        })
     } else if (key %in% c("pen", "dem", "enet", "bscm", "ife", "mc")) {
         method <- c(pen = "penalized", dem = "demeaned", enet = "enet", bscm = "bscm", ife = "ife", mc = "mc")[[key]]
         fitf <- function(tr_, dn_)
             fam_fit(method, Y, tr_, dn_, pre, post, opts$lambda, opts$nFactors, 0.5,
-                    opts$bayesDraws, opts$mcLambda, NULL, 1, TRUE, NULL)
+                    opts$bayesDraws, opts$mcLambda, NULL, 1, TRUE, NULL, seed = opts$seed)
         fit <- fitf(tr, dn)
         summarise(fit$path, fit$att)
         out$nw <- if (is.null(fit$w)) NA_integer_ else sum(abs(fit$w) > 1e-6)
         if (key == "bscm") {
             out$lower <- fit$cri[1]; out$upper <- fit$cri[2]
             out$basis <- xl("posterior 95% credible interval")
-        } else if (inference) {
+        } else if (inference) try_inf({
             ratios <- vapply(dn, function(j) {
                 ck()
                 f <- tryCatch(fitf(j, setdiff(dn, j)), error = function(e) NULL)
                 if (is.null(f)) NA_real_ else f$ratio
             }, 0)
+            nfail <- sum(!is.finite(ratios))
             ratios <- ratios[is.finite(ratios)]
+            if (!length(ratios)) stop(xl("No placebo fits could be computed."))
             out$p <- mean(c(fit$ratio, ratios) >= fit$ratio)
+            out$nfail <- nfail; out$ntot <- length(dn)
             out$basis <- xl("permutation, post/pre RMSPE ratio (all donors)")
-        }
+        })
     } else if (key == "ascm") {
         t0n <- length(pre); t_final <- t0n + length(post)
         fit <- asyn_fit(Y = Y, times = ctx$times, treated = tr, t_int = ctx$t0,
@@ -68,12 +80,12 @@ compare_one <- function(key, ctx, opts, inference, ck) {
         path <- as.vector(Y[, tr]) - att[seq_len(t_final)]
         summarise(path, mean(att[(t0n + 1):t_final]))
         out$nw <- sum(abs(fit$weights[, 1]) > 1e-8)
-        if (inference) {
+        if (inference) try_inf({
             set.seed(as.integer(opts$seed))
             res <- asyn_conformal_inf(fit, alpha = 0.05, type = "iid", ns = 1000L, grid_size = 50L, checkpoint = ck)
             out$p <- res$p_val[t_final + 1]
             out$basis <- xl("conformal p-value, average effect = 0 (no interval for the average)")
-        }
+        })
     } else if (key == "sdid") {
         N0 <- length(dn); T0 <- length(pre)
         Ys <- t(Y[, c(dn, tr), drop = FALSE])
@@ -83,7 +95,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
         gap <- sc_t - sum(sc_t[seq_len(T0)] * w$lambda)
         summarise(as.vector(Y[, tr]) - gap, as.numeric(est))
         out$nw <- sum(as.vector(w$omega) > 1e-8)
-        if (inference) {
+        if (inference) try_inf({
             set.seed(as.integer(opts$seed))
             se <- sdid_se(est, "placebo", 200L, checkpoint = ck)
             if (is.finite(se)) {
@@ -92,7 +104,7 @@ compare_one <- function(key, ctx, opts, inference, ck) {
                 out$p <- 2 * stats::pnorm(-abs(out$att / se))
                 out$basis <- xl("placebo standard error, normal approximation")
             }
-        }
+        })
     }
     out
 }
@@ -140,7 +152,7 @@ compare_run <- function(self, ck = function() NULL) {
     for (k in keys) {
         ck()
         r <- tryCatch(compare_one(k, ctx, o, inference, ck), error = function(e) {
-            if (inherits(e, "jmvcoreCancel") || grepl("interrupt|cancel", conditionMessage(e), ignore.case = TRUE)) stop(e)
+            if (compare_cancelled(e)) stop(e)
             failed <<- c(failed, paste0(xl(compare_methods[[k]]$label), ": ", conditionMessage(e)))
             NULL
         })
@@ -156,6 +168,17 @@ compare_run <- function(self, ck = function() NULL) {
         jmvcore::format(xl("{} method(s) applied to the same panel, using pre-treatment outcomes only (no covariates)."), length(res)), " ",
         xl("Each method uses the default settings of its own analysis except where set under <i>Method Settings</i>."), " ",
         xl("Report all results, not only the most favourable one."), "</p>"))
+
+    no_inf <- Filter(function(k) !is.null(res[[k]]$infErr), names(res))
+    if (length(no_inf) > 0)
+        fam_warn(self, ".cmpInfFailed", jmvcore::format(
+            xl("The uncertainty measure could not be computed for these methods; their estimates are shown without it: {}"),
+            paste(vapply(no_inf, function(k) paste0(xl(compare_methods[[k]]$label), ": ", res[[k]]$infErr), ""), collapse = "; ")))
+    dropped <- Filter(function(k) isTRUE(res[[k]]$nfail > 0), names(res))
+    if (length(dropped) > 0)
+        fam_warn(self, ".cmpPlacebo", jmvcore::format(
+            xl("Some placebo fits failed and were left out of the permutation p-values (failed / donors): {}"),
+            paste(vapply(dropped, function(k) paste0(xl(compare_methods[[k]]$label), " ", res[[k]]$nfail, "/", res[[k]]$ntot), ""), collapse = "; ")))
 
     tbl <- self$results$summary
     for (k in names(res)) {

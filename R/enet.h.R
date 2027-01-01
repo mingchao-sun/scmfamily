@@ -187,8 +187,7 @@ enetResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatmentTime",
                     "donorExclude",
                     "enetAlpha",
-                    "enetCV"),
-                visible="(outcome)"))
+                    "enetCV")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

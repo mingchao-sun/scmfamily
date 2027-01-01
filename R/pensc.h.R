@@ -198,8 +198,7 @@ penscResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "donorExclude",
                     "lambda",
                     "predictors",
-                    "covWeight"),
-                visible="(outcome)"))
+                    "covWeight")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

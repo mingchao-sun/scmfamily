@@ -25,6 +25,7 @@ options:
       permitted:
           - factor
           - id
+          - numeric
 
     - name: time
       title: Time
@@ -42,7 +43,7 @@ options:
           - factor
 
     - name: adoption
-      title: First treated period (optional, blank for never-treated)
+      title: First treated period (blank for never-treated)
       type: Variable
       permitted:
           - numeric

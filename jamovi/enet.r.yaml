@@ -27,7 +27,6 @@ items:
           - donorExclude
           - enetAlpha
           - enetCV
-      visible: (outcome)
 
     - name: summary
       title: Estimate and pre/post fit

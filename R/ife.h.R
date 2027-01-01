@@ -73,7 +73,7 @@ ifeOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showPath",
                 showPath,
                 default=FALSE)
-            private$..nFactors <- jmvcore::OptionNumber$new(
+            private$..nFactors <- jmvcore::OptionInteger$new(
                 "nFactors",
                 nFactors,
                 default=1,
@@ -187,8 +187,7 @@ ifeResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatmentTime",
                     "donorExclude",
                     "nFactors",
-                    "predictors"),
-                visible="(outcome)"))
+                    "predictors")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

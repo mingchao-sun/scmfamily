@@ -89,7 +89,7 @@ children:
           - type: TextBox
             name: seed
             format: number
-            enable: (cmpScm || cmpAscm || cmpSdid)
+            enable: (cmpScm || cmpAscm || cmpBscm || cmpSdid)
     - type: CollapseBox
       label: Inference
       collapsed: true

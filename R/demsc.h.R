@@ -188,8 +188,7 @@ demscResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatmentTime",
                     "donorExclude",
                     "predictors",
-                    "covWeight"),
-                visible="(outcome)"))
+                    "covWeight")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

@@ -31,7 +31,6 @@ items:
           - seMethod
           - seReps
           - seed
-      visible: (outcome)
 
     - name: summary
       title: Estimate

@@ -131,12 +131,17 @@ scm_placebo <- function(Y, treat, pre, post, X = NULL, fit_true = NULL,
         cols <- c(u, setdiff(seq_len(ncol(Y)), c(u, treat)))   # placebo unit first
         Yu <- Y[, cols, drop = FALSE]
         Xu <- if (is.null(X)) NULL else as.matrix(X)[, cols, drop = FALSE]
-        scm_fit(Yu, treat = 1, pre = pre, post = post, X = Xu, ...)
+        tryCatch(scm_fit(Yu, treat = 1, pre = pre, post = post, X = Xu, ...), error = function(e) NULL)
     })
     names(res) <- colnames(Y)[units]
+    ok <- !vapply(res, is.null, logical(1))      # a donor whose fit fails is left out and counted
+    nfail <- sum(!ok)
+    res <- res[ok]
+    if (!length(res)) stop(xl("No placebo fits could be computed."))
     ratios <- vapply(res, `[[`, numeric(1), "ratio")
     list(
         fit = fit_true,
+        nfail = nfail,
         p_value = mean(c(fit_true$ratio, ratios) >= fit_true$ratio),   # unfiltered, one-sided
         placebo = res,
         placebo_ratios = vapply(res, `[[`, numeric(1), "ratio"),
@@ -151,7 +156,7 @@ scm_placebo <- function(Y, treat, pre, post, X = NULL, fit_true = NULL,
 scm_placebo_slim <- function(pl) {
     list(ratio = pl$fit$ratio, rmspe_pre = pl$fit$rmspe_pre, att = scm_att(pl$fit),
          placebo_ratios = pl$placebo_ratios, placebo_pre_rmspe = pl$placebo_pre_rmspe,
-         placebo_att = pl$placebo_att, gaps = pl$gaps)
+         placebo_att = pl$placebo_att, gaps = pl$gaps, nfail = pl$nfail)
 }
 
 # Permutation p-value. Accepts scm_placebo() output or its slim version.

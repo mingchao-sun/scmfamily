@@ -75,7 +75,8 @@ mcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "mcLambda",
                 mcLambda,
                 default=0.1,
-                min=0)
+                min=0.0001,
+                max=1)
             private$..showGuide <- jmvcore::OptionBool$new(
                 "showGuide",
                 showGuide,
@@ -168,8 +169,7 @@ mcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatedUnit",
                     "treatmentTime",
                     "donorExclude",
-                    "mcLambda"),
-                visible="(outcome)"))
+                    "mcLambda")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

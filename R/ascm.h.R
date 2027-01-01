@@ -295,8 +295,7 @@ ascmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "conformalType",
                     "nPerm",
                     "gridSize",
-                    "seed"),
-                visible="(outcome)"))
+                    "seed")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",

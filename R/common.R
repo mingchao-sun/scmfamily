@@ -353,13 +353,13 @@ fam_bscm <- function(Y, tr, dn, pre, post, ndraw = 1000, seed = 1) {
 # Dispatch and summarise one fit. Gaps are treated minus counterfactual path.
 fam_fit <- function(method, Y, tr, dn, pre, post, lambda = 0.01,
                     nfac = 1, alpha = 0.5, ndraw = 1000, mcl = 0.1,
-                    cov = NULL, covw = 1, acv = FALSE, enfix = NULL) {
+                    cov = NULL, covw = 1, acv = FALSE, enfix = NULL, seed = 1) {
     out <- switch(method,
         penalized = fam_pen(Y, tr, dn, pre, lambda, cov, covw),
         demeaned  = fam_dsc(Y, tr, dn, pre, cov, covw),
         ife       = fam_ife(Y, tr, dn, pre, post, nfac, cov),
         enet      = fam_enet(Y, tr, dn, pre, post, alpha, acv, enfix),
-        bscm      = fam_bscm(Y, tr, dn, pre, post, ndraw),
+        bscm      = fam_bscm(Y, tr, dn, pre, post, ndraw, seed),
         mc        = fam_mc(Y, tr, dn, pre, post, mcl),
         stop("Unknown method: ", method))
     gap <- as.vector(Y[, tr]) - out$path
@@ -478,8 +478,16 @@ fam_fill_summary <- function(self, method, fit, pan, covars, covw, cov, lam, nfc
                        error = function(e) { err <<- conditionMessage(e); NULL })
         if (!is.null(cf)) {
             set("conf_p", cf$p0)
-            set("conf_lo", cf$lower)
-            set("conf_hi", cf$upper)
+            if (is.finite(cf$lower)) set("conf_lo", cf$lower)
+            if (is.finite(cf$upper)) set("conf_hi", cf$upper)
+            why <- switch(cf$status,
+                short = jmvcore::format(xl("No conformal interval is reported: with {} periods the smallest attainable p-value is {}, so no effect value can be rejected at the 5% level."),
+                                        cf$periods, format(round(1 / cf$periods, 3))),
+                both = xl("The conformal 95% interval is left blank: the test rejects no effect value within the search range, so it cannot bound the effect."),
+                lower = xl("The conformal 95% interval has no lower limit within the search range; that cell is left blank."),
+                upper = xl("The conformal 95% interval has no upper limit within the search range; that cell is left blank."),
+                NULL)
+            if (!is.null(why)) tbl$setNote("conf", why, init = FALSE)
         } else {
             fam_warn(self, ".confFailed", jmvcore::format(xl("Conformal inference could not be computed: {}"), err))
         }
@@ -503,7 +511,8 @@ fam_run_placebo <- function(self, method, fit, pan, lam, nfc, enA, ndr, mcl, cov
     nfail <- 0L
     for (j in dn) {
         ck()
-        f <- tryCatch(fam_fit(method, Y, j, setdiff(dn, j), pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv),
+        f <- tryCatch(fam_fit(method, Y, j, setdiff(dn, j), pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv,
+                              seed = as.integer(fam_opt(opts, "seed", 1))),
                       error = function(e) NULL)
         if (!is.null(f)) { f$unit <- j; plac[[j]] <- f } else nfail <- nfail + 1L
     }
@@ -577,7 +586,8 @@ fam_run <- function(self, method, ck = function() NULL) {
     Y <- pan$Y; tr <- pan$treated; dn <- pan$donors
     pre <- pan$pre; post <- pan$post
 
-    fit <- tryCatch(fam_fit(method, Y, tr, dn, pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv),
+    fit <- tryCatch(fam_fit(method, Y, tr, dn, pre, post, lam, nfc, enA, ndr, mcl, cov, covw, acv,
+                            seed = as.integer(fam_opt(opts, "seed", 1))),
                     error = function(e) jmvcore::reject(conditionMessage(e)))
 
     notes_txt <- paste0("<h3>", xl(info$title), "</h3><p>", xl(info$note), "</p>")
@@ -714,15 +724,35 @@ fam_conformal <- function(method, Y, tr, dn, pre, post, att, gap, pars,
         mean(S >= S[1])
     }
     p0 <- pval(0)
+    # The unrotated series is one of the Tn rotations, so p can never fall below 1 / Tn: in a short
+    # panel no effect value can be rejected and there is no interval to report.
+    if (1 / Tn >= alpha)
+        return(list(p0 = p0, lower = NA_real_, upper = NA_real_, status = "short", periods = Tn))
     w <- max(3 * stats::sd(gap), 2 * abs(att))
     if (!is.finite(w) || w <= 0) w <- 1
     grid <- seq(att - w, att + w, length.out = ngrid)
     pv <- vapply(grid, pval, 0)
+    # While an end of the grid is still accepted the limit lies further out: widen that side.
+    for (reach in c(1, 2, 4) * w) {
+        if (pv[1] >= alpha) {
+            g <- seq(grid[1] - reach, grid[1], length.out = 26)[-26]
+            pv <- c(vapply(g, pval, 0), pv)
+            grid <- c(g, grid)
+        }
+        if (pv[length(pv)] >= alpha) {
+            g <- seq(grid[length(grid)], grid[length(grid)] + reach, length.out = 26)[-1]
+            pv <- c(pv, vapply(g, pval, 0))
+            grid <- c(grid, g)
+        }
+    }
     keep <- grid[pv >= alpha]
+    lower_open <- pv[1] >= alpha                     # still accepted at the end of the widened grid
+    upper_open <- pv[length(pv)] >= alpha
+    status <- if (lower_open && upper_open) "both" else if (lower_open) "lower" else if (upper_open) "upper" else ""
     list(p0 = p0,
-         lower = if (length(keep)) min(keep) else NA_real_,
-         upper = if (length(keep)) max(keep) else NA_real_,
-         grid = grid, pv = pv)
+         lower = if (length(keep) && !lower_open) min(keep) else NA_real_,
+         upper = if (length(keep) && !upper_open) max(keep) else NA_real_,
+         status = status, periods = Tn, grid = grid, pv = pv)
 }
 
 # Drop the missing (NA or NaN) numeric entries of a row so that jamovi shows the empty cell (a dot) instead of the text "NaN".

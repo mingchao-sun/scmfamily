@@ -38,7 +38,6 @@ items:
           - nBoot
           - alpha
           - seed
-      visible: (outcome)
 
     - name: summary
       title: Overall estimate and balance

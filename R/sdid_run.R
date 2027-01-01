@@ -84,8 +84,11 @@ sdid_run <- function(self, ck = NULL) {
     method <- fam_opt(opts, "seMethod", "placebo")
     if (method != "none") {
         set.seed(as.integer(fam_opt(opts, "seed", 1)))
-        se <- tryCatch(sdid_se(est, method, as.integer(fam_opt(opts, "seReps", 200)), checkpoint = ck),
-                       error = function(e) { se_note <<- conditionMessage(e); NA_real_ })
+        if (method == "placebo" && N0 <= N1)
+            se_note <- xl("The placebo standard error needs more control units than treated units.")
+        else
+            se <- tryCatch(sdid_se(est, method, as.integer(fam_opt(opts, "seReps", 200)), checkpoint = ck),
+                           error = function(e) { se_note <<- conditionMessage(e); NA_real_ })
         if (!is.finite(se) && !nzchar(se_note))
             se_note <- switch(method,
                 placebo = xl("The placebo standard error is not available for this design (it needs more than one treated unit or more than one control with non-zero weight)."),

@@ -1,0 +1,299 @@
+analysis,quantity,module,stata,_merge,absdiff,isw
+ascm_ridge,att,-15.952567,-15.952566,3,9.53674316406e-07,0
+ascm_ridge,lambda,429.83759,429.83759,3,0,0
+ascm_ridge,w:Alabama,-.022001868,-.022001872,3,3.72529029846e-09,1
+ascm_ridge,w:Arkansas,.00069701904,.00069701899,3,5.82076609135e-11,1
+ascm_ridge,w:Colorado,.032849465,.032849465,3,0,1
+ascm_ridge,w:Connecticut,.1511995,.15119947,3,2.98023223877e-08,1
+ascm_ridge,w:Delaware,.0098895906,.0098895943,3,3.72529029846e-09,1
+ascm_ridge,w:Georgia,-.013014754,-.013014754,3,0,1
+ascm_ridge,w:Idaho,-.019079102,-.019079104,3,1.86264514923e-09,1
+ascm_ridge,w:Illinois,.050179642,.050179645,3,3.72529029846e-09,1
+ascm_ridge,w:Indiana,-.0010077553,-.0010077547,3,5.82076609135e-10,1
+ascm_ridge,w:Iowa,.0089721279,.008972127,3,9.31322574615e-10,1
+ascm_ridge,w:Kansas,.044401236,.04440124,3,3.72529029846e-09,1
+ascm_ridge,w:Kentucky,.006702451,.0067024482,3,2.79396772385e-09,1
+ascm_ridge,w:Louisiana,-.005459798,-.0054597938,3,4.19095158577e-09,1
+ascm_ridge,w:Maine,.0036284977,.0036285033,3,5.58793544769e-09,1
+ascm_ridge,w:Minnesota,.0094731618,.0094731618,3,0,1
+ascm_ridge,w:Mississippi,-.043468043,-.043468043,3,0,1
+ascm_ridge,w:Missouri,-.017762067,-.017762067,3,0,1
+ascm_ridge,w:Montana,.24838968,.24838963,3,4.47034835815e-08,1
+ascm_ridge,w:Nebraska,.026690891,.026690893,3,1.86264514923e-09,1
+ascm_ridge,w:Nevada,.20203243,.20203243,3,0,1
+ascm_ridge,w:New Hampshire,.042095587,.042095598,3,1.11758708954e-08,1
+ascm_ridge,w:New Mexico,-.00036551993,-.00036551993,3,0,1
+ascm_ridge,w:North Carolina,-.0083479127,-.0083479155,3,2.79396772385e-09,1
+ascm_ridge,w:North Dakota,-.0079791769,-.0079791769,3,0,1
+ascm_ridge,w:Ohio,-.0020894597,-.0020894567,3,3.02679836750e-09,1
+ascm_ridge,w:Oklahoma,-.013829078,-.013829075,3,2.79396772385e-09,1
+ascm_ridge,w:Pennsylvania,.0081601739,.0081601748,3,9.31322574615e-10,1
+ascm_ridge,w:Rhode Island,.019254489,.019254494,3,5.58793544769e-09,1
+ascm_ridge,w:South Carolina,-.035024926,-.035024926,3,0,1
+ascm_ridge,w:South Dakota,-.0098025315,-.0098025324,3,9.31322574615e-10,1
+ascm_ridge,w:Tennessee,-.041438218,-.041438222,3,3.72529029846e-09,1
+ascm_ridge,w:Texas,.019098757,.019098761,3,3.72529029846e-09,1
+ascm_ridge,w:Utah,.37020001,.37020004,3,2.98023223877e-08,1
+ascm_ridge,w:Vermont,-.018095464,-.018095464,3,0,1
+ascm_ridge,w:Virginia,-.0027889553,-.0027889572,3,1.86264514923e-09,1
+ascm_ridge,w:West Virginia,.026972303,.026972305,3,1.86264514923e-09,1
+ascm_ridge,w:Wisconsin,-.012147442,-.012147442,3,0,1
+ascm_ridge,w:Wyoming,-.0071849376,-.0071849357,3,1.86264514923e-09,1
+demeaned,att,-11.109042,-11.109042,3,0,0
+demeaned,att_synth,-11.109042,-11.064391,3,.0446510314941406,0
+demeaned,rmspe_pre,.95535541,.95535541,3,0,0
+demeaned,w:Alabama,0,0,3,0,1
+demeaned,w:Arkansas,7.0130774e-17,0,3,7.01307744647e-17,1
+demeaned,w:Colorado,.095874749,.095874757,3,7.45058059692e-09,1
+demeaned,w:Connecticut,.26597619,.26597619,3,0,1
+demeaned,w:Delaware,1.1631429e-16,0,3,1.16314286384e-16,1
+demeaned,w:Georgia,8.9334269e-13,0,3,8.93342691488e-13,1
+demeaned,w:Idaho,1.4341559e-13,0,3,1.43415593529e-13,1
+demeaned,w:Illinois,.15410803,.15410803,3,0,1
+demeaned,w:Indiana,0,0,3,0,1
+demeaned,w:Iowa,1.5773659e-17,0,3,1.57736593020e-17,1
+demeaned,w:Kansas,.013776139,.013776139,3,0,1
+demeaned,w:Kentucky,0,0,3,0,1
+demeaned,w:Louisiana,6.7515037e-13,0,3,6.75150365302e-13,1
+demeaned,w:Maine,8.5540607e-17,0,3,8.55406066461e-17,1
+demeaned,w:Minnesota,2.6098620e-17,0,3,2.60986203521e-17,1
+demeaned,w:Mississippi,2.1984511e-13,0,3,2.19845111083e-13,1
+demeaned,w:Missouri,1.2839203e-13,0,3,1.28392034417e-13,1
+demeaned,w:Montana,.080957264,.080957264,3,0,1
+demeaned,w:Nebraska,.09258759,.09258759,3,0,1
+demeaned,w:Nevada,.22763492,.22763492,3,0,1
+demeaned,w:New Hampshire,.058732931,.058732931,3,0,1
+demeaned,w:New Mexico,1.9962568e-14,0,3,1.99625675690e-14,1
+demeaned,w:North Carolina,.010352192,.010352192,3,0,1
+demeaned,w:North Dakota,1.1102992e-12,0,3,1.11029924404e-12,1
+demeaned,w:Ohio,1.0588224e-12,0,3,1.05882240909e-12,1
+demeaned,w:Oklahoma,0,0,3,0,1
+demeaned,w:Pennsylvania,3.7577740e-13,0,3,3.75777398564e-13,1
+demeaned,w:Rhode Island,2.2787856e-17,0,3,2.27878564202e-17,1
+demeaned,w:South Carolina,0,0,3,0,1
+demeaned,w:South Dakota,7.4419090e-13,0,3,7.44190895973e-13,1
+demeaned,w:Tennessee,0,0,3,0,1
+demeaned,w:Texas,0,0,3,0,1
+demeaned,w:Utah,0,0,3,0,1
+demeaned,w:Vermont,0,0,3,0,1
+demeaned,w:Virginia,0,0,3,0,1
+demeaned,w:West Virginia,0,0,3,0,1
+demeaned,w:Wisconsin,1.5692775e-12,0,3,1.56927747706e-12,1
+demeaned,w:Wyoming,0,0,3,0,1
+did,att,-27.349112,-27.34911,3,1.90734863281e-06,0
+enet,alpha,.1,.1,3,0,0
+enet,att,-22.803164,-22.803228,3,.0000648498535156,0
+enet,cv_error,214.17963,214.17873,3,.0009002685546875,0
+enet,intercept,16.422541,16.422754,3,.000213623046875,0
+enet,lambda,1418.8651,1418.8651,3,0,0
+enet,rmspe_pre,1.7080623,1.7080696,3,7.27176666260e-06,0
+enet,w:Alabama,0,0,3,0,1
+enet,w:Arkansas,0,0,3,0,1
+enet,w:Colorado,.041266296,.041264974,3,1.32247805595e-06,1
+enet,w:Connecticut,.0033469705,.0033475682,3,5.97676262259e-07,1
+enet,w:Delaware,0,0,3,0,1
+enet,w:Georgia,0,0,3,0,1
+enet,w:Idaho,0,0,3,0,1
+enet,w:Illinois,.043285448,.043284465,3,9.83476638794e-07,1
+enet,w:Indiana,0,0,3,0,1
+enet,w:Iowa,.013225778,.013224499,3,1.27870589495e-06,1
+enet,w:Kansas,.017480036,.017479463,3,5.73694705963e-07,1
+enet,w:Kentucky,0,0,3,0,1
+enet,w:Louisiana,0,0,3,0,1
+enet,w:Maine,0,0,3,0,1
+enet,w:Minnesota,.027560214,.027560379,3,1.65775418282e-07,1
+enet,w:Mississippi,0,0,3,0,1
+enet,w:Missouri,0,0,3,0,1
+enet,w:Montana,.045480337,.045480151,3,1.86264514923e-07,1
+enet,w:Nebraska,.01937612,.019375933,3,1.86264514923e-07,1
+enet,w:Nevada,.12542075,.12541957,3,1.17719173431e-06,1
+enet,w:New Hampshire,.15669565,.15669581,3,1.63912773132e-07,1
+enet,w:New Mexico,0,0,3,0,1
+enet,w:North Carolina,.012022319,.012023273,3,9.53674316406e-07,1
+enet,w:North Dakota,0,0,3,0,1
+enet,w:Ohio,0,0,3,0,1
+enet,w:Oklahoma,0,0,3,0,1
+enet,w:Pennsylvania,0,0,3,0,1
+enet,w:Rhode Island,0,0,3,0,1
+enet,w:South Carolina,0,0,3,0,1
+enet,w:South Dakota,0,0,3,0,1
+enet,w:Tennessee,0,0,3,0,1
+enet,w:Texas,.0098009855,.0098010562,3,7.07805156708e-08,1
+enet,w:Utah,0,0,3,0,1
+enet,w:Vermont,0,0,3,0,1
+enet,w:Virginia,0,0,3,0,1
+enet,w:West Virginia,0,0,3,0,1
+enet,w:Wisconsin,0,0,3,0,1
+enet,w:Wyoming,.072681338,.072682917,3,1.57952308655e-06,1
+ife,att,-13.891223,-13.891223,3,0,0
+ife,rmspe_pre,4.0617638,4.0617638,3,0,0
+mc,att,-20.051893,-20.051893,3,0,0
+mc,rmspe_pre,2.3143122,2.3143122,3,0,0
+penalized,att,-22.260603,-22.260605,3,1.90734863281e-06,0
+penalized,rmspe_pre,3.0102384,3.0102384,3,0,0
+penalized,w:Alabama,1.5350422e-12,0,3,1.53504216716e-12,1
+penalized,w:Arkansas,2.1310012e-14,0,3,2.13100123349e-14,1
+penalized,w:Colorado,0,0,3,0,1
+penalized,w:Connecticut,.1000485,.1000485,3,7.45058059692e-09,1
+penalized,w:Delaware,3.9629437e-16,0,3,3.96294369950e-16,1
+penalized,w:Georgia,1.8674047e-10,0,3,1.86740470309e-10,1
+penalized,w:Idaho,.2887865,.28878653,3,2.98023223877e-08,1
+penalized,w:Illinois,8.4200417e-16,0,3,8.42004165586e-16,1
+penalized,w:Indiana,0,0,3,0,1
+penalized,w:Iowa,0,0,3,0,1
+penalized,w:Kansas,1.5861940e-13,0,3,1.58619401251e-13,1
+penalized,w:Kentucky,1.5408066e-09,0,3,1.54080659343e-09,1
+penalized,w:Louisiana,7.0525656e-12,0,3,7.05256556280e-12,1
+penalized,w:Maine,0,0,3,0,1
+penalized,w:Minnesota,0,0,3,0,1
+penalized,w:Mississippi,0,0,3,0,1
+penalized,w:Missouri,4.1651782e-12,0,3,4.16517818499e-12,1
+penalized,w:Montana,.37434095,.37434098,3,2.98023223877e-08,1
+penalized,w:Nebraska,1.4807505e-13,0,3,1.48075047232e-13,1
+penalized,w:Nevada,.081849501,.081849501,3,0,1
+penalized,w:New Hampshire,0,0,3,0,1
+penalized,w:New Mexico,.15497452,.15497449,3,2.98023223877e-08,1
+penalized,w:North Carolina,1.2520968e-16,0,3,1.25209680813e-16,1
+penalized,w:North Dakota,0,0,3,0,1
+penalized,w:Ohio,1.1131801e-11,0,3,1.11318012100e-11,1
+penalized,w:Oklahoma,0,0,3,0,1
+penalized,w:Pennsylvania,0,0,3,0,1
+penalized,w:Rhode Island,0,0,3,0,1
+penalized,w:South Carolina,0,0,3,0,1
+penalized,w:South Dakota,0,0,3,0,1
+penalized,w:Tennessee,9.4977956e-11,0,3,9.49779560555e-11,1
+penalized,w:Texas,2.3370750e-09,0,3,2.33707497799e-09,1
+penalized,w:Utah,0,0,3,0,1
+penalized,w:Vermont,7.1681090e-17,0,3,7.16810896037e-17,1
+penalized,w:Virginia,0,0,3,0,1
+penalized,w:West Virginia,1.9329434e-19,0,3,1.93294337695e-19,1
+penalized,w:Wisconsin,0,0,3,0,1
+penalized,w:Wyoming,1.5292624e-17,0,3,1.52926239973e-17,1
+sc,att,-19.619663,-19.619659,3,3.81469726563e-06,0
+scm_fixedv,att,-19.747156,-19.846275,3,.0991191864013672,0
+scm_fixedv,rmspe_pre,1.6958321,1.6974461,3,.001613974571228,0
+scm_fixedv,w:Alabama,5.3188915e-16,0,3,5.31889151152e-16,1
+scm_fixedv,w:Arkansas,0,0,3,0,1
+scm_fixedv,w:Colorado,.02964863,.029999999,3,.0003513693809509,1
+scm_fixedv,w:Connecticut,.079682559,.079999998,3,.0003174394369125,1
+scm_fixedv,w:Delaware,2.8897395e-16,0,3,2.88973945574e-16,1
+scm_fixedv,w:Georgia,0,0,3,0,1
+scm_fixedv,w:Idaho,5.1825506e-12,0,3,5.18255056925e-12,1
+scm_fixedv,w:Illinois,0,0,3,0,1
+scm_fixedv,w:Indiana,1.4571670e-12,0,3,1.45716696088e-12,1
+scm_fixedv,w:Iowa,2.4030315e-17,0,3,2.40303147874e-17,1
+scm_fixedv,w:Kansas,1.2118391e-16,0,3,1.21183905268e-16,1
+scm_fixedv,w:Kentucky,2.8943069e-17,0,3,2.89430694856e-17,1
+scm_fixedv,w:Louisiana,0,0,3,0,1
+scm_fixedv,w:Maine,0,0,3,0,1
+scm_fixedv,w:Minnesota,0,0,3,0,1
+scm_fixedv,w:Mississippi,2.4120801e-13,0,3,2.41208013849e-13,1
+scm_fixedv,w:Missouri,1.5310578e-12,0,3,1.53105783260e-12,1
+scm_fixedv,w:Montana,.27065185,.271,3,.0003481507301331,1
+scm_fixedv,w:Nebraska,0,0,3,0,1
+scm_fixedv,w:Nevada,.1857668,.186,3,.0002332031726837,1
+scm_fixedv,w:New Hampshire,.048987001,.048999999,3,.0000129975378513,1
+scm_fixedv,w:New Mexico,8.1414226e-13,0,3,8.14142264889e-13,1
+scm_fixedv,w:North Carolina,0,0,3,0,1
+scm_fixedv,w:North Dakota,3.7525790e-13,0,3,3.75257903093e-13,1
+scm_fixedv,w:Ohio,2.5311838e-13,0,3,2.53118381290e-13,1
+scm_fixedv,w:Oklahoma,1.4377552e-12,0,3,1.43775518834e-12,1
+scm_fixedv,w:Pennsylvania,0,0,3,0,1
+scm_fixedv,w:Rhode Island,2.7682718e-16,0,3,2.76827175473e-16,1
+scm_fixedv,w:South Carolina,0,0,3,0,1
+scm_fixedv,w:South Dakota,1.0100908e-12,0,3,1.01009077404e-12,1
+scm_fixedv,w:Tennessee,0,0,3,0,1
+scm_fixedv,w:Texas,0,0,3,0,1
+scm_fixedv,w:Utah,.38526317,.38499999,3,.0002631843090057,1
+scm_fixedv,w:Vermont,0,0,3,0,1
+scm_fixedv,w:Virginia,6.4554657e-16,0,3,6.45546573113e-16,1
+scm_fixedv,w:West Virginia,5.4829313e-17,0,3,5.48293128698e-17,1
+scm_fixedv,w:Wisconsin,2.2240319e-13,0,3,2.22403191241e-13,1
+scm_fixedv,w:Wyoming,0,0,3,0,1
+scm_fixedv_mata,att,-19.747156,-19.747156,3,0,0
+scm_fixedv_mata,rmspe_pre,1.6958321,1.6958321,3,0,0
+scm_fixedv_mata,w:Alabama,5.3188915e-16,0,3,5.31889151152e-16,1
+scm_fixedv_mata,w:Arkansas,0,0,3,0,1
+scm_fixedv_mata,w:Colorado,.02964863,.029648628,3,1.86264514923e-09,1
+scm_fixedv_mata,w:Connecticut,.079682559,.079682559,3,0,1
+scm_fixedv_mata,w:Delaware,2.8897395e-16,0,3,2.88973945574e-16,1
+scm_fixedv_mata,w:Georgia,0,0,3,0,1
+scm_fixedv_mata,w:Idaho,5.1825506e-12,0,3,5.18255056925e-12,1
+scm_fixedv_mata,w:Illinois,0,0,3,0,1
+scm_fixedv_mata,w:Indiana,1.4571670e-12,0,3,1.45716696088e-12,1
+scm_fixedv_mata,w:Iowa,2.4030315e-17,0,3,2.40303147874e-17,1
+scm_fixedv_mata,w:Kansas,1.2118391e-16,0,3,1.21183905268e-16,1
+scm_fixedv_mata,w:Kentucky,2.8943069e-17,0,3,2.89430694856e-17,1
+scm_fixedv_mata,w:Louisiana,0,0,3,0,1
+scm_fixedv_mata,w:Maine,0,0,3,0,1
+scm_fixedv_mata,w:Minnesota,0,0,3,0,1
+scm_fixedv_mata,w:Mississippi,2.4120801e-13,0,3,2.41208013849e-13,1
+scm_fixedv_mata,w:Missouri,1.5310578e-12,0,3,1.53105783260e-12,1
+scm_fixedv_mata,w:Montana,.27065185,.27065185,3,0,1
+scm_fixedv_mata,w:Nebraska,0,0,3,0,1
+scm_fixedv_mata,w:Nevada,.1857668,.1857668,3,0,1
+scm_fixedv_mata,w:New Hampshire,.048987001,.048987001,3,0,1
+scm_fixedv_mata,w:New Mexico,8.1414226e-13,0,3,8.14142264889e-13,1
+scm_fixedv_mata,w:North Carolina,0,0,3,0,1
+scm_fixedv_mata,w:North Dakota,3.7525790e-13,0,3,3.75257903093e-13,1
+scm_fixedv_mata,w:Ohio,2.5311838e-13,0,3,2.53118381290e-13,1
+scm_fixedv_mata,w:Oklahoma,1.4377552e-12,0,3,1.43775518834e-12,1
+scm_fixedv_mata,w:Pennsylvania,0,0,3,0,1
+scm_fixedv_mata,w:Rhode Island,2.7682718e-16,0,3,2.76827175473e-16,1
+scm_fixedv_mata,w:South Carolina,0,0,3,0,1
+scm_fixedv_mata,w:South Dakota,1.0100908e-12,0,3,1.01009077404e-12,1
+scm_fixedv_mata,w:Tennessee,0,0,3,0,1
+scm_fixedv_mata,w:Texas,0,0,3,0,1
+scm_fixedv_mata,w:Utah,.38526317,.38526317,3,0,1
+scm_fixedv_mata,w:Vermont,0,0,3,0,1
+scm_fixedv_mata,w:Virginia,6.4554657e-16,0,3,6.45546573113e-16,1
+scm_fixedv_mata,w:West Virginia,5.4829313e-17,0,3,5.48293128698e-17,1
+scm_fixedv_mata,w:Wisconsin,2.2240319e-13,0,3,2.22403191241e-13,1
+scm_fixedv_mata,w:Wyoming,0,0,3,0,1
+scm_nested,att,-19.513632,-19.481392,3,.0322399139404297,0
+scm_nested,rmspe_pre,1.6564002,1.6573138,3,.0009136199951172,0
+scm_nested,w:Alabama,0,0,3,0,1
+scm_nested,w:Arkansas,1.0847166e-16,0,3,1.08471661265e-16,1
+scm_nested,w:Colorado,.014811289,.015,3,.0001887110993266,1
+scm_nested,w:Connecticut,.10908923,.109,3,.0000892281532288,1
+scm_nested,w:Delaware,3.8239763e-16,0,3,3.82397629780e-16,1
+scm_nested,w:Georgia,0,0,3,0,1
+scm_nested,w:Idaho,2.1041829e-12,0,3,2.10418293033e-12,1
+scm_nested,w:Illinois,5.1250334e-17,0,3,5.12503339698e-17,1
+scm_nested,w:Indiana,1.2365390e-12,0,3,1.23653897451e-12,1
+scm_nested,w:Iowa,0,0,3,0,1
+scm_nested,w:Kansas,0,0,3,0,1
+scm_nested,w:Kentucky,1.9699679e-17,0,3,1.96996785192e-17,1
+scm_nested,w:Louisiana,0,0,3,0,1
+scm_nested,w:Maine,0,0,3,0,1
+scm_nested,w:Minnesota,1.8927561e-13,0,3,1.89275610701e-13,1
+scm_nested,w:Mississippi,1.0338810e-12,0,3,1.03388098863e-12,1
+scm_nested,w:Missouri,0,0,3,0,1
+scm_nested,w:Montana,.23184021,.23199999,3,.0001597851514816,1
+scm_nested,w:Nebraska,8.6851159e-17,0,3,8.68511585214e-17,1
+scm_nested,w:Nevada,.20492271,.205,3,.0000772923231125,1
+scm_nested,w:New Hampshire,.045428865,.045000002,3,.0004288628697395,1
+scm_nested,w:New Mexico,0,0,3,0,1
+scm_nested,w:North Carolina,9.7587625e-18,0,3,9.75876253827e-18,1
+scm_nested,w:North Dakota,0,0,3,0,1
+scm_nested,w:Ohio,0,0,3,0,1
+scm_nested,w:Oklahoma,9.6819677e-13,0,3,9.68196768418e-13,1
+scm_nested,w:Pennsylvania,0,0,3,0,1
+scm_nested,w:Rhode Island,2.4406765e-16,0,3,2.44067646842e-16,1
+scm_nested,w:South Carolina,4.7308574e-16,0,3,4.73085741673e-16,1
+scm_nested,w:South Dakota,0,0,3,0,1
+scm_nested,w:Tennessee,0,0,3,0,1
+scm_nested,w:Texas,0,0,3,0,1
+scm_nested,w:Utah,.3939077,.39399999,3,.0000922977924347,1
+scm_nested,w:Vermont,0,0,3,0,1
+scm_nested,w:Virginia,0,0,3,0,1
+scm_nested,w:West Virginia,0,0,3,0,1
+scm_nested,w:Wisconsin,2.3025284e-12,0,3,2.30252839364e-12,1
+scm_nested,w:Wyoming,1.3877788e-17,0,3,1.38777878078e-17,1
+sdid,att,-15.603827,-15.60383,3,2.86102294922e-06,0
+stagascm,att,-.024329467,-.027023958,3,.0026944912970066,0
+stagascm,att_event0,-.024329467,-.027023958,3,.0026944912970066,0
+stagascm,nu,.9996292,.96969312,3,.0299360752105713,0
+stagascm_p99,att,-3.8558564,-3.8558571,3,7.15255737305e-07,0
+stagascm_p99,att_event0,-10.101213,-10.101214,3,1.90734863281e-06,0
+stagascm_p99,nu,.9758516,.9758516,3,0,0

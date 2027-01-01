@@ -80,6 +80,8 @@ stagascm_run <- function(self, ck = NULL) {
                      dimnames = list(NULL, units, covars))
         for (k in seq_along(covars)) cov[cbind(ix, k)] <- cm[, k]
     }
+    if (!is.null(opts$treatInd) && !is.null(opts$adoption))
+        fam_warn(self, ".treatSource", xl("Both a treatment indicator and a first treated period are set. The treatment indicator is used."))
     adopt <- vapply(units, function(u) {
         if (!is.null(opts$treatInd)) {
             x <- d$t[d$u == u & d$g]
@@ -132,7 +134,11 @@ stagascm_run <- function(self, ck = NULL) {
     levl <- sprintf("%g%%", 100 * (1 - alpha))
     who_text <- if (tcoh) xl("Balancing weights for each treated adoption cohort are estimated jointly by quadratic programming (osqp).")
                 else xl("Balancing weights for each treated unit are estimated jointly by quadratic programming (osqp).")
-    mix_text <- jmvcore::format(
+    exact <- isTRUE(fit$exact)
+    unidentified <- exact && is.null(nu)
+    mix_text <- if (unidentified)
+        xl("The pooling parameter nu is not identified here, because the separate fits already match the pre-treatment outcomes exactly.")
+    else jmvcore::format(
         if (tcoh && is.null(nu)) xl("They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated cohort and of the pooled average.")
         else if (tcoh) xl("They minimise a mix, set by the pooling parameter nu ({}, user-set), of the imbalance of each treated cohort and of the pooled average.")
         else if (is.null(nu)) xl("They minimise a mix, set by the pooling parameter nu ({}, chosen automatically from the separate fits), of the imbalance of each treated unit and of the pooled average.")
@@ -154,6 +160,13 @@ stagascm_run <- function(self, ck = NULL) {
         "<h3>", xl("Staggered-adoption augmented synthetic control (multisynth)"), "</h3><p>",
         paste(c(who_text, mix_text, resid_text, span_text), collapse = " "), "</p>",
         cov_text, inf_text, "<p>", xl("Estimation follows the R package augsynth (multisynth)."), "</p>"))
+    if (exact)
+        fam_warn(self, ".exactFit", if (tcoh)
+            xl("Every treated cohort can be matched exactly before treatment. The pooling parameter nu then has no effect on the fit, many sets of donor weights fit equally well, and the estimate depends on which of them is chosen. Read the results with caution.")
+        else
+            xl("Every treated unit can be matched exactly before treatment. The pooling parameter nu then has no effect on the fit, many sets of donor weights fit equally well, and the estimate depends on which of them is chosen. Read the results with caution."))
+    if (isFALSE(fit$solved))
+        fam_warn(self, ".notSolved", xl("The weights could not be solved to full accuracy. Treat the estimates as approximate."))
     if (nzchar(inf_err))
         fam_warn(self, ".infFailed", jmvcore::format(
             if (inf == "jackknife") xl("Inference could not be computed: {}. Try the wild bootstrap instead.")
@@ -169,7 +182,12 @@ stagascm_run <- function(self, ck = NULL) {
     }
     tbl$setNote("sample", sprintf(xl("Treated units: %d; never-treated donor units: %d."),
                                   sum(is.finite(fit$data$trt)), sum(!is.finite(fit$data$trt))), init = FALSE)
-    set("nu", fit$nu)
+    if (unidentified)
+        tbl$setNote("nu", xl("nu is left blank: it is not identified when the pre-treatment fit is exact."), init = FALSE)
+    else {
+        tbl$setNote("nu", NULL)
+        set("nu", fit$nu)
+    }
     set("gl2", fit$global_l2)
     set("sgl2", fit$scaled_global_l2)
     set("il2", fit$ind_l2)

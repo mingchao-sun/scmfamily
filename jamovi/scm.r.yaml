@@ -15,7 +15,7 @@ items:
       visible: (showHelp)
 
     - name: notes
-      title: Notes
+      title: Method
       type: Html
       visible: true
 

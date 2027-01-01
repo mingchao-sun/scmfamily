@@ -27,7 +27,6 @@ items:
           - donorExclude
           - predictors
           - covWeight
-      visible: (outcome)
 
     - name: summary
       title: Estimate and pre/post fit

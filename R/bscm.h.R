@@ -16,6 +16,7 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             placeboPreRatio = 2,
             showPath = FALSE,
             bayesDraws = 1000,
+            seed = 1,
             showGuide = FALSE,
             showHelp = FALSE, ...) {
 
@@ -71,11 +72,15 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showPath",
                 showPath,
                 default=FALSE)
-            private$..bayesDraws <- jmvcore::OptionNumber$new(
+            private$..bayesDraws <- jmvcore::OptionInteger$new(
                 "bayesDraws",
                 bayesDraws,
                 default=1000,
                 min=200)
+            private$..seed <- jmvcore::OptionInteger$new(
+                "seed",
+                seed,
+                default=1)
             private$..showGuide <- jmvcore::OptionBool$new(
                 "showGuide",
                 showGuide,
@@ -95,6 +100,7 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..placeboPreRatio)
             self$.addOption(private$..showPath)
             self$.addOption(private$..bayesDraws)
+            self$.addOption(private$..seed)
             self$.addOption(private$..showGuide)
             self$.addOption(private$..showHelp)
         }),
@@ -109,6 +115,7 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         placeboPreRatio = function() private$..placeboPreRatio$value,
         showPath = function() private$..showPath$value,
         bayesDraws = function() private$..bayesDraws$value,
+        seed = function() private$..seed$value,
         showGuide = function() private$..showGuide$value,
         showHelp = function() private$..showHelp$value),
     private = list(
@@ -122,6 +129,7 @@ bscmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..placeboPreRatio = NA,
         ..showPath = NA,
         ..bayesDraws = NA,
+        ..seed = NA,
         ..showGuide = NA,
         ..showHelp = NA)
 )
@@ -169,8 +177,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatedUnit",
                     "treatmentTime",
                     "donorExclude",
-                    "bayesDraws"),
-                visible="(outcome)"))
+                    "bayesDraws",
+                    "seed")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
@@ -183,7 +191,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatedUnit",
                     "treatmentTime",
                     "donorExclude",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 visible="(outcome)",
                 refs=list(
                     "kim2020"),
@@ -208,7 +217,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatedUnit",
                     "treatmentTime",
                     "donorExclude",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 visible="(outcome)",
                 columns=list(
                     list(
@@ -233,7 +243,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "donorExclude",
                     "placebo",
                     "placeboPreRatio",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 visible="(placebo)",
                 columns=list(
                     list(
@@ -259,7 +270,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "donorExclude",
                     "placebo",
                     "placeboPreRatio",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 visible="(placebo)",
                 columns=list(
                     list(
@@ -294,7 +306,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatedUnit",
                     "treatmentTime",
                     "donorExclude",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 visible="(showPath)",
                 columns=list(
                     list(
@@ -325,7 +338,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "treatedUnit",
                     "treatmentTime",
                     "donorExclude",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotPaths",
@@ -344,7 +358,8 @@ bscmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "donorExclude",
                     "placebo",
                     "placeboPreRatio",
-                    "bayesDraws"),
+                    "bayesDraws",
+                    "seed"),
                 width=600,
                 height=400,
                 renderFun=".plotGaps",
@@ -385,6 +400,7 @@ bscmBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param placeboPreRatio .
 #' @param showPath .
 #' @param bayesDraws .
+#' @param seed .
 #' @param showGuide .
 #' @param showHelp .
 #' @return A results object containing:
@@ -420,6 +436,7 @@ bscm <- function(
     placeboPreRatio = 2,
     showPath = FALSE,
     bayesDraws = 1000,
+    seed = 1,
     showGuide = FALSE,
     showHelp = FALSE) {
 
@@ -448,6 +465,7 @@ bscm <- function(
         placeboPreRatio = placeboPreRatio,
         showPath = showPath,
         bayesDraws = bayesDraws,
+        seed = seed,
         showGuide = showGuide,
         showHelp = showHelp)
 

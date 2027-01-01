@@ -533,7 +533,10 @@ asyn_permute_ci <- function(wide_data, ascm, grid, post_length, alpha, type, q, 
         if (!is.null(checkpoint)) checkpoint()
         asyn_permute_pval(wide_data, ascm, x, post_length, type, q, ns, stat_func)
     })
-    c(min(grid[ps >= alpha]), max(grid[ps >= alpha]), ps[grid == 0])
+    lo <- min(grid[ps >= alpha])
+    hi <- max(grid[ps >= alpha])
+    inner <- grid[-length(grid)]                 # the searched grid, without the appended zero
+    c(lo, hi, ps[grid == 0], lo <= min(inner), hi >= max(inner))
 }
 
 asyn_conformal_inf <- function(ascm, alpha = 0.05, stat_func = NULL, type = "iid",
@@ -554,7 +557,7 @@ asyn_conformal_inf <- function(ascm, alpha = 0.05, stat_func = NULL, type = "iid
         else new_wide_data$y <- matrix(1, nrow = n, ncol = 1)
         grid <- seq(att[t0 + j] - 2 * post_sd, att[t0 + j] + 2 * post_sd, length.out = grid_size)
         asyn_permute_ci(new_wide_data, ascm, grid, 1, alpha, type, q, ns, stat_func, checkpoint)
-    }, numeric(3))
+    }, numeric(5))
     new_wide_data <- wide_data
     new_wide_data$X <- cbind(wide_data$X, wide_data$y)
     new_wide_data$y <- matrix(1, nrow = n, ncol = 1)
@@ -565,6 +568,7 @@ asyn_conformal_inf <- function(ascm, alpha = 0.05, stat_func = NULL, type = "iid
     out$lb <- c(rep(NA, t0), cis[1, ], NA)
     out$ub <- c(rep(NA, t0), cis[2, ], NA)
     out$p_val <- c(rep(NA, t0), cis[3, ], null_p)
+    out$edge <- cis[4, ] == 1 | cis[5, ] == 1
     out$alpha <- alpha
     out
 }

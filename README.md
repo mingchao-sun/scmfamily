@@ -75,12 +75,14 @@ Not compared with a reference package: the covariate versions of Penalized, Deme
 simulated data only), and the conformal inference, which follows Chernozhukov, Wuthrich and Zhu (2021) but
 has no reference run.
 
+Stata users can recompute the point estimates with the do-files in [`stata/`](stata/README.md), which also lists where the two programs differ and why.
+
 ## Install
 - **jamovi library**: in jamovi open the modules button (top right), *jamovi library*, find *Synthetic Control Family* and install (once the module is listed).
 - **Sideload**: download the `.jmo` file and use *Install from file* in the same menu. A `.jmo` works only on the operating system, processor type and jamovi version it was built for.
 - **From source** (needs R and the jamovi compiler `jmvtools`; adjust the path to your jamovi folder):
 ```r
-jmvtools::install(home = "C:/Program Files/jamovi 28.17.0.0")
+jmvtools::install(home = "C:/Program Files/jamovi 28.21.0.0")
 ```
 
 ## Use from R (Rj editor, scripts)
@@ -104,7 +106,7 @@ Papers and R packages behind each analysis appear in the References section of t
 ## Notes for developers
 - Engine tests (run from the module folder): `Rscript tests/smoke.R`, `tests/test_methods.R`, `tests/test_enet_bscm.R`, `tests/test_reference.R` (reference packages in the local R); required R packages: jmvcore, R6, quadprog, osqp, Matrix, glmnet.
 - Layout: the ports of *synthdid*, *augsynth* and *multisynth* are in `R/sdid_engine.R`, `R/augsynth_engine.R`, `R/multisynth_engine.R`; `R/*.b.R` and `jamovi/*.yaml` are the jamovi front end.
-- Ribbon icon: `icon/`; jmvtools 28.17 cannot attach an icon to a module, so `dev/icon_preview.ps1` (if present) adds one CSS rule for the menu group to jamovi's client stylesheet (administrator PowerShell, restart jamovi afterwards).
+- Ribbon icon: `jamovi/icons/scmfamily.svg`, declared under `menuIcons:` in `jamovi/0000.yaml`. jmvtools 28.17 does not package the SVG, so after a local install copy it to the module's `icons/` folder.
 
 ## How to cite
 Sun, M. *scmfamily: Synthetic Control Family for jamovi* (jamovi module). https://github.com/mingchao-sun/scmfamily. Please also cite the papers behind the estimator you use (listed in the output).

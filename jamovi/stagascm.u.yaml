@@ -6,6 +6,10 @@ compilerMode: tame
 children:
     - type: VariableSupplier
       persistentItems: false
+      permitted:
+          - numeric
+          - factor
+          - id
       stretchFactor: 1
       children:
           - type: TargetLayoutBox
@@ -30,14 +34,14 @@ children:
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Treatment indicator (1 = treated)
+            label: Treatment indicator (use this or the box below)
             children:
                 - type: VariablesListBox
                   name: treatInd
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: First treated period (optional)
+            label: First treated period (use this or the box above)
             children:
                 - type: VariablesListBox
                   name: adoption
@@ -102,6 +106,7 @@ children:
             name: seed
             label: Random seed
             format: number
+            enable: (infType:bootstrap)
     - type: CollapseBox
       label: Output
       collapsed: true

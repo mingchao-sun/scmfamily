@@ -26,7 +26,6 @@ items:
           - treatmentTime
           - donorExclude
           - mcLambda
-      visible: (outcome)
 
     - name: summary
       title: Estimate and pre/post fit

@@ -26,7 +26,7 @@ items:
           - treatmentTime
           - donorExclude
           - bayesDraws
-      visible: (outcome)
+          - seed
 
     - name: summary
       title: Estimate and pre/post fit
@@ -40,6 +40,7 @@ items:
           - treatmentTime
           - donorExclude
           - bayesDraws
+          - seed
       visible: (outcome)
       refs:
           - kim2020
@@ -63,6 +64,7 @@ items:
           - treatmentTime
           - donorExclude
           - bayesDraws
+          - seed
       visible: (outcome)
       columns:
           - name: unit
@@ -86,6 +88,7 @@ items:
           - placebo
           - placeboPreRatio
           - bayesDraws
+          - seed
       visible: (placebo)
       columns:
           - name: metric
@@ -110,6 +113,7 @@ items:
           - placebo
           - placeboPreRatio
           - bayesDraws
+          - seed
       visible: (placebo)
       columns:
           - name: unit
@@ -140,6 +144,7 @@ items:
           - treatmentTime
           - donorExclude
           - bayesDraws
+          - seed
       visible: (showPath)
       columns:
           - name: time
@@ -167,6 +172,7 @@ items:
           - treatmentTime
           - donorExclude
           - bayesDraws
+          - seed
       width: 600
       height: 400
       renderFun: .plotPaths
@@ -186,6 +192,7 @@ items:
           - placebo
           - placeboPreRatio
           - bayesDraws
+          - seed
       width: 600
       height: 400
       renderFun: .plotGaps

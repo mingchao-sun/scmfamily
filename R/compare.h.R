@@ -290,8 +290,7 @@ compareResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "mcLambda",
                     "bayesDraws",
                     "optStarts",
-                    "seed"),
-                visible="(outcome)"))
+                    "seed")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
